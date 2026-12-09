@@ -1,6 +1,6 @@
-# FRACXA — Lead Capture MVP v0.1
+# FRACXA — Lead Capture MVP (v0.3 TEST)
 
-**Fecha:** 2026-12-09. **Estado:** prueba sintética del núcleo PASS; integración y captación real pendientes. **Checkpoint:** CP-WEB-010. **Decisión:** DEC-WEB-008.
+**Fecha:** 2026-12-09. **Estado actual:** circuito integral sintético PASS; formulario aprobado; preparación de activación pendiente. **Checkpoints:** CP-WEB-010 y CP-WEB-011. **Decisión:** DEC-WEB-008.
 
 ## Objetivo y alcance
 
@@ -8,7 +8,7 @@ El usuario autoriza adelantar el prototipo de captación mientras se recopila ma
 
 ## Arquitectura provisional
 
-Sitio React/Vite en GitHub Pages (todavía sin conexión) → Google Forms (creado, no publicado según registro de ejecución) → activador instalable de Apps Script (pendiente) → registro privado en Google Sheets → folio y confirmación al solicitante + aviso al responsable comercial → atención humana.
+Sitio React/Vite en GitHub Pages (todavía sin conexión) → Google Forms (publicación restringida para prueba reportada por el usuario; cierre aún no confirmado) → activador instalable de Apps Script (TEST, probado; retiro aún no confirmado) → registro privado en Google Sheets → folio y confirmación al solicitante + aviso al responsable comercial → atención humana.
 
 Google Sheets es el registro operativo provisional, no un CRM ni base relacional definitiva. Gmail personal es el remitente temporal; el nombre mostrado puede ser FRACXA, pero no oculta la dirección de origen. La configuración final de destinatarios y Reply-To se hará en privado tras validación. No se necesita un dominio para el piloto; dominio/correo corporativo y migración permanecen en el roadmap.
 
@@ -25,13 +25,13 @@ Google Sheets es el registro operativo provisional, no un CRM ni base relacional
 |---|---|
 | Identificación | Folio, Fecha de recepción, ID respuesta |
 | Solicitante | Nombre, Empresa, Correo, Teléfono |
-| Proyecto | Ciudad / estado, Servicios, Descripción |
+| Proyecto | Ciudad / estado, Servicios, Descripción, Tipo de proyecto (columna P desde v0.2) |
 | Privacidad | Aviso aceptado |
 | Operación | Estado comercial, Confirmación, Aviso interno, Modo |
 
 Estados comerciales configurados: Nuevo, Contactado, Visita, Cotización, Negociación, Ganado, Perdido. En prueba: modo TEST, aceptación SIMULADO y estados de envío ENVIADO. El folio de prueba tiene prefijo FRACXA-TEST- y un identificador largo; no es todavía el formato comercial definitivo. No usar la fila sintética como prospecto real.
 
-## Evidencia del 2026-12-09
+## Evidencia inicial del 2026-12-09 — v0.1 (histórica)
 
 | Control | Resultado | Fuente y límite |
 |---|---|---|
@@ -47,9 +47,9 @@ Estados comerciales configurados: Nuevo, Contactado, Visita, Cotización, Negoci
 | Aviso de privacidad, retención y recuperación | PENDING | Aprobación previa a recepción pública |
 | Integración web y destinatarios comerciales | PENDING | No se modificó frontend ni se enviaron mensajes a terceros |
 
-La prueba demuestra persistencia de una solicitud sintética y recepción de dos correos de prueba, no un flujo de captación end-to-end ni capacidad productiva.
+La prueba inicial demuestra persistencia de una solicitud sintética y recepción de dos correos de prueba. La evidencia integral posterior consta en CP-WEB-011 al final de este documento.
 
-## Próximo incremento
+## Plan inicial (histórico; reemplazado por CP-WEB-011)
 
 1. Revisar formulario, campos mínimos, textos, aviso y destinatarios; confirmar que los recursos y el código siguen en TEST.
 2. Revisar código/validaciones y guardar versión privada; preparar activador instalable en entorno restringido con datos sintéticos. Verificar envío real desde formulario, registro, folio, correo a administrador, deduplicación, fallas parciales, cuota, controles antiabuso y mecanismo de desactivación. No reintentar a ciegas envíos de estado incierto.
@@ -60,3 +60,26 @@ La prueba demuestra persistencia de una solicitud sintética y recepción de dos
 ## Persistencia
 
 Registro exclusivamente documental y público-safe. No se anexan correos completos, folios exactos, respuestas, IDs privados, script con configuración personal, ni screenshots. Los resultados de Gmail/Sheets se verificaron por lectura; no se volvieron a enviar correos. El playbook global local no está disponible desde el conector; se aplican AGENTS.md y WORKFLOW.md. No se ejecutan npm ni git diff --check local en este cambio documental. El sitio público conserva FRACXA v0.2; no se activa ningún servicio nuevo en este checkpoint.
+
+## CP-WEB-011 — Formulario aprobado y prueba integral v0.3 TEST
+
+**Fecha:** 2026-12-09. El usuario aprueba campos, organización y apariencia del formulario; solicita consolidar los siguientes cambios para evitar sobreingeniería.
+
+- Nueve preguntas aprobadas: nombre completo, empresa (opcional), correo, teléfono (opcional), ciudad/estado, tipo de proyecto (Industrial, Comercial, Residencial, Edificación, Remodelación, Urbanización e infraestructura, Otro), servicios (selección múltiple, incluida opción Necesito orientación), descripción y lectura de aviso provisional.
+- Apps Script v0.2 tuvo error de conversión de tipo de pregunta (TypeError en actualizarFormulario); la columna P ya existía y el registro anterior se conservó. v0.2.1 corrigió la conversión; ejecución 15:38 h PASS, nueve preguntas, A:O conservadas, sin envío ni activador. No se reconstruyeron recursos.
+- v0.3 TEST: instalarActivadorPrueba ejecutado 15:45 h PASS según captura. Usuario reportó publicación restringida y envío mediante enlace de encuestado; vista previa no permitió enviar.
+- Verificación directa Gmail y Sheets a partir del envío de 15:56 h: una fila nueva en Solicitudes!A1:P10, ID con prefijo FORM-TEST-, tipo Industrial, modo TEST, aviso SIMULADO, ambas columnas ENVIADO; dos mensajes en INBOX/SENT del administrador a las 15:56:05 y 15:56:07, mismo folio. Registro previo de 15:21 conservado. Total: dos filas sintéticas y cuatro correos de prueba. Sin destinatarios externos en los mensajes verificados.
+- PASS para el camino exitoso de extremo a extremo Forms → activador → Sheets → dos correos al administrador. No equivale a validar entrega externa, seguridad pública, concurrencia, duplicados o fallas parciales.
+- Se indicó ejecutar cerrarPruebaFormulario para retirar el activador TEST y despublicar; ejecución y estado final de acceso no confirmados. Verificar cierre antes de sustituir código o abrir recepción real. No copiar IDs, direcciones, folios exactos ni datos de respuestas a Git.
+
+## Único incremento siguiente — Preview v0.3 / captación mínima
+
+Conservar mismo Forms, Sheets, esquema de 16 columnas, identidad, frontend React/Vite y servicios Google existentes. No abrir ciclos separados de migración por cada cambio ni crear CRM/CMS/backend/domino nuevo. Separar la actualización del script de la activación pública, no crear proyectos adicionales. Usar un solo checkpoint de implementación y una revisión final proporcional.
+
+1. Consolidar una versión de Apps Script a partir de v0.3 TEST, previa inspección del archivo fuente y copia privada. Retirar la restricción a la respuesta sintética exacta solo en modo comercial autorizado. Configurar destinatarios y Reply-To en propiedades privadas; confirmación al correo validado del solicitante y aviso al responsable designado, con respuesta humana. No inventar/copiar direcciones privadas a Git; copia a familiares solo con confirmación. Mantener IDs de respuesta, folio único, persistencia previa al envío, bloqueo/deduplicación, estados de envío, límite de cuota y revisión manual de fallas ambiguas. Validar campos/longitudes y neutralizar fórmulas; control de abuso proporcional (límites de envío por día y por destinatario, suspensión y seguimiento de cuota). En modo TEST todos los correos se redirigen al administrador; no emitir nuevos envíos sin acción autorizada. Un activador para operación; no duplicarlo.
+2. En el mismo incremento preparar aviso de privacidad para revisión competente: responsable y domicilio/contacto confirmados, finalidades, datos, derechos y medios de ejercicio, retención y transferencias/servicios aplicables. Sustituir aviso provisional en Forms y vincular desde la web; registrar versión aceptada. No activar hasta aprobar texto y verificar acceso privado a Sheets, conservación/borrado, copia recuperable y destinatarios. No pedir adjuntos ni datos sensibles.
+3. Codex: integrar el mismo Google Form mediante enlace oficial de encuestado o iframe soportado, privilegiando una integración visual limpia, accesible y con alternativa de apertura; no replicar el formulario React ni usar endpoints no documentados de Forms si no es necesario. Mantener contacto desactivado/preview hasta aprobación. No exponer URL de edición, IDs privados de configuración, credenciales ni datos reales. La URL pública de encuestado solo se incorporará al autorizar la publicación.
+4. Una ronda enfocada de QA: prueba sintética de la nueva versión en modo TEST con destinatario controlado; verificar registro, tipo, folio, confirmación y aviso, duplicado, dato inválido, cuota/falla simulada y desactivación; validar permisos, aviso, responsive y enlaces. Usar mocks para fallas cuando sea suficiente y no duplicar pruebas previas sin cambios. Registrar PASS/FAIL/NOT_RUN. Solo tras autorización expresa y gates WEB-012/013: habilitar destinatarios reales, publicar y comprobar sitio público y flujo con una solicitud de control autorizada. No afirmar publicación verificada solo por Actions: el usuario reportó ver la versión anterior/sin formulario; rama canónica contiene FRACXA y contacto provisional, smoke test público pendiente. Distinguir v0.2 sin captación de v0.3 candidata con captación.
+5. Mantener P2/P3 pendientes en paralelo y P4/P5 abiertos hasta cumplir gates. Sin nuevas dependencias, servicios de pago o infraestructura para este MVP.
+
+Documentación únicamente; no se modificó script en Google, formulario, hoja, permisos ni frontend en este checkpoint. No se repitieron pruebas de correo. Playbook global local no accesible desde conector; aplicar AGENTS.md/WORKFLOW.md. Build, navegador y git diff --check local NOT_RUN. Cierre de TEST y copia privada independiente pendientes.

@@ -47,7 +47,7 @@ La landing es una demostración visual. No confirma todavía la constitución le
 - GitHub Actions.
 - GitHub Pages.
 
-La landing publicada sigue estática, sin backend, base de datos, CMS, autenticación, formulario integrado ni dominio personalizado. En paralelo existe un [piloto privado de captación](docs/product/WEB-010-LEAD-CAPTURE-MVP.md) en TEST, no conectado al sitio.
+La landing publicada sigue estática, sin backend, base de datos, CMS, autenticación, formulario integrado ni dominio personalizado. En paralelo existe un [piloto privado de captación (E2E TEST PASS)](docs/product/WEB-010-LEAD-CAPTURE-MVP.md) en TEST, no conectado al sitio.
 
 ## Desarrollo local
 
