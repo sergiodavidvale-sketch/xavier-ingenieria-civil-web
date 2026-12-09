@@ -1,0 +1,38 @@
+# Product workspace — evolución de XAVA a plataforma corporativa
+
+**Inicio de planificación:** 2026-12-09  
+**Estado:** PROPUESTA DOCUMENTADA / DESARROLLO PRODUCTIVO NO INICIADO  
+**Baseline:** V4-B, demo estática publicada; su aceptación visual todavía no está acreditada.
+
+## Objetivo y límites
+
+Transformar la demo en un producto digital corporativo con nueva identidad, publicación de fotografías, renders, videos y proyectos reales, captación de oportunidades, gestión comercial y lanzamiento productivo. No se selecciona proveedor de backend, dominio, CMS, correo ni hosting definitivo en este checkpoint. La identidad comercial definitiva (XAVA u otra) y su relación con la razón social FRACXA se aprobarán de forma independiente.
+
+El repositorio actual es la memoria canónica del producto. El repositorio privado `xava-corporate-memory` conserva la formalización jurídica y datos personales de socios; no es una base de datos comercial. No se incorporan prospectos, clientes, cotizaciones reales ni documentos privados al Git público.
+
+## Mapa de fuentes canónicas
+
+| Pregunta | Fuente |
+|---|---|
+| ¿Qué versión y fase están activas? | [Project status](../project-status.md) |
+| ¿Cuál es la ruta y los gates? | [Product roadmap](../product-roadmap.md) |
+| ¿Cómo se trabaja y se acepta cada tarea? | [WORKFLOW](WORKFLOW.md) |
+| ¿Qué trabajo falta y qué lo bloquea? | [BACKLOG](BACKLOG.md) |
+| ¿Qué se decidió y por qué? | [Decision log](../decision-log.md) |
+| ¿Qué material se puede publicar? | [CONTENT_REGISTER](CONTENT_REGISTER.md) |
+| ¿Qué arquitectura, requisitos y límites se proponen? | [ARCHITECTURE](ARCHITECTURE.md) |
+| ¿Dónde se quedó el trabajo y qué se verificó? | [CHECKPOINTS](CHECKPOINTS.md) |
+
+No duplicar estados en múltiples documentos: project-status es el punto de entrada; el backlog contiene tareas; roadmap los gates; decision-log decisiones; checkpoints evidencia cronológica. Si una decisión cambia, registrar la sustitución y actualizar las referencias.
+
+## Recuperación en una sesión nueva
+
+1. Leer AGENTS.md, README raíz, project-status, roadmap y este índice.
+2. Leer el último checkpoint y las tareas ACTIVAS/READY del backlog. Revisar rama, diff/PR y código aplicable; si no se puede comprobar, indicarlo.
+3. Leer las decisiones pertinentes y el documento de arquitectura/contenido de la fase.
+4. Reanudar la tarea seleccionada; no adelantar la fase ni reabrir decisiones aprobadas sin nueva instrucción.
+5. Al cerrar la sesión, dejar evidencia, estado, bloqueos y próximo paso. Si se trabajó en una rama no integrada, identificarla y distinguirla del estado publicado.
+
+## Próxima acción
+
+P0 / WEB-001: auditoría de aceptación visual y funcional de la demo V4-B. Obtener evidencia en desktop/tablet/móvil y acordar congelación Demo v1.0 o una lista limitada de ajustes. La nueva identidad se trabaja a continuación; no se inicia backend antes de su gate.
