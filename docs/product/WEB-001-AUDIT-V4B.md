@@ -1,6 +1,6 @@
 # WEB-001 — Auditoría de V4-B / preparación de nueva identidad
 
-**Fecha:** 2026-12-09. **Estado:** IN_PROGRESS / STATIC_REVIEW_COMPLETE / QA_FUNCIONAL_LOCAL_PASS / REVISIÓN_DEL_USUARIO. **Baseline:** V4-B, commit 954baf0a7a90c702afcd9774b76087c46b034d0d (PR #21, docs-only).
+**Fecha:** 2026-12-09. **Estado:** DONE / QA_FUNCIONAL_LOCAL_PASS / ACEPTADA. **Baseline:** V4-B, commit 954baf0a7a90c702afcd9774b76087c46b034d0d (PR #21, docs-only).
 **Dirección de identidad registrada durante la auditoría:** FRAXA fue el nombre de trabajo indicado al iniciar WEB-001. El 2026-12-09 quedó sustituido por la decisión aprobada **FRACXA**. La marca publicada sigue siendo XAVA como baseline histórica. No se modifica denominación jurídica, frontend, logotipo ni deployment.
 
 ## Evidencia y alcance
@@ -71,4 +71,4 @@ Chrome headless sobre Vite local en d25676c. Las fuentes de la app coinciden con
 
 Nueve secciones en las tres vistas. Sin desbordamiento horizontal observado ni excepciones JavaScript durante los recorridos. Bloqueantes funcionales observados: ninguno. Deuda no bloqueante para esta demo: contraste y pausa del hero (AUD-001/002). Mejora futura: revisar ambos en el sistema visual FRACXA. Dispositivos físicos, métricas de rendimiento, modo de movimiento reducido y auditoría integral de accesibilidad: NOT_RUN en este recorrido.
 
-Recomendación: preservar V4-B como referencia funcional. WEB-001 pasa a revisión del usuario para decidir el gate P0.
+El usuario aprobó V4-B como Demo v1.0 y aceptó las limitaciones y la deuda documentadas. WEB-001 cerrada en CP-WEB-005.

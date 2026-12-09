@@ -35,3 +35,7 @@ Registro cronológico de trabajo. Cada entrada debe identificar evidencia y dife
 - Rama de evidencia: `agent/web-001-functional-v4b`, desde CP-WEB-003 (`d25676c`). La rama canónica remota seguía en `1a048a2`; CP-WEB-003 pendiente de integración.
 - [Matriz funcional local](WEB-001-AUDIT-V4B.md): PASS en 1440, 768 y 390 px. Lint, typecheck y build locales PASS. Se conserva la evidencia de publicación del run 48330238102.
 - WEB-001 en REVIEW. Se recomienda preservar la baseline; el usuario decide el cierre de P0.
+
+## CP-WEB-005 — 2026-12-09 — Cierre de P0
+
+El usuario aprueba V4-B como Demo v1.0 y acepta la deuda y las limitaciones de WEB-001. WEB-001 y WEB-002 quedan DONE. CP-WEB-003 (`d25676c`) conserva la decisión FRACXA y CP-WEB-004 (`eca456e`) la evidencia funcional en tres tamaños. Se reutilizan sus pruebas. Para recuperar exactamente la referencia validada: `git switch --detach eca456e658e3e27e987fe1c4c1eb6edd5ac7a45e`. WEB-003 queda disponible para una sesión posterior.

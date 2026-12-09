@@ -26,7 +26,7 @@ La marca final **FRACXA** fue aprobada el 2026-12-09; su sistema visual y el sta
 ## Current state
 
 - Versión actual: **V4-B**.
-- Estado: **Demo visual avanzada / pendiente de auditoría final de aceptación**.
+- Estado: **Demo v1.0 aprobada como baseline funcional**.
 - Deployment actual: <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>.
 - Rama canónica de deployment: `agent/initial-mvp`.
 - Stack actual: React + TypeScript + Vite + CSS + GitHub Actions + GitHub Pages.
@@ -414,6 +414,4 @@ Posible evolución futura:
 
 ## Immediate next step
 
-**Final visual acceptance audit of V4-B.**
-
-No iniciar desarrollo productivo antes de aprobar la Demo v1.0, salvo una decisión explícita documentada.
+WEB-003 disponible tras el cierre de P0: brief de identidad FRACXA.

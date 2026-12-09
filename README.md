@@ -10,7 +10,7 @@ Objetivo: identidad corporativa FRACXA, contenido real, sitio corporativo, capta
 
 **V4-B deployed**
 
-`Demo visual avanzada / pendiente de auditoría final de aceptación`
+**Demo v1.0** — V4-B aprobada como baseline funcional (CP-WEB-005).
 
 La versión pública está disponible en:
 <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>
@@ -138,15 +138,7 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 - V4-A — storytelling visual.
 - V4-B — marca XAVA, hero secuencial y capacidades técnicas.
 
-### Next
-
-#### Gate 1
-
-Auditoría visual final de aceptación de V4-B.
-
-#### Gate 2
-
-Congelar **Demo v1.0** si la auditoría se aprueba. Si no se aprueba, definir únicamente una lista corta de correcciones finales.
+P0 cerrado. Referencia funcional verificada: `eca456e658e3e27e987fe1c4c1eb6edd5ac7a45e`.
 
 ### Después
 
