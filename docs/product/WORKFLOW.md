@@ -1,0 +1,37 @@
+# Flujo de trabajo y aceptación del producto
+
+**Versión propuesta:** 1.0 — 2026-12-09. Aplicar como organización documental; no implica aprobación de funcionalidades ni lanzamiento.
+
+## Ciclo por fase / tarea
+
+1. **Recuperar contexto:** archivos de entrada, último checkpoint, rama base, cambios no integrados, decisiones y dependencias.
+2. **Definir:** crear o seleccionar ID WEB-NNN; registrar problema, alcance, exclusiones, entregable y criterio de aceptación observable. Para cambios visuales, acordar brief y referencia visual antes de programar. Para funciones comerciales, definir caso de uso, entradas, salidas, permisos y errores.
+3. **Proponer:** comparar alternativas cuando cambien identidad, infraestructura, datos, costos, seguridad o alcance. Registrar decisión DEC-WEB-NNN y estado PROPOSED/APPROVED/SUPERSEDED. No convertir hipótesis en acuerdos.
+4. **Implementar:** rama `agent/web-<id>-<tema>` desde la base canónica o rama de integración explícitamente aprobada. Cambios pequeños y coherentes; no modificar demo publicada accidentalmente. Mantener contenido de prueba sintético.
+5. **Validar:** comparar con criterios, revisar diff, ejecutar `npm run check` y `git diff --check` para cambios de código; añadir pruebas de flujo, accesibilidad, seguridad y dispositivos según fase. Para cambios exclusivamente documentales, revisar enlaces, consistencia, privacidad y diff; no afirmar pruebas no ejecutadas.
+6. **Revisar:** PR con objetivo, IDs, evidencia, limitaciones, cambios de datos/seguridad, riesgos y rollback. El usuario aprueba gates de identidad, cambios de alcance y lanzamiento. Separar aprobación documental, merge, build, deployment y aceptación visual.
+7. **Cerrar y persistir:** actualizar estado, backlog, decisión si aplica y checkpoint con fecha, rama, commit/PR, evidencias, pendientes y próxima acción; verificar que sean recuperables.
+
+## Estados y puertas
+
+Backlog: PROPOSED → READY → IN_PROGRESS → REVIEW → DONE; BLOCKED si falta una decisión o insumo. DONE requiere evidencia. Una fase se cierra solo al cumplir criterios de su gate y registrar visto bueno; merge no significa aceptación ni deployment exitoso.
+
+## Ramas y publicación
+
+- `agent/initial-mvp`: rama canónica actual y origen del workflow de GitHub Pages. No renombrar ni cambiar su configuración sin decisión.
+- Ramas de trabajo por tarea; los cambios de diseño pueden revisarse localmente o en una preview separada antes de integrarse. No usar Pages público como entorno de datos reales.
+- Antes de comenzar desarrollo productivo, establecer una estrategia de preview/staging y producción, incluyendo cómo preservar la demo y recuperar una versión anterior. Propuesta: entorno de preview/staging separado, gate de aprobación antes de publicar; no implementado.
+- No activar servicios, planes de pago, dominio, envío de correos reales ni recolección de datos sin autorización expresa y gates correspondientes.
+- Registrar tag/release o commit verificable al congelar una versión. No asignar etiquetas de release que no existan.
+
+## Checklist por PR
+
+- ID de tarea y alcance definido; evidencia de revisión.
+- Dependencias y decisiones actualizadas; ningún secreto/dato real privado en código, docs, logs, screenshots o PR.
+- Pruebas realmente ejecutadas (PASS/FAIL/NOT_RUN, con razón); cambios visuales revisados en móvil/tablet/escritorio cuando corresponda.
+- Criterios de aceptación; impacto de despliegue y rollback.
+- Estado, backlog y checkpoint alineados; próximo paso claro.
+
+## Plantilla de checkpoint
+
+Fecha | fase/tarea | rama/PR/commit | objetivo | decisiones | qué se hizo | qué se comprobó (con evidencia) | qué no se comprobó | pendientes/bloqueos | próxima acción | estado de publicación. No copiar todo el chat: conservar decisiones, requisitos y resultados.
