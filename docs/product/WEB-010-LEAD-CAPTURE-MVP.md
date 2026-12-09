@@ -1,6 +1,6 @@
 # FRACXA — Lead Capture MVP (preview de contacto)
 
-**Estado vigente:** CP-WEB-013. Preview v0.3 candidata en OFF; E2E v0.4 confirmado por el usuario.
+**Estado vigente:** CP-WEB-013. CTA habilitado en candidata local; captación pública OFF; E2E v0.4 confirmado por el usuario.
 
 ## Objetivo y alcance
 
@@ -107,4 +107,4 @@ PASS local: lint, typecheck, build, diff y Chrome a 390/1440 px (CTA deshabilita
 
 El usuario confirma E2E v0.4 PASS, funcionamiento de Sheets y Gmail, destinatarios comerciales configurados y captación suspendida en OFF. No se repitieron envíos. El aviso integral v1.0 está aprobado para esta revisión; la autorización para publicarlo junto con el enlace de encuestado sigue pendiente.
 
-En el equipo preparado, ejecutar `npm run dev -- --mode candidate --host 127.0.0.1 --port 5197`. Solo este modo de desarrollo carga los valores privados de la configuración local ignorada por Git. El build ordinario conserva el marcador público. El interruptor de captación en siteConfig es independiente del enlace y queda deshabilitado. Revisar la fecha efectiva y el aviso público al autorizar publicación y antes de abrir solicitudes.
+En el equipo preparado, ejecutar `npm run dev -- --mode candidate --host 127.0.0.1 --port 5197`. Solo este modo de desarrollo carga los valores privados de la configuración local ignorada por Git. El build ordinario conserva el marcador público. El CTA se habilita únicamente al servir el modo candidate con un enlace configurado; abre otra pestaña. En cualquier build queda deshabilitado. El aviso usa details/summary: cerrado al cargar sin su ancla; contacto y footer lo abren y llevan el foco al resumen. Revisar la fecha efectiva y el aviso público al autorizar publicación y antes de abrir solicitudes.

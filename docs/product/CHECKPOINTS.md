@@ -85,3 +85,5 @@ Complemento CP-WEB-012: revisión remota de `efb9eaf` confirma contacto condicio
 ## CP-WEB-013 — Preview v0.3 candidata / captación OFF
 
 Rama de PR #26 sincronizada primero con `fcf849b`. Aviso integral v1.0 y enlace de encuestado cargados solo en la candidata local. CTA deshabilitado. Chrome 390/1440 PASS: texto de seis apartados cotejado con fuente local, enlaces de contacto/footer, teclado y overflow. Lint/typecheck/build y diff PASS. [Operación y límites](WEB-010-LEAD-CAPTURE-MVP.md#cp-web-013--candidata-v03-local). E2E v0.4 confirmado por el usuario; no repetido. Publicación y LIVE pendientes de autorización.
+
+Ajuste final CP-WEB-013: CTA de encuestado habilitado exclusivamente en candidata local, con apertura en otra pestaña. Aviso colapsable cerrado por defecto; las dos anclas lo abren y enfocan. Chrome 390/1440: apertura desde contacto/footer, cierre con Espacio y ancho de página PASS. Configuración de destino local y build público con botón deshabilitado PASS. Sin envío de formulario.

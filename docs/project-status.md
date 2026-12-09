@@ -64,6 +64,6 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 ## Next session
 
-[Lead Capture MVP](product/WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-013. Candidata local v0.3 con aviso aprobado y enlace configurado en privado. E2E v0.4, Sheets, Gmail y destinatarios confirmados por el usuario; captación OFF. Pendientes autorización de publicación, verificación pública y decisión de activación.
+[Lead Capture MVP](product/WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-013. Candidata local v0.3 con aviso aprobado y CTA habilitado solo en modo candidate y aviso desplegable. E2E v0.4, Sheets, Gmail y destinatarios confirmados por el usuario; captación OFF. Pendientes autorización de publicación, verificación pública y decisión de activación.
 
 Nota de publicación: Actions de v0.2 SUCCESS; usuario reportó página anterior/sin formulario. Código canónico revisado muestra FRACXA y contacto provisional. No se verificó render público; comprobarlo tras próximo despliegue, no confundir con v0.3.

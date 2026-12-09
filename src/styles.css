@@ -1194,7 +1194,10 @@ a {
 .privacy-link { display: inline-block; text-decoration: underline; text-underline-offset: .2em; }
 .contact__status .privacy-link { margin-top: 14px; }
 .privacy-notice { padding-block: 36px; }
-.privacy-notice h2 { margin: 0; font-family: var(--font-display); }
+.privacy-notice summary { padding-block: 8px; cursor: pointer; }
+.privacy-notice summary::marker { color: #903c12; }
+.privacy-notice h2 { display: inline; margin: 0; font-family: var(--font-display); }
+.contact__status .button .sr-only { width: 1px; height: 1px; margin: -1px; }
 .privacy-notice p { max-width: 62ch; }
 
 .footer {
