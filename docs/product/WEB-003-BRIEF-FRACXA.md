@@ -1,6 +1,6 @@
 # FRACXA Ingeniería Civil — brief de identidad
 
-P1 / WEB-003 · REVIEW · 2026-12-09
+P1 / WEB-003 · APROBADO · 2026-12-09
 
 ## Marca y público
 
@@ -18,7 +18,7 @@ La personalidad es técnica, sólida, profesional, moderna y confiable. El tono 
 | Capacidades complementarias | Levantamientos topográficos · Renderizados y previsualización · Presupuestos y cuantificación · Planeación y documentación técnica |
 | Sectores de aplicación | Industrial · Comercial · Residencial · Edificación · Urbanización · Infraestructura · Remodelaciones |
 
-Los tres pilares responden a «¿qué servicio necesito?». Las capacidades explican qué trabajo técnico puede formar parte de ese servicio. Los sectores indican dónde se aplica.
+Las capacidades complementarias también pueden contratarse individualmente. Los tres pilares responden a «¿qué servicio necesito?». Las capacidades explican qué trabajo técnico puede formar parte de ese servicio. Los sectores indican dónde se aplica.
 
 ## Dirección creativa seleccionada
 

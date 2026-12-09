@@ -414,4 +414,4 @@ Posible evolución futura:
 
 ## Immediate next step
 
-Revisar el [brief de identidad FRACXA](product/WEB-003-BRIEF-FRACXA.md) con el usuario.
+El usuario aprobó el [brief de identidad FRACXA](product/WEB-003-BRIEF-FRACXA.md).

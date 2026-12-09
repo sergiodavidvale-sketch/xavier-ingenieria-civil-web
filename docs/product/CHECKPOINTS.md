@@ -43,3 +43,5 @@ El usuario aprueba V4-B como Demo v1.0 y acepta la deuda y las limitaciones de W
 ## CP-WEB-006 — 2026-12-09 — Brief FRACXA en revisión
 
 P1 / WEB-003, rama `agent/web-003-brief-fracxa` desde `e941e8a`. [Brief y referencia conceptual](WEB-003-BRIEF-FRACXA.md). Original PNG inspeccionado, 1448 × 1086 px, SHA-256 `8e51fa34de8cd9025330967f4c0a5971b23040913886a3ae93ac6e1d8392d12d`. Revisión documental y de integridad. Build y navegador: NOT_RUN por alcance documental. Próxima acción: revisión del usuario.
+
+WEB-003 aprobado por el usuario. WEB-004 autorizado para una preview independiente.
