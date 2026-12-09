@@ -2,7 +2,7 @@ export const siteConfig = {
   brand: 'FRACXA Ingeniería Civil',
   descriptor: 'Proyectos · Supervisión · Construcción',
   contact: {
-    captureEnabled: import.meta.env.DEV && import.meta.env.MODE === 'candidate',
+    captureEnabled: __CAPTURE_ENABLED__,
     respondentUrl: __RESPONDENT_URL__,
     email: '',
     phoneDisplay: '',

@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/agent/initial-mvp'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,6 +33,11 @@ jobs:
         run: npm ci
 
       - name: Validate source
+        env:
+          FRACXA_PAGES_REQUIRED: 'true'
+          FRACXA_PAGES_NOTICE: ${{ secrets.FRACXA_PAGES_NOTICE }}
+          FRACXA_PAGES_FORM: ${{ secrets.FRACXA_PAGES_FORM }}
+          FRACXA_PAGES_CAPTURE: ${{ vars.FRACXA_PAGES_CAPTURE }}
         run: npm run check
 
       - name: Configure GitHub Pages
