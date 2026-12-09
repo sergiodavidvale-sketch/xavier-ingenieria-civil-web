@@ -36,3 +36,18 @@ Marca, descriptor, logo, colores, textos, datos de contacto comerciales, cobertu
 | Marca corporativa y producto digital | FRACXA | APPROVED | Decisión del usuario 2026-12-09; corresponde nominalmente con FRACXA, S.A. de C.V. sin acreditar su estado jurídico |
 | Identidad visible de V4-B | XAVA Ingeniería Civil | DEMO_BASELINE | Histórica; se conserva sin cambios de frontend hasta una fase aprobada |
 | Propuesta anterior | FRAXA | SUPERSEDED | Sustituida por FRACXA el 2026-12-09 |
+
+## WEB-004 · Preview v0.2 · 2026-12-09
+
+Ocho derivados WebP en [src/assets/fracxa](../../src/assets/fracxa/). Origen: seis composiciones generadas con la herramienta nativa imagegen. Estado DEMO_ONLY. La selección editorial es para revisión local; las personas, edificios y calles representados son ficticios.
+
+| Recurso | Archivo | Consigna de generación y usos |
+|---|---|---|
+| H01 | topografia.webp | Topógrafo con EPP y estación total, parcela industrial del norte de México y cerros al fondo. Primera escena y fallback del hero. |
+| H02 / S01 | planeacion.webp | Mesa de proyecto iluminada por una ventana, manos contrastando planos y maqueta de un edificio comercial de tres plantas. Hero y tarjeta Proyectos. |
+| H03 / S03 / D01 | nave.webp | Pórticos de acero de una nave de una planta, cimentaciones y losa a escala industrial moderada. Hero, Construcción y escenario industrial. |
+| H04 / D03 | calle.webp | Calle de barrio, guarnición, drenaje y compactación de pavimento entre viviendas. Hero y escenario urbano. |
+| S02 / D02 | supervision.webp | Supervisión con nivel de burbuja sobre dintel de concreto en remodelación residencial. Servicio y escenario de adecuación. |
+| N01–03 | plano.webp, modelo.webp, ejecucion.webp | Tríptico del mismo edificio comercial de tres niveles: dibujo axonométrico sobre papel, modelo terminado y estructura con mampostería parcial. Recorte por panel para conservar cámara, volumen y acceso en esquina. |
+
+Dirección compartida: fotografía editorial horizontal, luz natural diurna, saturación moderada, materiales de acero, concreto y suelo, contexto constructivo mexicano plausible, sujetos centrados para recorte responsive, sin texto ni marcas. Las etapas conceptuales ilustran geometría, sin valor de plano ejecutivo.

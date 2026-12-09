@@ -27,4 +27,4 @@ Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/con
 
 ## Criterio de selección
 
-WEB-003 aprobado. WEB-004 en revisión visual local.
+WEB-003 aprobado. WEB-004 en REVIEW: revisar v0.2 contra [VIS-01–09](WEB-004-VISUAL-REVIEW-FRACXA.md).

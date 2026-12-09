@@ -68,4 +68,4 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 ## Next session
 
-Aprobado el [brief de FRACXA Ingeniería Civil](product/WEB-003-BRIEF-FRACXA.md). WEB-004 en REVIEW en `agent/web-004-fracxa-preview`. Revisar la landing local y sus variantes responsive.
+Aprobado el [brief de FRACXA Ingeniería Civil](product/WEB-003-BRIEF-FRACXA.md). WEB-004 en REVIEW en `agent/web-004-fracxa-preview`. Revisar la preview v0.2 siguiendo la [auditoría VIS-01–09](product/WEB-004-VISUAL-REVIEW-FRACXA.md) y el checkpoint CP-WEB-008.

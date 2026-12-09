@@ -1432,7 +1432,9 @@ a {
 /* FRACXA: papel cálido, perfiles de acero y acentos de óxido. */
 .site-header, .site-header--scrolled::before { background: #faf8f4; color: #2b2e34; }
 .site-header { border-color: #d4cfc6; }
-.brand-mark, .brand--footer .brand-mark { width: 156px; height: auto; }
+.site-header--scrolled { height: 76px; }
+@media (max-width: 760px) { .site-header--scrolled { height: 66px; } }
+.brand-mark, .brand--footer .brand-mark { width: clamp(164px, 17vw, 190px); height: auto; flex: none; }
 .nav a, .nav a:hover, .nav a:focus-visible, .menu-toggle { color: #2b2e34; }
 .nav a:last-child { border: 1px solid #6b7178; padding: 8px 18px; }
 .hero { margin-top: 76px; min-height: 480px; height: clamp(480px,41vw,640px); background: #ede8e1; color: #2b2e34; }
@@ -1460,6 +1462,33 @@ a {
 @media (max-width: 900px) and (min-width: 761px) {
   .hero h1 { font-size: 40px; }
   .hero__actions a { padding-inline: 14px; }
+}
+
+.service-photo { display: block; width: 100%; aspect-ratio: 1.85; object-fit: cover; margin-bottom: 16px; }
+.service-card, .service-card:first-child { padding: clamp(16px, 2vw, 28px); }
+.service-card__top svg { width: 38px; height: 38px; }
+.service-card h3 { margin-top: 12px; }
+.project-card__visual::after { background: linear-gradient(to top,#222428 1%,rgb(30 31 33 / 83%) 25%,transparent 76%); }
+.demo-label, .concept-stage__visual > span { color: white; background: #2b2e34; padding: 5px 9px; }
+.concept-stage__visual, .concept-stage:nth-child(n) .concept-stage__visual { height: auto; aspect-ratio: 1; background: #ede8e1; }
+.concept-stage__visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.visualization { color: #2b2e34; background: #ede8e1; }
+.visualization .section-heading { margin-bottom: 28px; }
+.technical-capabilities { margin-top: 0; gap: 12px; border: 0; }
+.technical-capabilities article { padding: 22px; background: #faf8f4; border-top: 3px solid #b6511b; }
+.technical-capabilities article > div, .technical-capabilities .capability-icon__accent { color: #903c12; stroke: #903c12; }
+.technical-capabilities svg { width: 56px; height: 56px; stroke: #2b2e34; }
+.technical-capabilities h3 { font-size: 20px; }
+.technical-capabilities p, .principles__grid p { font-size: 16px; color: #505456; }
+.principles { color: #2b2e34; background: #fff; padding-block: clamp(44px,5vw,72px); }
+.principles h2 em, .principles .eyebrow, .principles__grid span { color: #903c12; }
+.principles__grid article:nth-child(n) { min-height: 120px; border: 0; border-top: 1px solid #bab6b0; }
+.principles__grid h3 { margin-top: 12px; }
+.footer__main > p, .footer__bottom span { color: #d5d0c9; }
+@media (max-width: 760px) {
+  .concept-stage__visual { align-self: center; }
+  .technical-capabilities { grid-template-columns: 1fr; }
+  .technical-capabilities article { min-height: 0; }
 }
 @media (max-width: 760px) {
   .hero { margin-top: 66px; display: flex; flex-direction: column; align-items: stretch; min-height: 0; height: auto; max-height: none; }

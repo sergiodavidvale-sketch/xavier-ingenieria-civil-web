@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import heroInfrastructure from './assets/xava-hero-infrastructure-demo.webp'
-import heroTopography from './assets/xava-hero-topography-demo.webp'
-import heroStructure from './assets/xava-hero-structure-demo.webp'
-import renderDemo from './assets/xava-render-demo.webp'
+import survey from './assets/fracxa/topografia.webp'
+import planning from './assets/fracxa/planeacion.webp'
+import hall from './assets/fracxa/nave.webp'
+import street from './assets/fracxa/calle.webp'
+import supervision from './assets/fracxa/supervision.webp'
+import drawing from './assets/fracxa/plano.webp'
+import model from './assets/fracxa/modelo.webp'
+import construction from './assets/fracxa/ejecucion.webp'
 import { siteConfig } from './siteConfig'
 
 const navItems = [
@@ -18,27 +22,30 @@ const services = [
     number: '01',
     title: 'Proyectos',
     copy: 'Planeación, desarrollo técnico, presupuestos, cuantificación, documentación y visualización.',
+    photo: planning,
     icon: <DraftingIcon />,
   },
   {
     number: '02',
     title: 'Supervisión',
     copy: 'Seguimiento técnico, control de avance, calidad, coordinación y verificación en obra.',
+    photo: supervision,
     icon: <SurveyIcon />,
   },
   {
     number: '03',
     title: 'Construcción',
     copy: 'Ejecución de obra civil, adecuaciones e infraestructura con control constructivo.',
+    photo: hall,
     icon: <BuildIcon />,
   },
 ] as const
 
 const heroScenes = [
-  { src: heroStructure, alt: 'Desarrollo estructural conceptual de una obra vertical' },
-  { src: heroTopography, alt: 'Levantamiento topográfico conceptual sobre un terreno en análisis' },
-  { src: renderDemo, alt: 'Render conceptual de una estructura civil antes de su ejecución' },
-  { src: heroInfrastructure, alt: 'Infraestructura vial conceptual con pavimento y drenaje en desarrollo' },
+  { src: survey, alt: 'Escena conceptual: levantamiento con estación total' },
+  { src: planning, alt: 'Escena conceptual: revisión de planos y maqueta' },
+  { src: hall, alt: 'Escena conceptual: montaje de una nave de acero' },
+  { src: street, alt: 'Escena conceptual: pavimentación y drenaje de una calle' },
 ] as const
 
 const technicalCapabilities = [
@@ -59,26 +66,26 @@ const featuredProjects = [
   {
     number: '01',
     category: 'Obra civil industrial',
-    title: 'Sistema estructural conceptual',
+    title: 'Nave industrial de acero',
     scope: 'Planeación técnica · estructura · ejecución civil',
     variant: 'project-card--featured',
-    visual: null,
+    photo: hall,
   },
   {
     number: '02',
     category: 'Adecuación / supervisión',
-    title: 'Intervención técnica conceptual',
+    title: 'Remodelación de vivienda',
     scope: 'Revisión · coordinación · seguimiento',
     variant: 'project-card--supervision',
-    visual: <SupervisionCapabilityVisual />,
+    photo: supervision,
   },
   {
     number: '03',
     category: 'Infraestructura civil',
-    title: 'Conexión de infraestructura conceptual',
+    title: 'Pavimentación y drenaje urbano',
     scope: 'Criterios técnicos · geometría · integración',
     variant: 'project-card--infrastructure',
-    visual: <InfrastructureCapabilityVisual />,
+    photo: street,
   },
 ] as const
 
@@ -88,21 +95,21 @@ const conceptStages = [
     title: 'Conceptualización',
     copy: 'Levantamiento, alcance, criterios técnicos y planeación.',
     label: 'Plano',
-    visual: <BlueprintStageVisual />,
+    photo: drawing,
   },
   {
     number: '02',
     title: 'Visualización',
     copy: 'Modelado, renderizado, cuantificación y representación.',
     label: 'Render',
-    visual: <ModelStageVisual />,
+    photo: model,
   },
   {
     number: '03',
     title: 'Ejecución',
     copy: 'Construcción, supervisión y seguimiento.',
     label: 'Obra',
-    visual: <ExecutionStageVisual />,
+    photo: construction,
   },
 ] as const
 
@@ -259,11 +266,12 @@ function App() {
             <SectionHeading
               kicker="Lo que hacemos"
               title={<>Ingeniería que conecta<br /><span>visión y ejecución.</span></>}
-              copy="Tres áreas que trabajan como un solo sistema para desarrollar proyectos con claridad técnica y control."
+              copy="Tres servicios para definir el proyecto, verificar la obra y ejecutar la construcción. Imágenes conceptuales."
             />
             <div className="services__grid">
               {services.map((service) => (
                 <article className="service-card" key={service.title}>
+                  <img className="service-photo" src={service.photo} alt={`Escena conceptual de ${service.title.toLowerCase()}`} loading="lazy" />
                   <div className="service-card__top"><span>{service.number}</span>{service.icon}</div>
                   <h3>{service.title}</h3>
                   <p>{service.copy}</p>
@@ -282,12 +290,10 @@ function App() {
               copy="Escenarios conceptuales. Sectores de aplicación: industrial, comercial, residencial, edificación, urbanización, infraestructura y remodelaciones."
             />
             <div className="projects__editorial">
-              {featuredProjects.map((project, index) => (
+              {featuredProjects.map((project) => (
                 <article className={`project-card ${project.variant}`} key={project.title}>
                   <div className="project-card__visual" aria-hidden="true">
-                    {index === 0 ? (
-                      <img src={renderDemo} alt="" loading="lazy" decoding="async" />
-                    ) : project.visual}
+                    <img src={project.photo} alt="" loading="lazy" decoding="async" />
                     <span className="project-card__index">{project.number}</span>
                     <span className="demo-label">Proyecto demostrativo</span>
                   </div>
@@ -307,13 +313,13 @@ function App() {
             <SectionHeading
               kicker="Del concepto a la ejecución"
               title={<>Pensar, visualizar,<br /><span>hacer realidad.</span></>}
-              copy="Visualizamos cada proyecto antes de llevarlo a obra."
+              copy="Una edificación comercial de tres niveles, representada en tres etapas. Observa el acceso en esquina y el ritmo de sus vanos."
             />
             <div className="concept__flow">
               {conceptStages.map((stage, index) => (
                 <article className="concept-stage" key={stage.title}>
                   <div className="concept-stage__visual" aria-hidden="true">
-                    {stage.visual}
+                    <img src={stage.photo} alt="" loading="lazy" />
                     <span>{stage.label}</span>
                   </div>
                   <div className="concept-stage__copy">
@@ -330,28 +336,8 @@ function App() {
         </section>
 
         <section className="visualization section" id="visualizacion" aria-labelledby="visualization-title">
-          <div className="container visualization__grid">
-            <div className="visualization__media">
-              <img
-                src={renderDemo}
-                alt="Render conceptual demostrativo de una estructura civil industrial"
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="demo-label">Render demostrativo</span>
-              <div className="visualization__reticle" aria-hidden="true"><span /><span /></div>
-            </div>
-            <div className="visualization__content">
-              <p className="eyebrow eyebrow--light"><span /> Visualización y planeación técnica</p>
-              <h2 id="visualization-title">Visualización antes de <em>construir.</em></h2>
-              <p>La topografía, la visualización, los presupuestos y la documentación técnica pueden contratarse individualmente o integrarse al proyecto.</p>
-              <dl className="visualization__details">
-                <div><dt>01</dt><dd>Análisis y levantamientos</dd></div>
-                <div><dt>02</dt><dd>Presupuesto y cuantificación</dd></div>
-                <div><dt>03</dt><dd>Modelado y decisiones técnicas</dd></div>
-              </dl>
-              <small>Visual conceptual temporal · pendiente de sustituir por material propio</small>
-            </div>
+          <div className="container">
+            <SectionHeading kicker="Capacidades técnicas complementarias" title={<span id="visualization-title">Apoyo técnico a la medida.</span>} copy="Contrata cada capacidad individualmente o intégrala a los servicios de proyecto, supervisión y construcción." />
           </div>
           <div className="container technical-capabilities" aria-label="Capacidades técnicas complementarias">
             {technicalCapabilities.map(([title, copy, icon], index) => (
@@ -384,7 +370,7 @@ function App() {
           <div className="container">
             <div className="principles__intro">
               <p className="eyebrow eyebrow--light"><span /> Cómo trabajamos</p>
-              <h2 id="principles-title">Cuatro principios.<br /><em>Un mismo estándar.</em></h2>
+              <h2 id="principles-title">Criterios para <em>decidir en obra.</em></h2>
             </div>
             <div className="principles__grid">
               {differentiators.map(([number, title, copy]) => (
@@ -474,26 +460,6 @@ function EngineeringDetailVisual() {
       <g className="engineering-detail__dimensions"><path d="M110 455h420M110 447v16M530 447v16M68 190V438M60 190h16M60 438h16" /><circle cx="126" cy="205" r="6" /><circle cx="514" cy="205" r="6" /><circle cx="320" cy="274" r="6" /></g>
     </svg>
   )
-}
-
-function SupervisionCapabilityVisual() {
-  return <svg className="capability-visual" viewBox="0 0 500 260"><path className="capability-visual__soft" d="M58 48h384v170H58zM58 90h384M148 48v170M238 48v170M328 48v170" /><path d="M94 176h52l42-54 55 28 52-64 70 38 48-50" /><circle cx="94" cy="176" r="7" /><circle cx="188" cy="122" r="7" /><circle cx="243" cy="150" r="7" /><circle cx="295" cy="86" r="7" /><circle cx="365" cy="124" r="7" /><path className="capability-visual__accent" d="m350 184 18 18 42-48" /></svg>
-}
-
-function InfrastructureCapabilityVisual() {
-  return <svg className="capability-visual" viewBox="0 0 500 260"><path className="capability-visual__soft" d="M28 216h444M80 216l92-120h156l92 120M172 96h156M114 172h272M196 96l-34 120M304 96l34 120" /><path d="M56 216h388M118 216l80-120h104l80 120M210 96l-22 120M290 96l22 120" /><path className="capability-visual__accent" d="M250 96v120M228 148h44M218 190h64" /></svg>
-}
-
-function BlueprintStageVisual() {
-  return <svg className="story-visual story-visual--blueprint" viewBox="0 0 420 230"><path className="story-visual__grid" d="M0 46h420M0 92h420M0 138h420M0 184h420M70 0v230M140 0v230M210 0v230M280 0v230M350 0v230" /><path d="M60 185h300M88 185V88h244v97M88 88h244M130 88V52h160v36M166 185v-58h88v58M210 52v133" /><path className="story-visual__accent" d="M58 204h304M58 198v12M362 198v12M48 80v112M42 80h12M42 192h12" /></svg>
-}
-
-function ModelStageVisual() {
-  return <svg className="story-visual story-visual--model" viewBox="0 0 420 230"><path className="story-visual__soft" d="m72 158 140 52 136-64-140-52-136 64Zm0 0v-52l136-62 140 50v52" /><path d="m104 143 106 40 106-50-108-39-104 49Zm0 0v-43l104-48 108 38v43M208 52v42M104 100l104 38 108-48" /><path className="story-visual__accent" d="m208 138 108-48v43l-106 50v-45Z" /></svg>
-}
-
-function ExecutionStageVisual() {
-  return <svg className="story-visual story-visual--execution" viewBox="0 0 420 230"><path className="story-visual__soft" d="M32 196h356M56 196V82h308v114M56 82h308M88 82V42h244v40" /><path d="M86 196v-72h248v72M86 124h248M144 124v72M276 124v72M210 42v154" /><path className="story-visual__accent" d="m56 196 88-72 66 72 66-72 58 72" /></svg>
 }
 
 function RenderCapabilityIcon() {
