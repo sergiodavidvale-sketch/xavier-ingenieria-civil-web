@@ -1,0 +1,38 @@
+# Arquitectura y requisitos — propuesta inicial
+
+**Fecha:** 2026-12-09. Estado PROPOSED. No hay backend, base de datos, CRM, autenticación o CMS implementados. No se ha seleccionado proveedor.
+
+## Estado y arquitectura objetivo
+
+Actual: React + TypeScript + Vite, CSS, GitHub Actions y Pages; siteConfig.ts mantiene datos provisionales y App.tsx los textos; publicación estática. Mantener esta base mientras sea adecuada. Evaluar modularización conforme crezcan páginas, componentes y contenido; no hacer refactor general sin necesidad probada.
+
+Objetivo por capas:
+- Sitio público: identidad, oferta, proyectos, contenido multimedia optimizado, CTA y formulario.
+- Capa de contenido: fichas estructuradas, derivados públicos y proceso de actualización; evaluar CMS solamente si el equipo necesita edición sin código.
+- API o funciones de servidor: validación, protección contra abuso, folio y registro; ninguna credencial privada en el navegador.
+- Base de datos (relacional como hipótesis inicial): solicitudes, prospectos, clientes, oportunidades, actividades, referencias a cotizaciones, usuarios/roles y eventos. Datos reales fuera de Git.
+- Panel privado: autenticación, permisos por rol, búsqueda, estados, responsable y seguimiento; no acceso público.
+- Servicio de correo: confirmación y notificación interna después de registrar solicitud; cola/outbox o mecanismo recuperable con reintentos y deduplicación.
+- Entornos y operación: desarrollo/datos sintéticos, staging y producción segregados; backups probados, logs minimizados, monitoreo, rollback.
+
+## Captación — flujo mínimo propuesto
+
+Visitante → formulario y aviso aplicable → API valida y controla abuso → guarda solicitud y folio único en una operación consistente → muestra acuse con folio → encola correo de confirmación y notificación interna → gestión asigna responsable y estado. Si falla el correo, conservar el registro y reintentar sin duplicar solicitudes; no afirmar envío exitoso antes de confirmación. Si falla la persistencia, no emitir acuse falso. Evitar datos excesivos.
+
+Campos candidatos: nombre, empresa opcional, correo/teléfono según necesidad, ubicación aproximada de proyecto, tipo/servicio, descripción y autorización/aviso cuando aplique. Presupuesto y adjuntos solo si se justifican y se diseñan permisos/seguridad. IDs generados del lado servidor; formato de folio definitivo sujeto a identidad y decisión.
+
+Estados comerciales propuestos: Nuevo → Contactado → Visita/Calificación → Cotización → Negociación → Ganado/Perdido. Mantener trazabilidad de transición, fecha, responsable y notas; no implementar envío automático por cada estado sin aprobación. Convertir a cliente sin perder relación con solicitud y oportunidad.
+
+## Gate de decisiones técnicas (P4)
+
+Comparar alternativas por costo total, facilidad de operación, seguridad, privacidad, ubicación/portabilidad de datos, copias y restauración, límites de servicio, soporte y dependencia del proveedor. Evaluar hosting frontend y API, DB administrada, correo transaccional, medios/CMS y autenticación. Elegir solo después de requisitos WEB-010 y aprobación WEB-011. No contratar servicios en este checkpoint.
+
+## Seguridad y privacidad — antes de cualquier dato real
+
+Clasificar datos y propósitos; definir aviso y requisitos legales vigentes con revisión competente antes de habilitar captación; acceso mínimo y segregación por entorno; autorización en servidor; secretos fuera de Git/frontend; cifrado en tránsito, retención y borrado, backups/restauración, validación de entradas, control de abuso/spam y logs sin PII. Verificar permisos y pruebas negativas (usuario no autorizado, registros ajenos, errores de red, duplicados, fallos de correo). No incluir datos de prospectos/clientes, cotizaciones privadas ni datos de socios en docs públicas, commits, issues o PR. Usar datos ficticios en pruebas/demos.
+
+El futuro hosting/stack puede cambiar de acuerdo con requisitos. GitHub Pages no ejecuta backend; no se debe intentar alojar secretos, base de datos o lógica privada dentro del bundle estático.
+
+## Fuera de alcance de Production v1.0
+
+Portal de clientes y gestión integral de proyectos/obra, ERP, pagos, automatizaciones avanzadas. Revisar después de demostrar valor del flujo básico. Gestión comercial v1 es ligera, no un sistema contable ni gestión completa de obra.
