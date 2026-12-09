@@ -6,7 +6,7 @@
 
 ## Objetivo y límites
 
-Transformar la demo XAVA en el producto digital corporativo **FRACXA**, con publicación de fotografías, renders, videos y proyectos reales, captación de oportunidades, gestión comercial y lanzamiento productivo. No se selecciona proveedor de backend, dominio, CMS, correo ni hosting definitivo en este checkpoint. El usuario aprobó FRACXA el 2026-12-09 como marca definitiva y nombre del producto digital, en correspondencia nominal con **FRACXA, S.A. de C.V.**; la ejecución visual sigue pendiente y el estado jurídico de la sociedad se verifica por separado.
+Transformar la demo XAVA en el producto digital corporativo **FRACXA**, con publicación de fotografías, renders, videos y proyectos reales, captación de oportunidades, gestión comercial y lanzamiento productivo. No se selecciona proveedor de backend, dominio, CMS, correo ni hosting definitivo en este checkpoint. El usuario aprobó FRACXA el 2026-12-09 como marca definitiva y nombre del producto digital, en correspondencia nominal con **FRACXA, S.A. de C.V.**; la ejecución visual v0.2 fue aceptada en CP-WEB-009 y el estado jurídico de la sociedad se verifica por separado.
 
 El repositorio actual es la memoria canónica del producto. El repositorio privado `xava-corporate-memory` conserva la formalización jurídica y datos personales de socios; no es una base de datos comercial. No se incorporan prospectos, clientes, cotizaciones reales ni documentos privados al Git público.
 
@@ -35,4 +35,4 @@ No duplicar estados en múltiples documentos: project-status es el punto de entr
 
 ## Próxima acción
 
-WEB-003 aprobado: [brief de identidad FRACXA](WEB-003-BRIEF-FRACXA.md). La [auditoría de V4-B](WEB-001-AUDIT-V4B.md) conserva las evidencias de P0.
+P1 cerrado. [Auditoría visual FRACXA v0.2](WEB-004-VISUAL-REVIEW-FRACXA.md); demo pública autorizada. P2: inventario y preparación de flujo editorial en paralelo. La [auditoría de V4-B](WEB-001-AUDIT-V4B.md) conserva las evidencias de P0.

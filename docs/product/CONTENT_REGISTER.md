@@ -39,7 +39,7 @@ Marca, descriptor, logo, colores, textos, datos de contacto comerciales, cobertu
 
 ## WEB-004 · Preview v0.2 · 2026-12-09
 
-Ocho derivados WebP en [src/assets/fracxa](../../src/assets/fracxa/). Origen: seis composiciones generadas con la herramienta nativa imagegen. Estado DEMO_ONLY. La selección editorial es para revisión local; las personas, edificios y calles representados son ficticios.
+Ocho derivados WebP en [src/assets/fracxa](../../src/assets/fracxa/). Origen: seis composiciones generadas con la herramienta nativa imagegen. Estado DEMO_ONLY. La selección editorial está autorizada para revisión demostrativa pública por CP-WEB-009, no para portafolio real; las personas, edificios y calles representados son ficticios.
 
 | Recurso | Archivo | Consigna de generación y usos |
 |---|---|---|

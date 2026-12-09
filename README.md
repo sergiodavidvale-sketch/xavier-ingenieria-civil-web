@@ -1,6 +1,6 @@
 # FRACXA — producto digital corporativo
 
-Repositorio del producto digital corporativo de **FRACXA**. La landing V4-B conserva por ahora la identidad histórica **XAVA Ingeniería Civil** como baseline visual sin cambios de frontend.
+Repositorio del producto digital corporativo de **FRACXA**. La landing **FRACXA Preview v0.2** está aceptada para publicación demostrativa. V4-B XAVA se conserva como baseline histórica.
 
 ## Programa de evolución — 2026-12-09
 
@@ -8,18 +8,16 @@ Objetivo: identidad corporativa FRACXA, contenido real, sitio corporativo, capta
 
 ## Estado actual
 
-**V4-B deployed**
-
-**Demo v1.0** — V4-B aprobada como baseline funcional (CP-WEB-005).
+**FRACXA Preview v0.2** — aprobada para demo pública (CP-WEB-009); confirmar resultado de Actions y smoke test. XAVA Demo v1.0 sigue recuperable (CP-WEB-005).
 
 La versión pública está disponible en:
 <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>
 
-La marca definitiva del programa es **FRACXA**. La demo V4-B publicada todavía muestra **XAVA Ingeniería Civil** como identidad histórica; no se modificó el frontend en este checkpoint. El repositorio, la ruta local y la URL de GitHub Pages conservan temporalmente el nombre técnico heredado `xavier-ingenieria-civil-web`.
+La marca definitiva del programa es **FRACXA**. La publicación autorizada utiliza la identidad FRACXA; V4-B conserva XAVA como identidad histórica. El repositorio, la ruta local y la URL de GitHub Pages conservan temporalmente el nombre técnico heredado `xavier-ingenieria-civil-web`.
 
 ## Qué existe actualmente
 
-- Branding XAVA Ingeniería Civil.
+- Branding FRACXA Ingeniería Civil y ocho recursos gráficos conceptuales nuevos.
 - Hero secuencial con cuatro escenas conceptuales: topografía, render/previsualización, estructura e infraestructura.
 - Servicios: Proyectos, Supervisión y Construcción.
 - Capacidades complementarias:
