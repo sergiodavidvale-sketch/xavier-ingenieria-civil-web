@@ -1,6 +1,6 @@
 # FRACXA — Project Status (V4-B XAVA baseline)
 
-## Cierre de P0 — 2026-12-09
+## P1 / WEB-003 en revisión — 2026-12-09
 
 - Programa: identidad corporativa, contenido real, sitio, captación, gestión comercial y lanzamiento.
 - **P0 cerrado. WEB-001 y WEB-002 DONE.** El usuario acepta V4-B como Demo v1.0 con las limitaciones documentadas en la [auditoría](product/WEB-001-AUDIT-V4B.md). FRACXA es el nombre definitivo aprobado.
@@ -51,7 +51,7 @@ Ningún recurso conceptual debe atribuirse a una obra, cliente, ubicación o res
 
 ## Known pending decisions
 
-- logotipo, descriptor y sistema visual final de FRACXA;
+- logotipo vectorial y sistema visual final de FRACXA;
 - datos de contacto;
 - cobertura;
 - contenido comercial definitivo;
@@ -68,4 +68,4 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 ## Next session
 
-WEB-003 está disponible para preparar el brief de identidad FRACXA cuando el usuario indique su inicio.
+Revisar con el usuario el [brief de FRACXA Ingeniería Civil](product/WEB-003-BRIEF-FRACXA.md). WEB-004 permanece propuesta.

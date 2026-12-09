@@ -35,4 +35,4 @@ No duplicar estados en múltiples documentos: project-status es el punto de entr
 
 ## Próxima acción
 
-WEB-003 disponible: brief de identidad FRACXA. La [auditoría de V4-B](WEB-001-AUDIT-V4B.md) conserva las evidencias de P0.
+WEB-003 en REVIEW: [brief de identidad FRACXA](WEB-003-BRIEF-FRACXA.md). La [auditoría de V4-B](WEB-001-AUDIT-V4B.md) conserva las evidencias de P0.

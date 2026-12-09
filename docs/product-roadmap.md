@@ -80,7 +80,7 @@ El nombre definitivo **FRACXA** ya está aprobado. Cerrar en WEB-003/004:
 - paleta y tipografías;
 - aplicaciones de marca.
 
-El nombre definitivo aprobado es **FRACXA**, en correspondencia nominal con **FRACXA, S.A. de C.V.** Definir en WEB-003/004 el descriptor, logotipo/isotipo, paleta, tipografías y aplicaciones. No renombrar repositorio, rutas o infraestructura técnica heredada sin una decisión de implementación separada.
+El nombre definitivo aprobado es **FRACXA**, en correspondencia nominal con **FRACXA, S.A. de C.V.** La dirección creativa seleccionada consta en el brief WEB-003. La validación de vectores y aplicaciones corresponde a WEB-004. No renombrar repositorio, rutas o infraestructura técnica heredada sin una decisión de implementación separada.
 
 ## 4. Replace demo assets with owned material
 
@@ -414,4 +414,4 @@ Posible evolución futura:
 
 ## Immediate next step
 
-WEB-003 disponible tras el cierre de P0: brief de identidad FRACXA.
+Revisar el [brief de identidad FRACXA](product/WEB-003-BRIEF-FRACXA.md) con el usuario.
