@@ -13,8 +13,8 @@
 | WEB-007 | P2 | Pipeline de contenido: ingesta, clasificación, optimización, revisión, publicación y retiro; evaluar CMS si aporta valor | 005,006 | PROPOSED |
 | WEB-008 | P3 | Web corporativa implementada en preview: páginas, navegación, portafolio, recursos reales y CTA; sin falsas atribuciones | 004,006,007 | PROPOSED |
 | WEB-009 | P3 | Datos comerciales autorizados, dominio/correo elegidos y plan DNS/hosting/preview; no publicar datos no confirmados | 003,008 | PROPOSED |
-| WEB-010 | P4 | Requisitos de captación: formulario, campos mínimos, folio, estados, destinatarios, errores, notificaciones, métricas | 008 | PROPOSED |
-| WEB-011 | P4 | Arquitectura y modelo de datos aprobados: API/DB/autenticación, proveedores, costo, entornos y plan de migración | 010 | PROPOSED |
+| WEB-010 | P4 | Requisitos de captación: formulario, campos mínimos, folio, estados, destinatarios, errores, notificaciones, métricas | 008 (excepto piloto sintético autorizado) | IN_PROGRESS — [Lead Capture MVP v0.1](WEB-010-LEAD-CAPTURE-MVP.md) |
+| WEB-011 | P4 | Arquitectura y modelo de datos aprobados: API/DB/autenticación, proveedores, costo, entornos y plan de migración | 010 | PROPOSED — piloto Google autorizado, arquitectura definitiva pendiente |
 | WEB-012 | P4 | Gate de privacidad y seguridad: aviso aplicable, acceso, retención, antiabuso, backups y pruebas con datos sintéticos | 011 | PROPOSED |
 | WEB-013 | P5 | Captación operativa en staging: envío validado, persistencia, folio, confirmación y aviso interno, reintentos sin duplicados | 009,010,011,012 | PROPOSED |
 | WEB-014 | P5 | Panel privado de gestión: solicitudes, responsables, estados e historial; acceso autorizado probado | 012,013 | PROPOSED |
@@ -27,4 +27,4 @@ Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/con
 
 ## Criterio de selección
 
-P1 cerrado; publicación demostrativa v0.2 autorizada (CP-WEB-009). P2: WEB-005 recopilación pendiente; preparar en paralelo el diseño del flujo editorial y las fichas (WEB-006/007) con datos sintéticos. No declarar DONE el inventario ni adelantar captación real. Los criterios de cierre y dependencias restantes se mantienen; evaluar CMS según necesidad.
+P1 cerrado; demo v0.2 desplegada (CP-WEB-009/010). Excepción aprobada DEC-WEB-008: adelantar piloto sintético WEB-010 con Google Forms/Sheets/Apps Script/Gmail. Núcleo de registro y dos correos PASS; no cerrar P4/P5 ni alterar gates de privacidad y lanzamiento. Próximo: revisar formulario/automatización y completar prueba restringida con datos sintéticos. P2/P3 siguen pendientes en paralelo; no declarar DONE el inventario ni activar captación real.

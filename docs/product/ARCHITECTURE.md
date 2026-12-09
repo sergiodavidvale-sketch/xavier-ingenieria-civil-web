@@ -1,6 +1,6 @@
 # Arquitectura y requisitos — propuesta inicial
 
-**Fecha:** 2026-12-09. Estado PROPOSED. No hay backend, base de datos, CRM, autenticación o CMS implementados. No se ha seleccionado proveedor.
+**Fecha:** 2026-12-09. Estado PROPOSED. No hay backend, base de datos relacional, CRM, autenticación o CMS integrados al sitio. Se autorizó piloto externo Google para captación en TEST; proveedor productivo definitivo no seleccionado.
 
 ## Estado y arquitectura objetivo
 
@@ -36,3 +36,7 @@ El futuro hosting/stack puede cambiar de acuerdo con requisitos. GitHub Pages no
 ## Fuera de alcance de Production v1.0
 
 Portal de clientes y gestión integral de proyectos/obra, ERP, pagos, automatizaciones avanzadas. Revisar después de demostrar valor del flujo básico. Gestión comercial v1 es ligera, no un sistema contable ni gestión completa de obra.
+
+## Variante temporal — Lead Capture MVP v0.1
+
+DEC-WEB-008 permite adelantar un piloto privado con Google Forms, Sheets, Apps Script y Gmail mientras se prepara contenido real. Ver [arquitectura y prueba del piloto](WEB-010-LEAD-CAPTURE-MVP.md). No hay conexión con frontend ni activador en producción; registro y dos correos sintéticos verificados. La hoja privada no sustituye un CRM ni la futura arquitectura relacional. Mantener configuración e identificadores privados fuera del repositorio. Los gates WEB-010/011/012 se mantienen, y WEB-013 requiere prueba integral y aprobación antes de habilitar solicitudes reales. No contratar dominio para el piloto; dominio/correo corporativo y migración siguen en alcance posterior.

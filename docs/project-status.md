@@ -5,12 +5,12 @@
 - Programa: identidad corporativa, contenido real, sitio, captación, gestión comercial y lanzamiento.
 - **P0 cerrado. WEB-001 y WEB-002 DONE.** El usuario acepta V4-B como Demo v1.0 con las limitaciones documentadas en la [auditoría](product/WEB-001-AUDIT-V4B.md). FRACXA es el nombre definitivo aprobado.
 - Propuesta de organización: [product workspace](product/README.md), [backlog](product/BACKLOG.md) y [checkpoints](product/CHECKPOINTS.md).
-- FRACXA Preview v0.2 aceptada (a59aec0). Integración y publicación demostrativa autorizadas; confirmar build/deploy del merge y smoke test antes de afirmar publicación exitosa.
+- FRACXA Preview v0.2 aceptada (a59aec0), PR #25 integrado en 86e2ec1; Actions run 48403920591 build y deploy SUCCESS. Smoke test público directo pendiente.
 - Sistema visual aprobado; proveedores, dominio, canales comerciales y arquitectura productiva pendientes. La situación jurídica vigente se consulta en la memoria privada; no se publica automáticamente.
 
 ## Current version
 
-FRACXA Preview v0.2 — candidata aprobada para publicación demostrativa. V4-B recuperable como Demo v1.0.
+FRACXA Preview v0.2 — demo publicada según GitHub Actions. V4-B recuperable como Demo v1.0. Lead Capture MVP v0.1 externo, en TEST y no integrado.
 
 ## Current deployment
 
@@ -22,7 +22,7 @@ FRACXA Preview v0.2 — candidata aprobada para publicación demostrativa. V4-B 
 
 ## Current status
 
-P0 y P1 cerrados. WEB-004 DONE. Publicación de v0.2 autorizada; resultado de deployment por verificar en Actions. Baseline histórica: `eca456e658e3e27e987fe1c4c1eb6edd5ac7a45e`.
+P0 y P1 cerrados. WEB-004 DONE. Deployment de v0.2 confirmado en Actions; smoke test público pendiente. WEB-010 IN_PROGRESS (piloto privado autorizado). Baseline histórica: `eca456e658e3e27e987fe1c4c1eb6edd5ac7a45e`.
 
 ## What works
 
@@ -64,4 +64,4 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 ## Next session
 
-Verificar despliegue demostrativo de v0.2 y recabar retroalimentación. P2: iniciar inventario de material real y definir fichas, estados y flujo editorial en paralelo; usar datos sintéticos mientras falten contenidos. [Auditoría visual](product/WEB-004-VISUAL-REVIEW-FRACXA.md), CP-WEB-009. No activar captación ni correo real.
+[Lead Capture MVP v0.1](product/WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-010: registro privado y dos correos de prueba PASS. Próximo: revisar formulario/automatización, preparar prueba integral restringida y completar requisitos/privacidad antes de integración pública. P2/P3 pendientes en paralelo: inventario y flujo editorial. No activar captación ni correo a clientes reales.

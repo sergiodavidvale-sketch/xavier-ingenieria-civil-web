@@ -72,3 +72,9 @@ El usuario seleccionó el descriptor Ingeniería Civil y el concepto de precisi�
 **APPROVED:** usuario acepta Preview v0.2 como referencia visual y solicita publicarla para revisión. P1 cerrado; deuda no bloqueante REF-01–04 en [auditoría](product/WEB-004-VISUAL-REVIEW-FRACXA.md). Publicación intermedia estática, sin declarar lanzamiento productivo, sin datos reales, formulario, envío de correo ni nueva infraestructura. Conservar baseline XAVA y v0.1.
 
 **Dirección solicitada para P2:** preparar infraestructura de contenido mientras se recopila material real. Empezar por fichas estructuradas, estados editoriales, derivados optimizados y preview; evaluar CMS/panel de edición si aporta valor. No se seleccionan proveedores ni se modifica arquitectura comercial sin gates. Requisitos de captación, seguridad y automatización permanecen en P4–P5.
+
+## DEC-WEB-008 — Piloto anticipado de captación con Google (2026-12-09)
+
+**APPROVED para piloto privado:** el usuario autoriza utilizar su cuenta Google personal como administración temporal, Sheets privado, Google Forms y Apps Script/Gmail para probar registro, folio, confirmación y aviso interno. No adquirir dominio ni servicio de pago ahora. Atención comercial posterior por responsable humano; destinatarios finales y Reply-To pendientes de configuración privada. El usuario ejecutó prueba sintética y solicita documentar el resultado.
+
+**Excepción acotada de secuencia:** adelantar WEB-010 y exploración de WEB-011/013 exclusivamente en TEST, sin esperar P2/P3. No equivale a aceptar la arquitectura productiva, cerrar fases, activar un formulario público o enviar a terceros. Mantener gate de privacidad/seguridad WEB-012, pruebas integrales y aprobación expresa de activación. [Evidencia CP-WEB-010](product/WEB-010-LEAD-CAPTURE-MVP.md).
