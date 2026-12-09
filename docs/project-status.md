@@ -64,6 +64,6 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 ## Next session
 
-[Lead Capture MVP v0.3 TEST](product/WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-011: formulario aprobado y E2E sintético PASS. Próximo: verificar cierre TEST y ejecutar un incremento consolidado de script, configuración privada, aviso, integración visual y QA. Activación pública sujeta a gates y autorización. P2/P3 pendientes en paralelo: inventario y flujo editorial. No activar captación ni correo a clientes reales.
+[Lead Capture MVP](product/WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-012. Contacto y ancla de privacidad verificados en preview con captación deshabilitada. Preparación v0.4 PASS reportada por el usuario. E2E v0.4, aviso aprobado, permisos y autorización de activación pendientes.
 
 Nota de publicación: Actions de v0.2 SUCCESS; usuario reportó página anterior/sin formulario. Código canónico revisado muestra FRACXA y contacto provisional. No se verificó render público; comprobarlo tras próximo despliegue, no confundir con v0.3.

@@ -399,13 +399,26 @@ function App() {
           <div className="container contact__grid">
             <div>
               <p className="eyebrow eyebrow--light"><span /> Hablemos</p>
-              <h2>¿Tienes un proyecto<br /><em>en mente?</em></h2>
+              <h2>Construyamos tu <em>próximo proyecto</em></h2>
             </div>
             <div className="contact__status">
               <span aria-hidden="true" />
-              <p>Próximamente habilitaremos nuestros canales de contacto.</p>
+              <p>Describe el alcance, la ubicación y los servicios de ingeniería civil que necesitas.</p>
+              {siteConfig.contact.respondentUrl ? (
+                <a className="button button--primary" href={siteConfig.contact.respondentUrl}>Cuéntanos sobre tu proyecto</a>
+              ) : (
+                <>
+                  <button type="button" className="button" disabled>Cuéntanos sobre tu proyecto</button>
+                  <small>La recepción de solicitudes aún no está disponible.</small>
+                </>
+              )}
+              <a className="privacy-link" href="#aviso-de-privacidad">Consultar el aviso de privacidad</a>
             </div>
           </div>
+        </section>
+        <section className="container privacy-notice" aria-labelledby="aviso-de-privacidad">
+          <h2 id="aviso-de-privacidad" tabIndex={-1}>Aviso de privacidad integral</h2>
+          <p>El aviso integral está pendiente de aprobación. Se publicará aquí antes de habilitar las solicitudes.</p>
         </section>
       </main>
 
@@ -415,7 +428,7 @@ function App() {
           <p>{siteConfig.descriptor}</p>
           <a href="#inicio">Volver arriba <span>↑</span></a>
         </div>
-        <div className="container footer__bottom"><span>© {new Date().getFullYear()} FRACXA Ingeniería Civil</span><span>{siteConfig.statusNote}</span></div>
+        <div className="container footer__bottom"><span>© {new Date().getFullYear()} FRACXA Ingeniería Civil</span><a className="privacy-link" href="#aviso-de-privacidad">Aviso de privacidad</a><span>{siteConfig.statusNote}</span></div>
       </footer>
     </>
   )

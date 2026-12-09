@@ -1,6 +1,6 @@
-# FRACXA — Lead Capture MVP (v0.3 TEST)
+# FRACXA — Lead Capture MVP (preview de contacto)
 
-**Fecha:** 2026-12-09. **Estado actual:** circuito integral sintético PASS; formulario aprobado; preparación de activación pendiente. **Checkpoints:** CP-WEB-010 y CP-WEB-011. **Decisión:** DEC-WEB-008.
+**Estado vigente:** CP-WEB-012, preview local con captación deshabilitada. Evidencia histórica v0.3 TEST en CP-WEB-011.
 
 ## Objetivo y alcance
 
@@ -83,3 +83,13 @@ Conservar mismo Forms, Sheets, esquema de 16 columnas, identidad, frontend React
 5. Mantener P2/P3 pendientes en paralelo y P4/P5 abiertos hasta cumplir gates. Sin nuevas dependencias, servicios de pago o infraestructura para este MVP.
 
 Documentación únicamente; no se modificó script en Google, formulario, hoja, permisos ni frontend en este checkpoint. No se repitieron pruebas de correo. Playbook global local no accesible desde conector; aplicar AGENTS.md/WORKFLOW.md. Build, navegador y git diff --check local NOT_RUN. Cierre de TEST y copia privada independiente pendientes.
+
+## CP-WEB-012 — Integración de contacto en preview
+
+El usuario reporta preparación v0.4 PASS sobre los mismos recursos: nueve preguntas, dieciséis columnas, un activador TEST, formulario sin publicar y sin envíos en la preparación. El E2E exitoso anterior corresponde a v0.3. No se verificó ni modificó la cuenta Google desde este incremento.
+
+Se eligió enlace directo al formulario existente. La configuración de sitio queda vacía hasta autorización del enlace público de encuestado. Contacto y footer enlazan al apartado local `#aviso-de-privacidad`. La preview muestra un marcador de aviso pendiente y el CTA deshabilitado.
+
+**Activación manual pendiente.** El administrador debe validar el circuito v0.4 TEST con acceso restringido, una solicitud sintética, una fila nueva y dos correos al administrador. Comprobar duplicados, datos inválidos, cuota/falla y suspensión; despublicar tras la prueba. Revisar privacidad, permisos, retención y tratamiento por el proveedor. Antes de abrir solicitudes, aprobar y comprobar la accesibilidad pública del aviso vigente, completar la configuración privada y autorizar expresamente la operación y el enlace. Ante una incidencia, suspender la captación y mantener el CTA deshabilitado.
+
+PASS local: lint, typecheck, build, diff y Chrome a 390/1440 px (CTA deshabilitado, ambas anclas con Enter, foco en el título y continuación con Tab al footer, sin overflow). Integración real, E2E v0.4 y verificación pública: NOT_RUN. WEB-012/013 abiertos.

@@ -82,3 +82,5 @@ El usuario seleccionó el descriptor Ingeniería Civil y el concepto de precisi�
 ## DEC-WEB-009 — Aprobación de formulario y mínima intervención (2026-12-09)
 
 **APPROVED:** nueve campos y diseño del formulario; piloto E2E TEST satisfactorio (CP-WEB-011). Usuario solicita consolidar pendientes y evitar sobreingeniería. Preservar Forms/Sheets/Gmail y automatización validada; una versión consolidada de Apps Script con configuración privada y modo TEST/comercial, aviso e integración visual en un incremento de trabajo. No crear nuevos recursos/proveedores, CRM o backend propio. Propuesta de integración soportada mediante iframe/enlace, evitando endpoints no documentados. Mantener privacidad, QA, autorización y verificación pública como condiciones de activación, no como ciclos de desarrollo independientes. [Plan](product/WEB-010-LEAD-CAPTURE-MVP.md).
+
+**Aplicación de DEC-WEB-009 (CP-WEB-012):** enlace directo de encuestado como MVP. La preview usa configuración vacía y marcador de aviso hasta las aprobaciones correspondientes.
