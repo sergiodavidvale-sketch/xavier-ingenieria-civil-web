@@ -15,7 +15,7 @@
 | WEB-009 | P3 | Datos comerciales autorizados, dominio/correo elegidos y plan DNS/hosting/preview; no publicar datos no confirmados | 003,008 | PROPOSED |
 | WEB-010 | P4 | Requisitos de captación: formulario, campos mínimos, folio, estados, destinatarios, errores, notificaciones, métricas | 008 (excepto piloto sintético autorizado) | IN_PROGRESS — [Lead Capture MVP](WEB-010-LEAD-CAPTURE-MVP.md), preview local deshabilitada / v0.4 TEST pendiente |
 | WEB-011 | P4 | Arquitectura y modelo de datos aprobados: API/DB/autenticación, proveedores, costo, entornos y plan de migración | 010 | PROPOSED — piloto Google autorizado, arquitectura definitiva pendiente |
-| WEB-012 | P4 | Gate de privacidad y seguridad: aviso aplicable, acceso, retención, antiabuso, backups y pruebas con datos sintéticos | 011 | PROPOSED — aprobación de aviso, permisos y retención pendientes |
+| WEB-012 | P4 | Gate de privacidad y seguridad: aviso aplicable, acceso, retención, antiabuso, backups y pruebas con datos sintéticos | 011 | PROPOSED — aviso v1.0 aprobado internamente; aplicación, permisos, proveedor y retención operativa pendientes |
 | WEB-013 | P5 | Captación operativa en staging: envío validado, persistencia, folio, confirmación y aviso interno, reintentos sin duplicados | 009,010,011,012 (excepto piloto sintético autorizado) | PROPOSED — E2E v0.3 PASS; E2E v0.4 pendiente |
 | WEB-014 | P5 | Panel privado de gestión: solicitudes, responsables, estados e historial; acceso autorizado probado | 012,013 | PROPOSED |
 | WEB-015 | P6 | Gestión comercial mínima: prospectos, clientes, oportunidades y cotizaciones/referencias; seguimiento y filtros | 014 | PROPOSED |

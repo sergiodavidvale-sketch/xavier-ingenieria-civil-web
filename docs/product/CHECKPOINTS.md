@@ -79,3 +79,5 @@ Usuario aprueba nueve campos y presentación; v0.2 TypeError corregido por v0.2.
 ## CP-WEB-012 — WEB-010 / contacto en preview deshabilitada
 
 Rama `agent/web-010-lead-capture-mvp`, PR #26, desde `569dbf4`. Un incremento de contacto, configuración de enlace vacía y ancla de privacidad enlazada desde contacto y footer. Lint, typecheck, build, diff y revisión local 390/1440 px PASS. Evidencia previa de las demás secciones en CP-WEB-008. [Estado v0.4 y pendientes manuales](WEB-010-LEAD-CAPTURE-MVP.md#cp-web-012--integración-de-contacto-en-preview). Integración real NOT_RUN. WEB-010 IN_PROGRESS; WEB-012/013 abiertos.
+
+Complemento CP-WEB-012: revisión remota de `efb9eaf` confirma contacto condicional y privacidad provisional, PR #26 abierto. Instalación v0.4 PASS por captura; destinatarios definidos y aviso v1.0 aprobado internamente (12 meses propuestos aceptados); propiedades, proveedor, permisos, aviso público y E2E v0.4 aún pendientes. Ver detalle en WEB-010. Mantener un único checkpoint de implementación; no se repite QA visual ni se cambia código.

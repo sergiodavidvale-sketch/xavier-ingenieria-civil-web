@@ -10,7 +10,7 @@
 
 ## Current version
 
-FRACXA Preview v0.2 — demo publicada según GitHub Actions. V4-B recuperable como Demo v1.0. Lead Capture MVP v0.3 externo, E2E TEST PASS, no integrado.
+FRACXA Preview v0.2 — demo publicada según GitHub Actions. V4-B recuperable como Demo v1.0. Lead Capture MVP v0.4 instalado en TEST; E2E v0.3 PASS. Preview v0.3 candidata (`efb9eaf`), contacto preparado/deshabilitado, sin merge ni despliegue.
 
 ## Current deployment
 
@@ -64,6 +64,6 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 ## Next session
 
-[Lead Capture MVP](product/WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-012. Contacto y ancla de privacidad verificados en preview con captación deshabilitada. Preparación v0.4 PASS reportada por el usuario. E2E v0.4, aviso aprobado, permisos y autorización de activación pendientes.
+[Lead Capture MVP](product/WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-012. Contacto y ancla de privacidad verificados en preview con captación deshabilitada. Preparación v0.4 PASS reportada por el usuario. Aviso v1.0 aprobado internamente; E2E v0.4, guardado de propiedades, aplicación del aviso, condiciones de Google, permisos y autorización de activación pendientes.
 
 Nota de publicación: Actions de v0.2 SUCCESS; usuario reportó página anterior/sin formulario. Código canónico revisado muestra FRACXA y contacto provisional. No se verificó render público; comprobarlo tras próximo despliegue, no confundir con v0.3.
