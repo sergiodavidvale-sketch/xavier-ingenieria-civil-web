@@ -1,0 +1,15 @@
+# Checkpoints del producto digital
+
+Registro cronológico de trabajo. Cada entrada debe identificar evidencia y diferenciar documentación, código, build, publicación y aceptación. Las tareas se gestionan en BACKLOG; las decisiones en ../decision-log.md.
+
+## CP-WEB-001 — 2026-12-09 — Reanudación y organización de la memoria
+
+- Fase: planificación P0. Tarea siguiente: WEB-001.
+- Baseline: V4-B documentada como desplegada, rama `agent/initial-mvp`; demo pendiente de auditoría de aceptación. No se ha congelado Demo v1.0.
+- Fuentes consultadas desde GitHub: README, AGENTS, project-status, product-roadmap, decision-log, package.json, src/siteConfig.ts, workflow deploy y puente de memoria corporativa.
+- Hallazgos: instrucciones limitadas a landing estática; roadmap previo sin backlog operativo ni checkpoints específicos; contactos provisionales; no hay backend/DB/CRM; identidad comercial final y activos reales pendientes; memoria corporativa pública rezagada frente a fuente privada.
+- Entregable de este checkpoint: índice de producto, flujo, backlog, registro de contenido, arquitectura propuesta y checkpoints; actualización de documentos de entrada y secuencia de gates. Documentación solamente; no aprobar de oficio diseño, stack futuro, marca ni lanzamiento.
+- Rama de trabajo: `agent/product-workspace-roadmap-20261209`. El PR asociado y su diff son la evidencia de integración; verificar estado antes de dar por integrado.
+- QA prevista para este checkpoint: comprobar links/rutas, estados, coherencia y diff docs-only. No se ejecutó npm ni se verificó renderizado en navegador porque no se modifica código y el alcance es organización documental.
+- Bloqueos: playbook global local no accesible desde el conector GitHub; consultar cuando se trabaje en terminal. Auditoría visual, datos corporativos autorizados, identidad definitiva y medios reales aún pendientes. No se asume que los trámites corporativos estén concluidos.
+- Próximo paso: WEB-001, auditoría visual/funcional V4-B con evidencias de dispositivos; documentar hallazgos y gate P0. Mantener sitio publicado sin modificaciones de contenido hasta la revisión.
