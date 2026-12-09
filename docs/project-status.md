@@ -3,9 +3,9 @@
 ## Checkpoint de planificación — 2026-12-09
 
 - Programa: identidad corporativa, contenido real, sitio, captación, gestión comercial y lanzamiento.
-- Fase activa: **P0 — cierre de baseline**, tarea **WEB-001 READY**, auditoría visual/funcional por iniciar.
+- Fase activa: **P0 — cierre de baseline**, tarea **WEB-001 IN_PROGRESS**. [Auditoría estática y CI](product/WEB-001-AUDIT-V4B.md) completadas; aceptación en navegador pendiente. FRAXA es el nombre de trabajo indicado por el usuario para P1, sujeto a confirmar grafía y relación con denominación legal.
 - Propuesta de organización: [product workspace](product/README.md), [backlog](product/BACKLOG.md) y [checkpoints](product/CHECKPOINTS.md).
-- Estado de código/publicación: V4-B documentada; no hay cambio de código ni nueva versión en este checkpoint. No se ha comprobado renderizado en esta sesión.
+- Estado de código/publicación: V4-B documentada; no hay cambio de código ni nueva versión en este checkpoint. GitHub Actions run 48330238102: build y deploy exitosos; renderizado no comprobado por falta de acceso a la URL.
 - Marca definitiva, proveedores, dominio y arquitectura productiva pendientes de aprobación. La situación jurídica vigente se consulta en la memoria privada; no se publica automáticamente.
 
 ## Current version
@@ -70,7 +70,7 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 La siguiente sesión debe comenzar con:
 
-**Auditoría visual final de aceptación de V4-B.**
+**Completar auditoría visual y funcional de V4-B en navegador (WEB-001).** Consultar hallazgos y pruebas pendientes en [WEB-001](product/WEB-001-AUDIT-V4B.md).
 
 Después de esa auditoría se decidirá si:
 
