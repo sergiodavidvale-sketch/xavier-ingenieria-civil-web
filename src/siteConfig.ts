@@ -1,5 +1,5 @@
 export const siteConfig = {
-  brand: 'XAVA Ingeniería Civil',
+  brand: 'FRACXA Ingeniería Civil',
   descriptor: 'Proyectos · Supervisión · Construcción',
   contact: {
     email: '',

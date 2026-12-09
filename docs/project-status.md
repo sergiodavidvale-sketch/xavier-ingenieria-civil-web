@@ -68,4 +68,4 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 ## Next session
 
-Aprobado el [brief de FRACXA Ingeniería Civil](product/WEB-003-BRIEF-FRACXA.md). WEB-004 autorizado.
+Aprobado el [brief de FRACXA Ingeniería Civil](product/WEB-003-BRIEF-FRACXA.md). WEB-004 en REVIEW en `agent/web-004-fracxa-preview`. Revisar la landing local y sus variantes responsive.

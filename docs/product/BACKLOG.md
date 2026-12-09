@@ -7,7 +7,7 @@
 | WEB-001 | P0 | Auditoría V4-B: navegación, hero, oferta, contacto, responsive, accesibilidad básica, rendimiento y honestidad de demo; evidencias y lista de hallazgos | Baseline V4-B | DONE — [QA funcional aceptada](WEB-001-AUDIT-V4B.md) |
 | WEB-002 | P0 | Cierre de correcciones críticas/menores acordadas; congelar Demo v1.0 con commit/tag y aprobación | 001 | DONE — Demo v1.0 (`eca456e`), CP-WEB-005 |
 | WEB-003 | P1 | [Brief de identidad FRACXA](WEB-003-BRIEF-FRACXA.md) | 002 | DONE |
-| WEB-004 | P1 | Sistema visual aprobado: logo/isotipo, paleta, tipografía, componentes, responsive, accesibilidad y aplicaciones | 003 | READY |
+| WEB-004 | P1 | Sistema visual aprobado: logo/isotipo, paleta, tipografía, componentes, responsive, accesibilidad y aplicaciones | 003 | REVIEW |
 | WEB-005 | P2 | Inventario real de fotografías, renders, videos y proyectos; permisos y fichas completas | 003 | PROPOSED |
 | WEB-006 | P2 | Arquitectura de información, textos y oferta verificada; mapa de sitio y prototipos | 004,005 | PROPOSED |
 | WEB-007 | P2 | Pipeline de contenido: ingesta, clasificación, optimización, revisión, publicación y retiro; evaluar CMS si aporta valor | 005,006 | PROPOSED |
@@ -27,4 +27,4 @@ Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/con
 
 ## Criterio de selección
 
-WEB-003 aprobado. WEB-004 autorizado para preview local.
+WEB-003 aprobado. WEB-004 en revisión visual local.
