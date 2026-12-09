@@ -45,3 +45,23 @@ El usuario aprueba V4-B como Demo v1.0 y acepta la deuda y las limitaciones de W
 P1 / WEB-003, rama `agent/web-003-brief-fracxa` desde `e941e8a`. [Brief y referencia conceptual](WEB-003-BRIEF-FRACXA.md). Original PNG inspeccionado, 1448 × 1086 px, SHA-256 `8e51fa34de8cd9025330967f4c0a5971b23040913886a3ae93ac6e1d8392d12d`. Revisión documental y de integridad. Build y navegador: NOT_RUN por alcance documental. Próxima acción: revisión del usuario.
 
 WEB-003 aprobado por el usuario. WEB-004 autorizado para una preview independiente.
+
+## CP-WEB-007 — 2026-12-09 — Preview visual FRACXA
+
+WEB-003 aprobado e integrado por PR #24. WEB-004 en REVIEW en `agent/web-004-fracxa-preview`, desde `4842a2f`. La referencia XAVA Demo v1.0 sigue en `eca456e`. Para revisar esta rama: `npm run dev -- --host 127.0.0.1 --port 5194`.
+
+Landing React/Vite con marca vectorial para fondos claros y oscuros, fuentes locales, oferta técnica individual o integral, sectores y escenas conceptuales. Referencia PNG original intacta. Revisión local en Chrome a 1440 × 900, 768 × 1024 y 390 × 844: navegación, imágenes, menú móvil y anchura de página. Pausa, reanudación y fallback estático con movimiento reducido verificados en escritorio. Contraste calculado: titular grafito sobre blanco cálido 11,17:1, acento del titular 6,07:1 y texto blanco del CTA 6,83:1. Capturas del primer viewport en los tres tamaños.
+
+Pendiente: visto bueno humano sobre marca y composición. Las escenas siguen siendo demostrativas y los canales de contacto son provisionales.
+
+## CP-WEB-008 — 2026-12-09 — FRACXA preview v0.2
+
+WEB-004 en REVIEW. Desde `7fb07ec` se aplicaron VIS-01–09 de la [auditoría visual](WEB-004-VISUAL-REVIEW-FRACXA.md). El [registro de medios](CONTENT_REGISTER.md) identifica los ocho WebP conceptuales. Galería de tres etapas a partir de un tríptico; imágenes reutilizadas en hero, servicios y escenarios. Cuatro capacidades de contratación individual, superficies claras y footer grafito.
+
+Chrome local: 1440×900 y 768×1024, 13/13 imágenes decodificadas; 390×844, 10/10. En cada tamaño: 7/7 enlaces, nueve secciones, sin desbordamiento horizontal ni excepciones JavaScript. Logo estable antes/después del scroll. Menú móvil y Escape PASS. Pausa/reanudación y movimiento reducido PASS en escritorio; hero fijo en móvil. En v0.1 la marca seguía visible al hacer scroll en Chrome; la observación de impresión no se reprodujo como desaparición del logo.
+
+Contraste de texto secundario sobre tarjeta clara 7,22:1, footer 9,62:1 y CTA principal 6,83:1. Build, lint, typecheck y diff PASS. Capturas PNG completas de escritorio y móvil guardadas localmente fuera de Git. Pendiente: revisión humana de la preview y de sus encuadres.
+
+## CP-WEB-009 — 2026-12-09 — Aceptación visual y autorización de demo pública
+
+Usuario aprueba Preview v0.2 (a59aec0e3f41208cb707f851ddbd6a20723002ff), WEB-004 DONE y P1 cerrado. [Segunda auditoría y deuda REF-01–04](WEB-004-VISUAL-REVIEW-FRACXA.md). Reutilizar evidencia técnica CP-WEB-008; revisión de capturas desktop/móvil favorable, sin repetir QA. Se autoriza integración a agent/initial-mvp y publicación de la demo para revisión; no Production v1.0, ni captación, ni correo real. Tags previos preservados según verificación git del usuario. Código no modificado en este checkpoint. Build/deploy de la integración pendientes de evidencia de Actions; smoke test público pendiente. Próxima fase P2: recopilar contenidos y preparar infraestructura editorial mínima en paralelo; conservar gates de P4 y P5. El playbook global local no es accesible desde el conector; se aplicó AGENTS.md y workflow versionado. Validación documental por revisión; npm y git diff --check local NOT_RUN para este cambio.

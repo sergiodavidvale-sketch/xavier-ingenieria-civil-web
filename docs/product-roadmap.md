@@ -21,12 +21,12 @@ Las fases P0–P7 son los gates operativos; los 23 puntos detallados de abajo se
 | P6 | Gestión comercial | Prospectos, clientes, oportunidades, estados, actividades y cotizaciones básicas; permisos y pruebas de uso |
 | P7 | Production v1.0 | Dominio/correo operativos, SEO, rendimiento, accesibilidad, seguridad, privacidad, backups, QA end-to-end, aprobación y rollback; lanzamiento y operación |
 
-La marca final **FRACXA** fue aprobada el 2026-12-09; su sistema visual y el stack futuro todavía no están seleccionados. Se podrá decidir un lanzamiento corporativo intermedio sin captación, con gate propio, pero Production v1.0 objetivo incluye el flujo comercial acordado. El usuario aprueba cada cambio de fase. Portal de obra/clientes, ERP y funciones avanzadas quedan fuera del alcance inicial.
+La marca final **FRACXA** fue aprobada el 2026-12-09; su sistema visual queda aprobado en CP-WEB-009; el stack futuro todavía no está seleccionado. Se podrá decidir un lanzamiento corporativo intermedio sin captación, con gate propio, pero Production v1.0 objetivo incluye el flujo comercial acordado. El usuario aprueba cada cambio de fase. Portal de obra/clientes, ERP y funciones avanzadas quedan fuera del alcance inicial.
 
 ## Current state
 
-- Versión actual: **V4-B**.
-- Estado: **Demo v1.0 aprobada como baseline funcional**.
+- Versión aprobada para demo pública: **FRACXA Preview v0.2** (a59aec0).
+- Estado: **P0 y P1 cerrados**; publicación demostrativa autorizada, resultado de deployment por verificar. XAVA Demo v1.0 sigue como baseline recuperable.
 - Deployment actual: <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>.
 - Rama canónica de deployment: `agent/initial-mvp`.
 - Stack actual: React + TypeScript + Vite + CSS + GitHub Actions + GitHub Pages.
@@ -414,4 +414,4 @@ Posible evolución futura:
 
 ## Immediate next step
 
-El usuario aprobó el [brief de identidad FRACXA](product/WEB-003-BRIEF-FRACXA.md).
+El usuario aprobó v0.2 y autorizó compartir una demo pública estática (CP-WEB-009), sin activar captación ni confundirla con Production v1.0. P2: recopilar material y diseñar en paralelo la capa de contenido: fichas tipadas de servicios/proyectos, referencias a medios, textos editables, estados borrador/revisión/aprobado/publicado, validación y preview. Comenzar con solución simple y datos sintéticos; evaluar CMS/panel privado solo si la necesidad de edición sin código lo justifica. Los gates P4–P7 y las dependencias de publicación de material real se conservan.
