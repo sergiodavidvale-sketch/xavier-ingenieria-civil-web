@@ -4,7 +4,7 @@
 
 | ID | Fase | Entregable / criterio de aceptación | Depende de | Estado |
 |---|---|---|---|---|
-| WEB-001 | P0 | Auditoría V4-B: navegación, hero, oferta, contacto, responsive, accesibilidad básica, rendimiento y honestidad de demo; evidencias y lista de hallazgos | Baseline V4-B | READY |
+| WEB-001 | P0 | Auditoría V4-B: navegación, hero, oferta, contacto, responsive, accesibilidad básica, rendimiento y honestidad de demo; evidencias y lista de hallazgos | Baseline V4-B | IN_PROGRESS — revisión estática y CI documentadas; [QA navegador pendiente](WEB-001-AUDIT-V4B.md) |
 | WEB-002 | P0 | Cierre de correcciones críticas/menores acordadas; congelar Demo v1.0 con commit/tag y aprobación | 001 | PROPOSED |
 | WEB-003 | P1 | Brief de identidad: marca definitiva, relación marca/razón social, público, propuesta de valor, tono y referencias | 002 | PROPOSED |
 | WEB-004 | P1 | Sistema visual aprobado: logo/isotipo, paleta, tipografía, componentes, responsive, accesibilidad y aplicaciones | 003 | PROPOSED |
@@ -27,4 +27,4 @@ Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/con
 
 ## Criterio de selección
 
-Comenzar WEB-001. Seleccionar una tarea acotada a la vez y cerrar sus criterios antes de abrir otras dependientes. Los IDs son estables: no reutilizarlos si una tarea se elimina o sustituye. Los hallazgos de auditoría se convertirán en tareas nuevas cuando exista evidencia.
+Continuar WEB-001 con pruebas de navegador antes de cerrar P0. FRAXA es el nombre de trabajo indicado para WEB-003; confirmar grafía y relación con razón social. Seleccionar una tarea acotada a la vez y cerrar sus criterios antes de abrir otras dependientes. Los IDs son estables: no reutilizarlos si una tarea se elimina o sustituye. Los hallazgos de auditoría se convertirán en tareas nuevas cuando exista evidencia.
