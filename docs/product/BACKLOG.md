@@ -32,3 +32,5 @@ P1 cerrado; demo v0.2 desplegada (CP-WEB-009/010). Excepción aprobada DEC-WEB-0
 **CP-WEB-011:** sustituye la próxima acción de CP-WEB-010. Formulario aprobado y E2E sintético PASS. Siguiente: [único incremento consolidado](WEB-010-LEAD-CAPTURE-MVP.md#único-incremento-siguiente--preview-v03--captación-mínima) de Apps Script, configuración privada, aviso, integración y QA. Verificar cierre TEST primero. Mantener gates y no habilitar captación real sin aprobación.
 
 **CP-WEB-013:** candidata local v0.3 con CTA habilitado; build público OFF. E2E v0.4 confirmado por el usuario. Revisar candidata y resolver publicación y permisos antes de habilitar solicitudes.
+
+**CP-WEB-014:** v0.3 publicada con aviso; prueba LIVE restringida registrada, notificación comercial recibida. Redeploy del CTA solicitado, no equivale a autorización de recepción pública. Mantener WEB-012/013 abiertos hasta revisar condiciones de proveedores, privacidad y controles pendientes. P2/P3 y restantes fases sin cambios.

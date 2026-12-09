@@ -67,3 +67,7 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 [Lead Capture MVP](product/WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-013. Candidata local v0.3 con aviso aprobado y CTA habilitado solo en modo candidate y aviso desplegable. E2E v0.4, Sheets, Gmail y destinatarios confirmados por el usuario; captación OFF. Pendientes autorización de publicación, verificación pública y decisión de activación.
 
 Nota de publicación: Actions de v0.2 SUCCESS; usuario reportó página anterior/sin formulario. Código canónico revisado muestra FRACXA y contacto provisional. No se verificó render público; comprobarlo tras próximo despliegue, no confundir con v0.3.
+
+## Actualización CP-WEB-014 — 2026-12-09
+
+Preview v0.3 publicada desde merge `801acb7`, Actions 48427540590 SUCCESS. Aviso v1.0 y módulo de contacto visibles según captura. Lead Capture v0.4 en LIVE restringido: solicitud de control registrada, dos envíos verificados, recepción comercial confirmada; entrega al solicitante pendiente. Redeploy del CTA solicitado; confirmación pendiente. No habilitar recepción pública hasta resolver condiciones de proveedores y controles de privacidad/seguridad. [Evidencias](product/WEB-010-LEAD-CAPTURE-MVP.md).
