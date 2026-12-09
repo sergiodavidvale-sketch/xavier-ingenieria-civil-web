@@ -1,4 +1,4 @@
-# FRACXA — Project Status (Preview v0.2 aceptada)
+# FRACXA — Project Status (Preview v0.3 publicada)
 
 ## P1 cerrado / demo pública autorizada — 2026-12-09
 
@@ -10,7 +10,7 @@
 
 ## Current version
 
-FRACXA Preview v0.2 — demo publicada según GitHub Actions. V4-B recuperable como Demo v1.0. Lead Capture MVP v0.4 instalado en TEST; E2E v0.3 PASS. Preview v0.3 candidata (`efb9eaf`), contacto preparado/deshabilitado, sin merge ni despliegue.
+FRACXA Preview v0.3 — publicada, CTA habilitado y aviso colapsable. Lead Capture MVP v0.4 en LIVE para pruebas de control: E2E funcional desde web PASS. Publicación de captación general no acreditada; no Production v1.0. V4-B recuperable como Demo v1.0.
 
 ## Current deployment
 
@@ -22,7 +22,7 @@ FRACXA Preview v0.2 — demo publicada según GitHub Actions. V4-B recuperable c
 
 ## Current status
 
-P0 y P1 cerrados. WEB-004 DONE. Deployment de v0.2 confirmado en Actions; smoke test público pendiente. WEB-010 IN_PROGRESS (piloto privado autorizado). Baseline histórica: `eca456e658e3e27e987fe1c4c1eb6edd5ac7a45e`.
+P0 y P1 cerrados. WEB-004 DONE. WEB-010 REVIEW (MVP funcional, requisitos restantes por cerrar), WEB-012 IN_PROGRESS y WEB-013 REVIEW (camino exitoso verificado, gate y pruebas negativas abiertos). P2/P3 siguen pendientes en paralelo. Baseline histórica: `eca456e658e3e27e987fe1c4c1eb6edd5ac7a45e`.
 
 ## What works
 
@@ -32,9 +32,10 @@ P0 y P1 cerrados. WEB-004 DONE. Deployment de v0.2 confirmado en Actions; smoke 
 - Proyectos destacados demostrativos.
 - Storytelling de concepto, visualización y ejecución.
 - Visualización y planeación técnica.
-- Secciones corporativas, proceso y contacto provisional.
+- Secciones corporativas, proceso y contacto mediante Google Forms; aviso integral v1.0 colapsable.
 - Navegación y layout responsive en desktop, tablet y móvil.
 - Build y publicación estática mediante GitHub Pages.
+- Registro de solicitudes, folio, confirmación al solicitante y aviso al responsable comercial, validados en pruebas de control LIVE.
 
 ## What is still demo
 
@@ -64,10 +65,4 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 ## Next session
 
-[Lead Capture MVP](product/WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-013. Candidata local v0.3 con aviso aprobado y CTA habilitado solo en modo candidate y aviso desplegable. E2E v0.4, Sheets, Gmail y destinatarios confirmados por el usuario; captación OFF. Pendientes autorización de publicación, verificación pública y decisión de activación.
-
-Nota de publicación: Actions de v0.2 SUCCESS; usuario reportó página anterior/sin formulario. Código canónico revisado muestra FRACXA y contacto provisional. No se verificó render público; comprobarlo tras próximo despliegue, no confundir con v0.3.
-
-## Actualización CP-WEB-014 — 2026-12-09
-
-Preview v0.3 publicada desde merge `801acb7`, Actions 48427540590 SUCCESS. Aviso v1.0 y módulo de contacto visibles según captura. Lead Capture v0.4 en LIVE restringido: solicitud de control registrada, dos envíos verificados, recepción comercial confirmada; entrega al solicitante pendiente. Redeploy del CTA solicitado; confirmación pendiente. No habilitar recepción pública hasta resolver condiciones de proveedores y controles de privacidad/seguridad. [Evidencias](product/WEB-010-LEAD-CAPTURE-MVP.md).
+CP-WEB-014 consolidado: [evidencias, configuración, límites y recuperación](product/WEB-010-LEAD-CAPTURE-MVP.md#consolidación-cp-web-014--cierre-técnico-y-handoff-2026-12-09). Despliegue vigente: [Actions 48429461847](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/actions/runs/48429461847), commit `328ad50`, build/deploy SUCCESS. CTA y enlace verificados por captura del usuario, aviso publicado; ambas clases de correo recibidas en pruebas de control distintas. No se confirma acceso anónimo, apertura comercial general ni cumplimiento de proveedores. Resolver WEB-012/013 y autorización de operación, sin más programación salvo defecto. Los recursos gráficos siguen conceptuales y el sitio sigue en condición de demo. La documentación posterior no implica un nuevo despliegue.

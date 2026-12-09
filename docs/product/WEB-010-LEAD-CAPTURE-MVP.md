@@ -1,21 +1,21 @@
-# FRACXA — Lead Capture MVP (preview de contacto)
+# FRACXA — Lead Capture MVP v0.4 / Preview web v0.3
 
-**Estado vigente:** CP-WEB-013. CTA habilitado en candidata local; captación pública OFF; E2E v0.4 confirmado por el usuario.
+**Estado vigente (2026-12-09):** CP-WEB-014 consolidado. Preview v0.3 desplegada, CTA activo y enlace comprobado desde navegador del administrador. E2E LIVE de control PASS; recepción pública por terceros y gates de operación no acreditados. No es Production v1.0.
 
-## Objetivo y alcance
+## Objetivo y alcance original (piloto histórico)
 
 El usuario autoriza adelantar el prototipo de captación mientras se recopila material corporativo (P2), usando su cuenta personal de Google como administradora temporal. Mantener la demo FRACXA v0.2 estática y no habilitar recepción pública todavía. Sin dominio nuevo ni servicios de pago contratados. Esto no equivale a aprobar arquitectura productiva ni cerrar P4/P5.
 
-## Arquitectura provisional
+## Arquitectura provisional vigente
 
-Sitio React/Vite en GitHub Pages (todavía sin conexión) → Google Forms (publicación restringida para prueba reportada por el usuario; cierre aún no confirmado) → activador instalable de Apps Script (TEST, probado; retiro aún no confirmado) → registro privado en Google Sheets → folio y confirmación al solicitante + aviso al responsable comercial → atención humana.
+Sitio React/Vite en GitHub Pages → CTA de enlace directo al Google Form publicado para control → activador instalable Apps Script v0.4 (LIVE) → registro privado en Google Sheets → folio y confirmación al solicitante + aviso al responsable comercial → atención humana. El acceso de encuestados no se confirmó para visitantes ajenos al administrador; el sitio público y el acceso al formulario son controles independientes.
 
-Google Sheets es el registro operativo provisional, no un CRM ni base relacional definitiva. Gmail personal es el remitente temporal; el nombre mostrado puede ser FRACXA, pero no oculta la dirección de origen. La configuración final de destinatarios y Reply-To se hará en privado tras validación. No se necesita un dominio para el piloto; dominio/correo corporativo y migración permanecen en el roadmap.
+Google Sheets es el registro operativo provisional, no un CRM ni base relacional definitiva. Gmail personal es el remitente temporal; el nombre mostrado puede ser FRACXA, pero no oculta la dirección de origen. Los destinatarios y Reply-To quedaron configurados en propiedades privadas; la confirmación se envía al correo introducido en el formulario y el aviso al responsable comercial. El administrador es remitente y no recibe una copia interna en LIVE por defecto. No se necesita un dominio para el piloto; dominio/correo corporativo y migración permanecen en el roadmap.
 
 ## Recursos externos y recuperación
 
 - Hoja nativa privada **FRACXA — Solicitudes comerciales (MVP)**, pestañas **Solicitudes** y **Operación**. Propiedad y acceso exclusivo del administrador verificados al crearla.
-- Proyecto Apps Script **FRACXA — Lead Capture MVP**, vinculado a la hoja y autorizado por el titular. Archivo de trabajo `FRACXA_Lead_Capture_v01.gs` instalado en el editor por el usuario. No se exportó ni auditó el código ejecutado completo desde el conector en este checkpoint.
+- Proyecto Apps Script **FRACXA — Lead Capture MVP**, vinculado a la hoja y autorizado por el titular. Archivo de trabajo inicial `FRACXA_Lead_Capture_v01.gs`, reemplazado por v0.2.1, v0.3 TEST y finalmente `FRACXA_Lead_Capture_v04` instalado en el editor por el usuario. No guardar el código con configuración privada en Git público. No se exportó ni auditó el código ejecutado completo desde el conector en este checkpoint.
 - Funciones observadas: `prepararFormulario` (creación de formulario sin publicar, modo TEST, sin instalar activadores) y `probarCircuito` (solicitud ficticia y dos correos dirigidos exclusivamente al administrador).
 - Recuperar desde la cuenta autorizada por nombre del recurso; abrir la hoja → Extensiones → Apps Script. Los IDs de hoja, formulario, proyecto, enlaces de edición, direcciones de correo, registros y capturas privados no se incorporan a Git. Mantener copia privada del código/configuración antes de cambios; respaldo independiente y recuperación aún no probados.
 
@@ -29,7 +29,7 @@ Google Sheets es el registro operativo provisional, no un CRM ni base relacional
 | Privacidad | Aviso aceptado |
 | Operación | Estado comercial, Confirmación, Aviso interno, Modo |
 
-Estados comerciales configurados: Nuevo, Contactado, Visita, Cotización, Negociación, Ganado, Perdido. En prueba: modo TEST, aceptación SIMULADO y estados de envío ENVIADO. El folio de prueba tiene prefijo FRACXA-TEST- y un identificador largo; no es todavía el formato comercial definitivo. No usar la fila sintética como prospecto real.
+Estados comerciales configurados: Nuevo, Contactado, Visita, Cotización, Negociación, Ganado, Perdido. En prueba: modo TEST, aceptación SIMULADO y estados de envío ENVIADO. El folio de prueba tiene prefijo FRACXA-TEST- y un identificador largo; en LIVE se utiliza el prefijo FRACXA-REQ- con identificador largo. No usar la fila sintética como prospecto real.
 
 ## Evidencia inicial del 2026-12-09 — v0.1 (histórica)
 
@@ -117,3 +117,32 @@ En el equipo preparado, ejecutar `npm run dev -- --mode candidate --host 127.0.0
 - Preparación LIVE 17:10 PASS según registro. A las 17:13 se verificó una solicitud de control con folio comercial, aviso LEÍDO 1.0, modo LIVE y ambos envíos registrados en Gmail/Sheets. El responsable comercial confirmó recepción de su aviso. Entrega de confirmación al solicitante no acreditada: se introdujo una dirección de prueba que no consta bajo control del usuario. No reenviar.
 - Usuario solicita nuevo despliegue del CTA. Se registra este checkpoint documental para disparar workflow de la rama canónica; no se cambia código ni configuración de Google. Usuario mostró variable CAPTURE en edición con valor true; guardado no verificable desde conector. Comprobar resultado de Actions y botón público. Mantener Google Forms restringido para comprobación: apertura a clientes reales no autorizada por esta acción.
 - WEB-012/013 siguen abiertos: condiciones de Google y GitHub Pages para uso comercial, retención/borrado y recuperación, pruebas negativas pendientes, permisos finales y entrega al solicitante. No declarar Production v1.0 ni captación pública validada. Cierre de emergencia: suspenderCaptacion y CAPTURE=false seguido de despliegue. El playbook local no está accesible; no se repiten pruebas ni se incluyen datos personales.
+
+### Consolidación CP-WEB-014 — cierre técnico y handoff (2026-12-09)
+
+**Alcance aceptado:** primer MVP de recepción de solicitudes, sin segundo formulario, backend propio, CRM, nuevos servicios ni cambios a identidad aprobada. Se termina la implementación del camino funcional exitoso y se conserva el gate de apertura comercial. El sitio mantiene su etiqueta de demo. No se incorpora WhatsApp al alcance.
+
+| Evidencia | Resultado | Fuente y límite |
+|---|---|---|
+| Aprobación visual final | PASS | Usuario aprobó CTA y aviso colapsable; Codex CP-WEB-013, commit 389ef07 |
+| Configuración de producción | PASS | Salida local: builds ON/OFF con valores ficticios, lint, typecheck, build y diff; commit fc47ebd |
+| Primera publicación v0.3 | PASS | PR #26 merge 801acb7; Actions 48427540590, build/deploy SUCCESS |
+| Redeploy con CTA | PASS | Commit 328ad50; Actions 48429461847, build/deploy SUCCESS verificado directamente |
+| Página pública y CTA | PASS | Captura del usuario: nuevo CTA activo, aviso cerrado por defecto; captura posterior de Forms desde CTA, con aviso simplificado y enlace integral; cuenta del administrador iniciada |
+| E2E desde web, LIVE | PASS camino exitoso | 17:24 h: usuario reportó envío de control desde web; lectura Sheets/Gmail confirma una fila LIVE, folio FRACXA-REQ-, tipo Comercial, servicio Proyectos, LEÍDO 1.0 y ambas columnas ENVIADO; folio coincide en hoja y mensajes; confirmación al correo introducido a 17:24:06 y aviso comercial a 17:24:08 |
+| Recepción de correos | PASS en pruebas de control distintas | Usuario confirmó recepción comercial de la prueba 17:13 y recepción de confirmación en su cuenta corporativa de la prueba 17:24. No se acredita recepción de aviso comercial de la segunda prueba ni entrega al destinatario de la primera confirmación |
+| Diagnóstico de ausencia en Gmail personal | Resuelto | No hubo fallo de envío: LIVE confirma al correo declarado en la solicitud, avisa al responsable comercial y no copia al remitente por defecto |
+| Base de solicitudes | PASS persistencia | Cinco filas de control observadas en lectura posterior: tres TEST y dos LIVE; no son prospectos reales. Hoja privada con propietario único comprobada previamente; revalidar acceso antes de apertura |
+| Acceso anónimo / terceros | NOT_RUN | La captura del formulario tiene sesión iniciada; no prueba permisos públicos ni ausencia de requisito de inicio de sesión |
+| Duplicados, abuso, cuotas y fallos parciales | NOT_RUN integral | Existen controles en el código; no se acredita comportamiento integral bajo concurrencia, errores o carga. ENVIADO no significa entrega |
+| Cumplimiento y continuidad | OPEN | Condiciones de uso Google personal/GitHub Pages, aplicación de retención y borrado, copia recuperable y autorización comercial pública |
+
+**Configuración operativa (sin valores personales):** en Apps Script, conservar ADMIN_EMAIL, NOTIFY_EMAIL, REPLY_TO, PRIVACY_VERSION, PRIVACY_URL, PRIVACY_SUMMARY y las propiedades internas del formulario, hoja y activador; MODE LIVE es independiente de publicación y permisos. El aviso v1.0 fue aprobado y su publicación expresamente autorizada. No modificar manualmente identificadores ni MODE. El registro guarda versión del aviso; aceptación de lectura no constituye por sí sola verificación de cumplimiento legal.
+
+**Publicación y mantenimiento:** workflow .github/workflows/deploy.yml, rama agent/initial-mvp. Secrets de repositorio FRACXA_PAGES_NOTICE y FRACXA_PAGES_FORM, variable de repositorio FRACXA_PAGES_CAPTURE (true habilita CTA, false lo deshabilita tras nuevo build). FRACXA_PAGES_REQUIRED se fija en el workflow y exige aviso. Los valores del aviso y enlace cuando se incluyen en el bundle son públicos, aunque procedan de secrets; nunca almacenar credenciales allí. No agregar commits de configuración por cada cambio. Para aplicar una variable ejecutar Validate and deploy MVP en la rama canónica y comprobar build/deploy y navegador. No usar los IDs de edición en el frontend.
+
+**Suspensión y recuperación:** ejecutar suspenderCaptacion en Apps Script para pasar a OFF, despublicar y retirar activador propio; conservar filas y propiedades. Configurar CAPTURE=false y relanzar workflow para ocultar el canal; deshabilitar CTA por sí solo no cierra un enlace previamente conocido. Recuperar referencia de código de publicación 328ad50 (run 48429461847), o versión previa 86e2ec1 si procede, sin revertir o forzar ramas automáticamente. La reproducción del build requiere valores externos autorizados; una referencia Git no respalda por sí sola Sheets, Forms o Apps Script. Conservar copia privada de código v0.4, aviso, configuración y datos con acceso restringido; restauración pendiente de prueba.
+
+**Próxima acción:** cerrar revisión WEB-012 y criterios faltantes WEB-013 con verificación de condiciones de proveedores, acceso, retención/borrado, respaldo y pruebas negativas proporcionadas; decisión explícita de apertura y una comprobación de acceso de terceros sin recopilar datos reales prematuramente. No repetir el desarrollo ni la prueba exitosa salvo cambio o defecto. No dar por hecha autorización de captación pública por el despliegue del CTA. Si se requiere impedir acceso hasta el gate, utilizar restricción de encuestados o suspenderCaptacion; estado final de permisos no verificado aquí.
+
+**Persistencia:** actualización exclusivamente Markdown en rama canónica; se conservan los checkpoints históricos. Se utiliza [skip ci] para evitar redeploy innecesario; la versión servida continúa identificada por el run anterior. No se realizan nuevos envíos ni cambios a Forms, Sheets, Apps Script, variables o permisos. Validación documental, revisión de privacidad y comparación remota; npm, navegador independiente y git diff --check local NOT_RUN. Playbook global local no accesible; AGENTS.md y WORKFLOW.md versionados aplicados.

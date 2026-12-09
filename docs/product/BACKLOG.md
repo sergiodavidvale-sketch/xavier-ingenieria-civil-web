@@ -13,10 +13,10 @@
 | WEB-007 | P2 | Pipeline de contenido: ingesta, clasificación, optimización, revisión, publicación y retiro; evaluar CMS si aporta valor | 005,006 | PROPOSED |
 | WEB-008 | P3 | Web corporativa implementada en preview: páginas, navegación, portafolio, recursos reales y CTA; sin falsas atribuciones | 004,006,007 | PROPOSED |
 | WEB-009 | P3 | Datos comerciales autorizados, dominio/correo elegidos y plan DNS/hosting/preview; no publicar datos no confirmados | 003,008 | PROPOSED |
-| WEB-010 | P4 | Requisitos de captación: formulario, campos mínimos, folio, estados, destinatarios, errores, notificaciones, métricas | 008 (excepto piloto sintético autorizado) | IN_PROGRESS — [Lead Capture MVP](WEB-010-LEAD-CAPTURE-MVP.md), preview local deshabilitada / v0.4 TEST PASS confirmado por el usuario |
+| WEB-010 | P4 | Requisitos de captación: formulario, campos mínimos, folio, estados, destinatarios, errores, notificaciones, métricas | 008 (excepto piloto sintético autorizado) | REVIEW — [Lead Capture MVP](WEB-010-LEAD-CAPTURE-MVP.md), v0.3 publicada / E2E v0.4 LIVE de control PASS |
 | WEB-011 | P4 | Arquitectura y modelo de datos aprobados: API/DB/autenticación, proveedores, costo, entornos y plan de migración | 010 | PROPOSED — piloto Google autorizado, arquitectura definitiva pendiente |
-| WEB-012 | P4 | Gate de privacidad y seguridad: aviso aplicable, acceso, retención, antiabuso, backups y pruebas con datos sintéticos | 011 | PROPOSED — aviso v1.0 aprobado internamente; aplicación, permisos, proveedor y retención operativa pendientes |
-| WEB-013 | P5 | Captación operativa en staging: envío validado, persistencia, folio, confirmación y aviso interno, reintentos sin duplicados | 009,010,011,012 (excepto piloto sintético autorizado) | PROPOSED — E2E v0.3 PASS; E2E v0.4 PASS confirmado por el usuario |
+| WEB-012 | P4 | Gate de privacidad y seguridad: aviso aplicable, acceso, retención, antiabuso, backups y pruebas con datos sintéticos | 011 | IN_PROGRESS — aviso v1.0 aprobado y publicado; permisos finales, proveedor, retención y recuperación pendientes |
+| WEB-013 | P5 | Captación operativa en staging: envío validado, persistencia, folio, confirmación y aviso interno, reintentos sin duplicados | 009,010,011,012 (excepto piloto sintético autorizado) | REVIEW — E2E LIVE de control PASS; acceso de terceros, negativos y gate pendientes |
 | WEB-014 | P5 | Panel privado de gestión: solicitudes, responsables, estados e historial; acceso autorizado probado | 012,013 | PROPOSED |
 | WEB-015 | P6 | Gestión comercial mínima: prospectos, clientes, oportunidades y cotizaciones/referencias; seguimiento y filtros | 014 | PROPOSED |
 | WEB-016 | P7 | SEO, accesibilidad, rendimiento, analítica responsable, QA end-to-end, monitoreo y recuperación | 008,012,013,015 | PROPOSED |
@@ -34,3 +34,5 @@ P1 cerrado; demo v0.2 desplegada (CP-WEB-009/010). Excepción aprobada DEC-WEB-0
 **CP-WEB-013:** candidata local v0.3 con CTA habilitado; build público OFF. E2E v0.4 confirmado por el usuario. Revisar candidata y resolver publicación y permisos antes de habilitar solicitudes.
 
 **CP-WEB-014:** v0.3 publicada con aviso; prueba LIVE restringida registrada, notificación comercial recibida. Redeploy del CTA solicitado, no equivale a autorización de recepción pública. Mantener WEB-012/013 abiertos hasta revisar condiciones de proveedores, privacidad y controles pendientes. P2/P3 y restantes fases sin cambios.
+
+**CP-WEB-014 consolidado:** desarrollo funcional del MVP terminado para camino exitoso, sin nuevos módulos. No marcar DONE WEB-010/013 ni cerrar P4/P5 hasta revisar criterios pendientes. Prioridad inmediata: gate WEB-012 y autorización de operación; P2/P3 sin cambios.

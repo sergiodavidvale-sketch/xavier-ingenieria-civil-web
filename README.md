@@ -1,6 +1,6 @@
 # FRACXA — producto digital corporativo
 
-Repositorio del producto digital corporativo de **FRACXA**. La landing **FRACXA Preview v0.2** está aceptada para publicación demostrativa. V4-B XAVA se conserva como baseline histórica.
+Repositorio del producto digital corporativo de **FRACXA**. La landing **FRACXA Preview v0.3** está publicada con contacto habilitado para comprobación y aviso integral; captación general pendiente. V4-B XAVA se conserva como baseline histórica.
 
 ## Programa de evolución — 2026-12-09
 
@@ -8,7 +8,7 @@ Objetivo: identidad corporativa FRACXA, contenido real, sitio corporativo, capta
 
 ## Estado actual
 
-**FRACXA Preview v0.2** — demo pública aprobada (CP-WEB-009); Actions 48403920591 build/deploy SUCCESS; smoke test directo pendiente. XAVA Demo v1.0 sigue recuperable (CP-WEB-005).
+**FRACXA Preview v0.3** — publicada (CP-WEB-014); Actions 48429461847 build/deploy SUCCESS; CTA y destino verificados por usuario. Lead Capture MVP v0.4: E2E LIVE de control PASS, no apertura comercial general acreditada. XAVA Demo v1.0 sigue recuperable (CP-WEB-005).
 
 La versión pública está disponible en:
 <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>
@@ -31,7 +31,7 @@ La marca definitiva del programa es **FRACXA**. La publicación autorizada utili
 - Nosotros.
 - Principios.
 - Proceso.
-- Contacto provisional.
+- Contacto con enlace directo a Google Forms y aviso integral colapsable.
 - Responsive para desktop, tablet y móvil.
 - Deployment mediante GitHub Pages.
 
@@ -47,7 +47,7 @@ La landing es una demostración visual. No confirma todavía la constitución le
 - GitHub Actions.
 - GitHub Pages.
 
-La landing publicada sigue estática, sin backend, base de datos, CMS, autenticación, formulario integrado ni dominio personalizado. En paralelo existe un [piloto privado de captación (E2E TEST PASS)](docs/product/WEB-010-LEAD-CAPTURE-MVP.md) en TEST, no conectado al sitio.
+La landing publicada sigue estática, sin backend propio, base relacional, CMS, autenticación ni dominio personalizado. Está conectada al [Lead Capture MVP externo](docs/product/WEB-010-LEAD-CAPTURE-MVP.md) mediante Google Forms, Sheets, Apps Script y Gmail. E2E LIVE de control PASS; permisos públicos, proveedor y gate de seguridad pendientes.
 
 ## Desarrollo local
 
@@ -80,7 +80,7 @@ Los datos provisionales de marca y contacto viven en `src/siteConfig.ts`. Los te
 
 ## Deployment
 
-El sitio genera archivos estáticos en `dist/` y se publica con GitHub Actions en GitHub Pages. No requiere variables de entorno ni servicios de pago.
+El sitio genera archivos estáticos en `dist/` y se publica con GitHub Actions en GitHub Pages. El build de Pages exige aviso integral y usa configuración de Actions para enlace y activación; ver [operación del MVP](docs/product/WEB-010-LEAD-CAPTURE-MVP.md). No se contrató servicio de pago para el piloto.
 
 - URL pública: <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>
 - Rama canónica de deployment: `agent/initial-mvp`.
