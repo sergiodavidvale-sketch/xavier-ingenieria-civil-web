@@ -62,3 +62,7 @@ Este registro conserva las decisiones vigentes de la demo y sus límites de uso.
 **Límites:** XAVA se conserva como identidad histórica visible de V4-B hasta una fase de implementación aprobada. FRAXA queda sustituida como propuesta anterior. Esta decisión no renombra el repositorio, no modifica frontend, logo, dominio ni deployment, no inicia WEB-003 y no acredita constitución, firma, registro o situación fiscal de la sociedad.
 
 **Estado:** APPROVED.
+
+## DEC-WEB-006 — Dirección creativa seleccionada (2026-12-09)
+
+El usuario seleccionó el descriptor Ingeniería Civil y el concepto de precisión estructural y solidez industrial. El [brief WEB-003](product/WEB-003-BRIEF-FRACXA.md) documenta la referencia principal y queda en REVIEW. Los vectores y su aplicación web quedan para WEB-004.
