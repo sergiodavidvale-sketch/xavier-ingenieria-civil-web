@@ -13,3 +13,10 @@ Registro cronológico de trabajo. Cada entrada debe identificar evidencia y dife
 - QA prevista para este checkpoint: comprobar links/rutas, estados, coherencia y diff docs-only. No se ejecutó npm ni se verificó renderizado en navegador porque no se modifica código y el alcance es organización documental.
 - Bloqueos: playbook global local no accesible desde el conector GitHub; consultar cuando se trabaje en terminal. Auditoría visual, datos corporativos autorizados, identidad definitiva y medios reales aún pendientes. No se asume que los trámites corporativos estén concluidos.
 - Próximo paso: WEB-001, auditoría visual/funcional V4-B con evidencias de dispositivos; documentar hallazgos y gate P0. Mantener sitio publicado sin modificaciones de contenido hasta la revisión.
+
+## CP-WEB-002 — 2026-12-09 — Auditoría estática V4-B
+
+- WEB-001 IN_PROGRESS; [informe de auditoría](WEB-001-AUDIT-V4B.md) con 9 hallazgos, evidencia de código y matriz de pruebas. CI run 48330238102 build/deploy PASS; navegador y métricas NOT_RUN por inaccesibilidad de URL y DNS en este entorno.
+- Usuario indica FRAXA como nombre de trabajo para nueva identidad. Confirmar grafía y relación con denominación legal en WEB-003; no cambiar marca visible XAVA todavía.
+- Rama: `agent/web-001-audit-20261209`; PR asociado documenta integración. No modificaciones de código, assets ni configuración; no freeze ni aceptación visual inferidos.
+- Siguiente: completar QA navegador, acordar ajustes mínimos y gate P0; después brief FRAXA. No seleccionar identidad final ni proveedores en esta auditoría.
