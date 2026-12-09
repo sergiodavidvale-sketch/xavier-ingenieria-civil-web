@@ -29,3 +29,9 @@ Registro cronológico de trabajo. Cada entrada debe identificar evidencia y dife
 - Rama: `agent/corporate-identity-fracxa-20261209`, creada desde `1a048a2` de `agent/initial-mvp`. El commit que contiene esta entrada y el push de la rama constituyen la evidencia de persistencia; no se infiere integración.
 - Validación documental: links/rutas, consistencia, privacidad, `git diff --check`, `git diff --stat` y revisión completa del diff. Build, navegador y `npm run check`: NOT_RUN por tratarse de un cambio exclusivamente documental y porque `npm run check` incluye el build.
 - Pendiente: terminar QA en navegador de WEB-001 y decidir el gate P0. Después, ejecutar WEB-003 conforme a sus dependencias para definir descriptor, propuesta de valor, tono y referencias de FRACXA.
+
+## CP-WEB-004 — 2026-12-09 — Validación funcional de V4-B
+
+- Rama de evidencia: `agent/web-001-functional-v4b`, desde CP-WEB-003 (`d25676c`). La rama canónica remota seguía en `1a048a2`; CP-WEB-003 pendiente de integración.
+- [Matriz funcional local](WEB-001-AUDIT-V4B.md): PASS en 1440, 768 y 390 px. Lint, typecheck y build locales PASS. Se conserva la evidencia de publicación del run 48330238102.
+- WEB-001 en REVIEW. Se recomienda preservar la baseline; el usuario decide el cierre de P0.

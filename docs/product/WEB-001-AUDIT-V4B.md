@@ -1,6 +1,6 @@
 # WEB-001 — Auditoría de V4-B / preparación de nueva identidad
 
-**Fecha:** 2026-12-09. **Estado:** IN_PROGRESS / STATIC_REVIEW_COMPLETE / BROWSER_QA_PENDING. **Baseline:** V4-B, commit 954baf0a7a90c702afcd9774b76087c46b034d0d (PR #21, docs-only).
+**Fecha:** 2026-12-09. **Estado:** IN_PROGRESS / STATIC_REVIEW_COMPLETE / QA_FUNCIONAL_LOCAL_PASS / REVISIÓN_DEL_USUARIO. **Baseline:** V4-B, commit 954baf0a7a90c702afcd9774b76087c46b034d0d (PR #21, docs-only).
 **Dirección de identidad registrada durante la auditoría:** FRAXA fue el nombre de trabajo indicado al iniciar WEB-001. El 2026-12-09 quedó sustituido por la decisión aprobada **FRACXA**. La marca publicada sigue siendo XAVA como baseline histórica. No se modifica denominación jurídica, frontend, logotipo ni deployment.
 
 ## Evidencia y alcance
@@ -41,7 +41,7 @@
 
 Referencia WCAG 2.2: https://www.w3.org/TR/WCAG22/ ; pausa: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide
 
-## Prueba de aceptación aún pendiente (WEB-001)
+## Matriz histórica de la revisión estática (CP-WEB-002)
 
 | Prueba | Criterio | Resultado |
 |---|---|---|
@@ -55,6 +55,20 @@ Referencia WCAG 2.2: https://www.w3.org/TR/WCAG22/ ; pausa: https://www.w3.org/W
 | Performance | medición real en dispositivos/red, sin inventar métricas | NOT_RUN |
 | Honestidad demo | sin falsas obras/contactos; etiquetas perceptibles | STATIC PARTIAL; AUD-007 |
 
-## Recomendación de gate P0
+## Recomendación histórica de CP-WEB-002
 
 V4-B es una base técnica aprovechable. No invertir en rediseño cosmético de una demo que será reemplazada. Completar prueba en navegador (local o URL desde entorno con acceso), clasificar bloqueantes y decidir si corregir solo lo indispensable o congelar la demo con limitaciones explícitamente aceptadas. No marcar WEB-001 DONE, WEB-002 ni P0 aprobados antes de evidencias y visto bueno. P1 (WEB-003/004) será el brief y sistema visual de **FRACXA**, nombre aprobado después de esta auditoría; no seleccionar logo, paleta, dominio ni proveedores todavía.
+
+## Validación funcional local — CP-WEB-004 (2026-12-09)
+
+Chrome headless sobre Vite local en d25676c. Las fuentes de la app coinciden con las del run de CI citado. Se pulsaron las cinco anclas del menú y ambos CTA en cada tamaño y se comprobó su destino. Se revisaron capturas de la vista inicial para comprobar legibilidad de cabecera, titular y botones.
+
+| Viewport CSS | Navegación | Hero e imágenes decodificadas | Resultado |
+|---|---|---|---|
+| 1440 × 900 | Barra visible, 7/7 enlaces | Topografía → render, 6/6 imágenes | PASS |
+| 768 × 1024 | Barra visible, 7/7 enlaces | Topografía → render, 6/6 imágenes | PASS |
+| 390 × 844 | 7/7 enlaces, menú abre y cierra al seleccionar y con Escape | Topografía estática, 3/3 imágenes | PASS |
+
+Nueve secciones en las tres vistas. Sin desbordamiento horizontal observado ni excepciones JavaScript durante los recorridos. Bloqueantes funcionales observados: ninguno. Deuda no bloqueante para esta demo: contraste y pausa del hero (AUD-001/002). Mejora futura: revisar ambos en el sistema visual FRACXA. Dispositivos físicos, métricas de rendimiento, modo de movimiento reducido y auditoría integral de accesibilidad: NOT_RUN en este recorrido.
+
+Recomendación: preservar V4-B como referencia funcional. WEB-001 pasa a revisión del usuario para decidir el gate P0.

@@ -4,7 +4,7 @@
 
 | ID | Fase | Entregable / criterio de aceptación | Depende de | Estado |
 |---|---|---|---|---|
-| WEB-001 | P0 | Auditoría V4-B: navegación, hero, oferta, contacto, responsive, accesibilidad básica, rendimiento y honestidad de demo; evidencias y lista de hallazgos | Baseline V4-B | IN_PROGRESS — revisión estática y CI documentadas; [QA navegador pendiente](WEB-001-AUDIT-V4B.md) |
+| WEB-001 | P0 | Auditoría V4-B: navegación, hero, oferta, contacto, responsive, accesibilidad básica, rendimiento y honestidad de demo; evidencias y lista de hallazgos | Baseline V4-B | REVIEW — [QA funcional local completada; pendiente visto bueno](WEB-001-AUDIT-V4B.md) |
 | WEB-002 | P0 | Cierre de correcciones críticas/menores acordadas; congelar Demo v1.0 con commit/tag y aprobación | 001 | PROPOSED |
 | WEB-003 | P1 | Brief de identidad FRACXA: público, propuesta de valor, descriptor, tono y referencias; respetar nombre y relación nominal con FRACXA, S.A. de C.V. ya aprobados | 002 | PROPOSED |
 | WEB-004 | P1 | Sistema visual aprobado: logo/isotipo, paleta, tipografía, componentes, responsive, accesibilidad y aplicaciones | 003 | PROPOSED |
