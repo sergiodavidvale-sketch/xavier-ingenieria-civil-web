@@ -1,4 +1,6 @@
-# FRACXA formation — current corporate state (public-safe)
+# FRACXA formation — historical public snapshot (public-safe)
+
+> **Nota de precedencia — 2026-12-09:** el estado que sigue corresponde al 25 de noviembre y ya no es vigente. La memoria privada recibió nueva evidencia el 8 de diciembre de 2026. Consultar su `CURRENT_STATE.md` con acceso autorizado para conocer el estado real; no usar este snapshot para decisiones legales, capital, nombramientos o publicación corporativa. La actualización integral del índice público jurídico es una tarea separada. No se copia información privada a esta rama.
 
 **Updated:** 2026-11-25.  
 **Source:** Notaría Pública 20 draft received from user; see [DOC-019 summary](notary/NTR-001/DOC-019-FRACXA-summary.md).
