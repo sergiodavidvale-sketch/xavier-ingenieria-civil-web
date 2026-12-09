@@ -31,3 +31,22 @@ Este registro conserva las decisiones vigentes de la demo y sus límites de uso.
 **Decisión:** Los casos de éxito reales se incorporarán únicamente cuando exista material validado y autorización de publicación.
 
 **Estado:** Pending.
+
+
+## DEC-WEB-001 — Programa de evolución del producto (2026-12-09)
+
+**Dirección solicitada:** evolucionar a identidad corporativa, contenido multimedia real, sitio corporativo, captación, gestión comercial y lanzamiento productivo.
+
+**Propuesta documental:** fases P0–P7, tareas WEB-NNN y checkpoints CP-WEB-NNN, con criterios de aceptación por fase. Conservar V4-B como baseline; no alterar publicación en esta sesión. Ver [workspace](product/README.md).
+
+**Estado:** dirección solicitada / organización propuesta; aprobación de cada fase y decisiones específicas pendientes.
+
+## DEC-WEB-002 — Separación de datos y autorización de contenido
+
+**Propuesta:** mantener código/documentación pública, memoria legal privada y futuros datos comerciales en almacenamiento operativo con acceso restringido, no en Git. Solo publicar medios y datos autorizados. Seguridad y privacidad antes de captar datos reales, no al final. Ver [arquitectura](product/ARCHITECTURE.md) y [registro de contenido](product/CONTENT_REGISTER.md).
+
+**Estado:** propuesta de control; implementación técnica y proveedores pendientes.
+
+## DEC-WEB-003 — Identidad y plataforma técnica pendientes
+
+**Estado:** OPEN. No se decide nombre comercial final, relación visual con FRACXA, logo, hosting, dominio, CMS, backend ni correo. Evaluar en las fases correspondientes, preservar nombre técnico y despliegue existente hasta decisión expresa.

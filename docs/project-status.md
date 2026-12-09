@@ -1,5 +1,13 @@
 # XAVA Ingeniería Civil — Project Status
 
+## Checkpoint de planificación — 2026-12-09
+
+- Programa: identidad corporativa, contenido real, sitio, captación, gestión comercial y lanzamiento.
+- Fase activa: **P0 — cierre de baseline**, tarea **WEB-001 READY**, auditoría visual/funcional por iniciar.
+- Propuesta de organización: [product workspace](product/README.md), [backlog](product/BACKLOG.md) y [checkpoints](product/CHECKPOINTS.md).
+- Estado de código/publicación: V4-B documentada; no hay cambio de código ni nueva versión en este checkpoint. No se ha comprobado renderizado en esta sesión.
+- Marca definitiva, proveedores, dominio y arquitectura productiva pendientes de aprobación. La situación jurídica vigente se consulta en la memoria privada; no se publica automáticamente.
+
 ## Current version
 
 V4-B

@@ -1,6 +1,10 @@
-# XAVA Ingeniería Civil — Web Demo
+# XAVA Ingeniería Civil — producto digital
 
 Landing demo para visualizar la futura presencia digital de **XAVA Ingeniería Civil**.
+
+## Programa de evolución — 2026-12-09
+
+Objetivo: nueva identidad corporativa, contenido real, sitio corporativo, captación y gestión comercial, y Production v1.0. El [workspace de producto](docs/product/README.md) organiza fases, decisiones, backlog, medios y checkpoints. La propuesta se documenta sin iniciar desarrollo productivo ni aprobar la marca definitiva. La web V4-B permanece como baseline.
 
 ## Estado actual
 
@@ -45,7 +49,7 @@ La landing es una demostración visual. No confirma todavía la constitución le
 - GitHub Actions.
 - GitHub Pages.
 
-El alcance permanece como una landing estática. No incluye backend, base de datos, CMS, autenticación, formularios funcionales ni dominio personalizado.
+El alcance implementado actualmente permanece como una landing estática. No incluye backend, base de datos, CMS, autenticación, formularios funcionales ni dominio personalizado.
 
 ## Desarrollo local
 
@@ -116,6 +120,9 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 
 ## Decisiones, estado y ruta de producto
 
+- [Product workspace — índice y recuperación](docs/product/README.md)
+- [Flujo de trabajo](docs/product/WORKFLOW.md)
+- [Backlog operativo](docs/product/BACKLOG.md)
 - [Decision log](docs/decision-log.md)
 - [Project status / handoff](docs/project-status.md)
 - [Product roadmap — de Demo v1.0 a Production v1.0](docs/product-roadmap.md)

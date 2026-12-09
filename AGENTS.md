@@ -4,9 +4,20 @@ Sigue el flujo obligatorio de `/home/sergio/AGENTS.md`.
 
 - Lee `/home/sergio/AI-PROJECT-PLAYBOOK.md` antes de planear, programar o depurar.
 - Revisa este README y el estado de Git antes de modificar el proyecto.
-- Mantén este proyecto como una landing estática, sin backend ni servicios innecesarios.
+- La demo V4-B se mantiene estática hasta cerrar su gate. La evolución hacia sitio corporativo, captación y gestión comercial está permitida por fases aprobadas; no introducir backend, proveedores ni datos reales antes de los gates de arquitectura y seguridad.
+- Si los archivos globales locales no están disponibles, dejar constancia y seguir el protocolo versionado de este repo; no afirmar que fueron leídos.
 - Trata los datos comerciales, legales, de contacto y de portafolio como provisionales hasta su validación.
 - Ejecuta `npm run check` y `git diff --check` antes de cada checkpoint.
+
+## Product memory recovery (2026-12-09)
+
+For any product, brand, content, website or commercial-function task:
+1. Read README, docs/project-status.md, docs/product-roadmap.md and docs/product/README.md.
+2. Read docs/product/WORKFLOW.md, BACKLOG.md and CHECKPOINTS.md; select the current WEB task and verify branch/PR status.
+3. Consult docs/decision-log.md, CONTENT_REGISTER.md and ARCHITECTURE.md as relevant.
+4. Work through the phase gates; update status, backlog and checkpoint with evidence. Do not infer approval from merge.
+5. Keep all real leads, credentials and private customer records out of this public repository. Do not activate paid services or real data collection without approval.
+6. Documentation-only checkpoints require link, consistency, privacy and diff checks; record build/browser tests as NOT_RUN if not performed.
 
 ## Corporate memory recovery
 
@@ -31,11 +42,11 @@ For requests needing exact shareholder RFC, CURP, INE or dated SAT details, read
 
 For any request about a received notary form, quotation, requirements, pre-filling or submission, read `docs/company-memory/notary/NTR-001/README.md`, `SOURCE_REVIEW.md`, and `FORM_FIELD_MATRIX.md` before drafting or editing.
 
-- **Current working source (2026-11-25): DOC-019 FRACXA notarial draft**, summarized at `docs/company-memory/notary/NTR-001/DOC-019-FRACXA-summary.md`; full text in private GitHub repository. User selected notary proposal over older DOC-002/004 and DOC-018/V06. No executed deed or RPC registration proven.
+- **Corporate source precedence:** consult the private repository CURRENT_STATE.md after verifying access and privacy. The public snapshot dated 2026-11-25 and DOC-019 are historical; private evidence was updated on 2026-12-08. Do not infer notarial authorization, RPC or fiscal registration. Do not duplicate the private evidence here.
 - `REQUISITOS SOCIEDAD.doc` (DOC-005) and `FORMASACV.doc` (DOC-006) are external source documents, not government-verified legal rules.
 - Original binary files are **not held in GitHub**. Confirm a private source location or request re-upload before producing an exact edited form.
 - Do not copy personal identifiers, private address, bank numbers, payment instructions, or unredacted form answers into GitHub, logs, issues, pull requests, or review comments.
-- Preserve original questionnaires and deeds unchanged; archive full **private** text with source and version when authorized, and keep a sanitized public cross-reference. For current deed review, use DOC-019; the A–M intake form is historical.
+- Preserve original questionnaires and deeds unchanged; archive full **private** text with source and version when authorized, and keep a sanitized public cross-reference. For current deed review use the latest private evidence; DOC-019 and the A–M intake form are historical.
 - Record intake, approval, sending, and notary acceptance as distinct events; do not infer progress from the existence of documents.
 - Keep the digital-product frontend unchanged unless expressly requested.
 
