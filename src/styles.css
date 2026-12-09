@@ -1187,6 +1187,19 @@ a {
   line-height: 1.55;
 }
 
+.contact__status .button { margin-block: 18px 8px; }
+.contact__status .button:disabled { background: #ede8e1; color: #505456; cursor: not-allowed; }
+.contact__status .button:disabled:hover { transform: none; }
+.contact__status small { display: block; color: #ede8e1; }
+.privacy-link { display: inline-block; text-decoration: underline; text-underline-offset: .2em; }
+.contact__status .privacy-link { margin-top: 14px; }
+.privacy-notice { padding-block: 36px; }
+.privacy-notice summary { padding-block: 8px; cursor: pointer; }
+.privacy-notice summary::marker { color: #903c12; }
+.privacy-notice h2 { display: inline; margin: 0; font-family: var(--font-display); }
+.contact__status .button .sr-only { width: 1px; height: 1px; margin: -1px; }
+.privacy-notice p { max-width: 62ch; }
+
 .footer {
   color: var(--white);
   background: var(--navy-950);

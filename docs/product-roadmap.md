@@ -26,7 +26,7 @@ La marca final **FRACXA** fue aprobada el 2026-12-09; su sistema visual queda ap
 ## Current state
 
 - Versión aprobada para demo pública: **FRACXA Preview v0.2** (a59aec0).
-- Estado: **P0 y P1 cerrados**; publicación demostrativa autorizada, resultado de deployment por verificar. XAVA Demo v1.0 sigue como baseline recuperable.
+- Estado: **P0 y P1 cerrados**; publicación demostrativa autorizada, build/deploy SUCCESS (PR #25, Actions 48403920591); smoke test directo pendiente. XAVA Demo v1.0 sigue como baseline recuperable.
 - Deployment actual: <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>.
 - Rama canónica de deployment: `agent/initial-mvp`.
 - Stack actual: React + TypeScript + Vite + CSS + GitHub Actions + GitHub Pages.
@@ -415,3 +415,9 @@ Posible evolución futura:
 ## Immediate next step
 
 El usuario aprobó v0.2 y autorizó compartir una demo pública estática (CP-WEB-009), sin activar captación ni confundirla con Production v1.0. P2: recopilar material y diseñar en paralelo la capa de contenido: fichas tipadas de servicios/proyectos, referencias a medios, textos editables, estados borrador/revisión/aprobado/publicado, validación y preview. Comenzar con solución simple y datos sintéticos; evaluar CMS/panel privado solo si la necesidad de edición sin código lo justifica. Los gates P4–P7 y las dependencias de publicación de material real se conservan.
+
+## Excepción de secuencia — piloto comercial privado (DEC-WEB-008)
+
+Usuario autoriza anticipar WEB-010 para preparar captación con Google Forms/Sheets/Apps Script/Gmail personal, sin contratar dominio ni servicios de pago. La [prueba privada del núcleo](product/WEB-010-LEAD-CAPTURE-MVP.md) quedó PASS (CP-WEB-010). El formulario sigue sin conexión pública y P2/P3 continúan pendientes. Próximo: requisitos y prueba integral sintética con activador restringido; completar privacidad, permisos y antiabuso antes de cualquier captación real. El correo corporativo sigue previsto para producción; no bloquear el piloto por su ausencia. No modificar gates ni declarar cerrado P4/P5.
+
+**Actualización CP-WEB-011 / DEC-WEB-009:** E2E TEST validado y formulario aprobado. Siguiente: incremento único de automatización, aviso, destinatarios e integración visual con el mismo Google Form; revisión de seguridad y autorización antes de activar. No crear infraestructura adicional. P2/P3 siguen en paralelo.

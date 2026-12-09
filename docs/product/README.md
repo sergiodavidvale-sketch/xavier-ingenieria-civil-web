@@ -1,7 +1,7 @@
 # Product workspace — evolución de la demo XAVA al producto FRACXA
 
 **Inicio de planificación:** 2026-12-09  
-**Estado:** PROPUESTA DOCUMENTADA / DESARROLLO PRODUCTIVO NO INICIADO  
+**Estado:** P0/P1 cerrados; demo v0.2 desplegada; piloto privado de captación en TEST / desarrollo productivo no iniciado  
 **Baseline:** V4-B aprobada como Demo v1.0 en CP-WEB-005.
 
 ## Objetivo y límites
@@ -22,6 +22,7 @@ El repositorio actual es la memoria canónica del producto. El repositorio priva
 | ¿Qué material se puede publicar? | [CONTENT_REGISTER](CONTENT_REGISTER.md) |
 | ¿Qué arquitectura, requisitos y límites se proponen? | [ARCHITECTURE](ARCHITECTURE.md) |
 | ¿Dónde se quedó el trabajo y qué se verificó? | [CHECKPOINTS](CHECKPOINTS.md) |
+| ¿Cómo funciona el piloto privado de captación y qué se probó? | [Lead Capture MVP v0.3 TEST](WEB-010-LEAD-CAPTURE-MVP.md) |
 
 No duplicar estados en múltiples documentos: project-status es el punto de entrada; el backlog contiene tareas; roadmap los gates; decision-log decisiones; checkpoints evidencia cronológica. Si una decisión cambia, registrar la sustitución y actualizar las referencias.
 
@@ -35,4 +36,4 @@ No duplicar estados en múltiples documentos: project-status es el punto de entr
 
 ## Próxima acción
 
-P1 cerrado. [Auditoría visual FRACXA v0.2](WEB-004-VISUAL-REVIEW-FRACXA.md); demo pública autorizada. P2: inventario y preparación de flujo editorial en paralelo. La [auditoría de V4-B](WEB-001-AUDIT-V4B.md) conserva las evidencias de P0.
+P1 cerrado; demo v0.2 desplegada según Actions. [Lead Capture MVP v0.1](WEB-010-LEAD-CAPTURE-MVP.md) en TEST: E2E sintético PASS, cierre TEST y activación pendientes. P2: inventario y flujo editorial en paralelo. La [auditoría de V4-B](WEB-001-AUDIT-V4B.md) conserva las evidencias de P0.

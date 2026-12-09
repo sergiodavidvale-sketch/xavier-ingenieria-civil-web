@@ -122,6 +122,22 @@ const process = [
 ] as const
 
 function App() {
+  const noticeRef = useRef<HTMLDetailsElement>(null)
+  function openNotice() {
+    if (noticeRef.current) noticeRef.current.open = true
+  }
+  useEffect(() => {
+    const followNoticeHash = () => {
+      if (window.location.hash !== '#aviso-de-privacidad') return
+      openNotice()
+      const summary = noticeRef.current?.querySelector('summary')
+      summary?.focus({ preventScroll: true })
+      summary?.scrollIntoView()
+    }
+    followNoticeHash()
+    window.addEventListener('hashchange', followNoticeHash)
+    return () => window.removeEventListener('hashchange', followNoticeHash)
+  }, [])
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [paused, setPaused] = useState(false)
@@ -399,14 +415,34 @@ function App() {
           <div className="container contact__grid">
             <div>
               <p className="eyebrow eyebrow--light"><span /> Hablemos</p>
-              <h2>¿Tienes un proyecto<br /><em>en mente?</em></h2>
+              <h2>Construyamos tu <em>próximo proyecto</em></h2>
             </div>
             <div className="contact__status">
               <span aria-hidden="true" />
-              <p>Próximamente habilitaremos nuestros canales de contacto.</p>
+              <p>Describe el alcance, la ubicación y los servicios de ingeniería civil que necesitas.</p>
+              {siteConfig.contact.captureEnabled && siteConfig.contact.respondentUrl ? (
+                <a className="button button--primary" href={siteConfig.contact.respondentUrl} target="_blank" rel="noopener noreferrer">Cuéntanos sobre tu proyecto<span className="sr-only"> (abre en otra pestaña)</span></a>
+              ) : (
+                <>
+                  <button type="button" className="button" disabled>Cuéntanos sobre tu proyecto</button>
+                  <small>La recepción de solicitudes aún no está disponible.</small>
+                </>
+              )}
+              <a className="privacy-link" href="#aviso-de-privacidad" onClick={openNotice}>Consultar el aviso de privacidad</a>
             </div>
           </div>
         </section>
+        <details ref={noticeRef} className="container privacy-notice">
+          <summary id="aviso-de-privacidad"><h2>Aviso de privacidad integral</h2></summary>
+          {__NOTICE_TEXT__ ? (
+            <>
+              <p>Versión 1.0 · Aprobada por el responsable</p>
+              {__NOTICE_TEXT__.split(/\n\s*\n/).map((block) => block.startsWith('## ')
+                ? <h3 key={block}>{block.slice(3)}</h3>
+                : <p key={block}>{block}</p>)}
+            </>
+          ) : <p>La publicación del aviso integral está pendiente de autorización.</p>}
+        </details>
       </main>
 
       <footer className="footer">
@@ -415,7 +451,7 @@ function App() {
           <p>{siteConfig.descriptor}</p>
           <a href="#inicio">Volver arriba <span>↑</span></a>
         </div>
-        <div className="container footer__bottom"><span>© {new Date().getFullYear()} FRACXA Ingeniería Civil</span><span>{siteConfig.statusNote}</span></div>
+        <div className="container footer__bottom"><span>© {new Date().getFullYear()} FRACXA Ingeniería Civil</span><a className="privacy-link" href="#aviso-de-privacidad" onClick={openNotice}>Aviso de privacidad</a><span>{siteConfig.statusNote}</span></div>
       </footer>
     </>
   )

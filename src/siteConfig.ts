@@ -2,6 +2,8 @@ export const siteConfig = {
   brand: 'FRACXA Ingeniería Civil',
   descriptor: 'Proyectos · Supervisión · Construcción',
   contact: {
+    captureEnabled: __CAPTURE_ENABLED__,
+    respondentUrl: __RESPONDENT_URL__,
     email: '',
     phoneDisplay: '',
     phoneHref: '',

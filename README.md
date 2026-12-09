@@ -8,7 +8,7 @@ Objetivo: identidad corporativa FRACXA, contenido real, sitio corporativo, capta
 
 ## Estado actual
 
-**FRACXA Preview v0.2** — aprobada para demo pública (CP-WEB-009); confirmar resultado de Actions y smoke test. XAVA Demo v1.0 sigue recuperable (CP-WEB-005).
+**FRACXA Preview v0.2** — demo pública aprobada (CP-WEB-009); Actions 48403920591 build/deploy SUCCESS; smoke test directo pendiente. XAVA Demo v1.0 sigue recuperable (CP-WEB-005).
 
 La versión pública está disponible en:
 <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>
@@ -47,7 +47,7 @@ La landing es una demostración visual. No confirma todavía la constitución le
 - GitHub Actions.
 - GitHub Pages.
 
-El alcance implementado actualmente permanece como una landing estática. No incluye backend, base de datos, CMS, autenticación, formularios funcionales ni dominio personalizado.
+La landing publicada sigue estática, sin backend, base de datos, CMS, autenticación, formulario integrado ni dominio personalizado. En paralelo existe un [piloto privado de captación (E2E TEST PASS)](docs/product/WEB-010-LEAD-CAPTURE-MVP.md) en TEST, no conectado al sitio.
 
 ## Desarrollo local
 
