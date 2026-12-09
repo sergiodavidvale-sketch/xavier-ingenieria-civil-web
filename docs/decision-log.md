@@ -49,8 +49,16 @@ Este registro conserva las decisiones vigentes de la demo y sus límites de uso.
 
 ## DEC-WEB-003 — Identidad y plataforma técnica pendientes
 
-**Estado:** OPEN. No se decide nombre comercial final, relación visual con FRACXA, logo, hosting, dominio, CMS, backend ni correo. Evaluar en las fases correspondientes, preservar nombre técnico y despliegue existente hasta decisión expresa.
+**Estado:** SUPERSEDED_IN_PART. El nombre comercial quedó resuelto por DEC-WEB-005. Logo, sistema visual, hosting, dominio, CMS, backend y correo continúan pendientes. Evaluar en las fases correspondientes y preservar nombre técnico y despliegue existente hasta decisión expresa.
 
 ## DEC-WEB-004 — Nombre de trabajo para identidad (2026-12-09)
 
-**Instrucción del usuario:** FRAXA, grafía exacta indicada al iniciar WEB-001. **Estado:** WORKING_NAME / confirmación de grafía, relación con denominación jurídica y aprobación visual pendientes en WEB-003. No confundir con marca demo XAVA ni modificar denominación social. No se renombra código, repositorio, dominio ni sitio en esta etapa. Referencia: [auditoría WEB-001](product/WEB-001-AUDIT-V4B.md).
+**Instrucción histórica del usuario:** FRAXA, grafía indicada al iniciar WEB-001. **Estado:** SUPERSEDED por DEC-WEB-005. Se conserva como propuesta anterior; no confundir con la identidad histórica XAVA de la demo ni con la marca definitiva FRACXA. Referencia: [auditoría WEB-001](product/WEB-001-AUDIT-V4B.md).
+
+## DEC-WEB-005 — FRACXA como identidad definitiva (2026-12-09)
+
+**Decisión aprobada por el usuario:** utilizar **FRACXA** como nombre definitivo de la marca corporativa y del producto digital, en correspondencia nominal con **FRACXA, S.A. de C.V.**
+
+**Límites:** XAVA se conserva como identidad histórica visible de V4-B hasta una fase de implementación aprobada. FRAXA queda sustituida como propuesta anterior. Esta decisión no renombra el repositorio, no modifica frontend, logo, dominio ni deployment, no inicia WEB-003 y no acredita constitución, firma, registro o situación fiscal de la sociedad.
+
+**Estado:** APPROVED.

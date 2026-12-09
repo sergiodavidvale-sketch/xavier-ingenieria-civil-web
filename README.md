@@ -1,10 +1,10 @@
-# XAVA Ingeniería Civil — producto digital
+# FRACXA — producto digital corporativo
 
-Landing demo para visualizar la futura presencia digital de **XAVA Ingeniería Civil**.
+Repositorio del producto digital corporativo de **FRACXA**. La landing V4-B conserva por ahora la identidad histórica **XAVA Ingeniería Civil** como baseline visual sin cambios de frontend.
 
 ## Programa de evolución — 2026-12-09
 
-Objetivo: nueva identidad corporativa, contenido real, sitio corporativo, captación y gestión comercial, y Production v1.0. El [workspace de producto](docs/product/README.md) organiza fases, decisiones, backlog, medios y checkpoints. La propuesta se documenta sin iniciar desarrollo productivo ni aprobar la marca definitiva. La web V4-B permanece como baseline.
+Objetivo: identidad corporativa FRACXA, contenido real, sitio corporativo, captación y gestión comercial, y Production v1.0. El [workspace de producto](docs/product/README.md) organiza fases, decisiones, backlog, medios y checkpoints. **FRACXA** fue aprobada el 2026-12-09 como nombre definitivo de la marca corporativa y del producto digital, en correspondencia nominal con **FRACXA, S.A. de C.V.**; esta decisión no acredita por sí sola la constitución o registro de la sociedad. La web V4-B permanece como baseline.
 
 ## Estado actual
 
@@ -15,7 +15,7 @@ Objetivo: nueva identidad corporativa, contenido real, sitio corporativo, captac
 La versión pública está disponible en:
 <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>
 
-La marca visible vigente es **XAVA Ingeniería Civil**. El repositorio, la ruta local y la URL de GitHub Pages conservan temporalmente el nombre técnico heredado `xavier-ingenieria-civil-web`.
+La marca definitiva del programa es **FRACXA**. La demo V4-B publicada todavía muestra **XAVA Ingeniería Civil** como identidad histórica; no se modificó el frontend en este checkpoint. El repositorio, la ruta local y la URL de GitHub Pages conservan temporalmente el nombre técnico heredado `xavier-ingenieria-civil-web`.
 
 ## Qué existe actualmente
 

@@ -1,6 +1,6 @@
-# XAVA — Open Items
+# FRACXA — Open Items
 
-**Updated:** 2026-11-25. Canonical action register; dossier NTR-001 links here rather than duplicating to-do ownership.
+**Updated:** 2026-12-09. Canonical action register; dossier NTR-001 links here rather than duplicating to-do ownership.
 
 | ID | Item | Responsible role | Status | Required closure evidence |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@
 | ACT-012 | Employer registration / IMSS when hiring | Company / labor/accounting advisor | BLOCKED | Employment arrangements confirmed |
 | ACT-013 | SIROC when applicable to construction works | Company / advisor | BLOCKED | Applicable project / legal trigger |
 | ACT-014 | Public-procurement eligibility and registrations | Company | BLOCKED | Company and technical prerequisites |
-| ACT-015 | Decide separate commercial branding XAVA vs proposed legal FRACXA; do not rename web automatically | Founders | PENDING | Distinct legal/brand decision after deed finalization |
+| ACT-015 | Decide separate commercial branding XAVA vs proposed legal FRACXA; do not rename web automatically | Founders | RESOLVED_BY_USER_DECISION | DEC-CORP-011 / DEC-WEB-005: FRACXA approved 2026-12-09; implementation remains separate |
 | ACT-016 | Confirm final notarial quote, invoice and registration rights | Founders / notary | PENDING | Written itemized quotation or paid receipt |
 | ACT-017 | Verify proposed comisaria's eligibility and acceptance; INE/CSF evidence now received privately | Founders / notary | IN_PROGRESS / DOCUMENTS_RECEIVED | Both sides of INE + historical 2022 SAT certificate DOC-021/022 indexed privately; confirm acceptance/legal eligibility and obtain updated CSF if required |
 | ACT-018 | Cross-check founder names and identifiers against official private evidence; correct misspelling and duplicated CURP in DOC-019 | Founders / notary | URGENT_CORRECTIONS | Corrected draft with identifiers verified privately |

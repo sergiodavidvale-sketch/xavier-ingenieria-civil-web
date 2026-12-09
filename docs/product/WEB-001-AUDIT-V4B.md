@@ -1,7 +1,7 @@
 # WEB-001 — Auditoría de V4-B / preparación de nueva identidad
 
 **Fecha:** 2026-12-09. **Estado:** IN_PROGRESS / STATIC_REVIEW_COMPLETE / BROWSER_QA_PENDING. **Baseline:** V4-B, commit 954baf0a7a90c702afcd9774b76087c46b034d0d (PR #21, docs-only).
-**Dirección de identidad indicada por el usuario:** FRAXA (grafía exacta, nombre de trabajo para la nueva identidad; confirmar grafía/relación con denominación legal, descriptor y disponibilidad de marca en WEB-003). La marca publicada sigue siendo XAVA. No se modifica denominación jurídica, logotipo ni deployment.
+**Dirección de identidad registrada durante la auditoría:** FRAXA fue el nombre de trabajo indicado al iniciar WEB-001. El 2026-12-09 quedó sustituido por la decisión aprobada **FRACXA**. La marca publicada sigue siendo XAVA como baseline histórica. No se modifica denominación jurídica, frontend, logotipo ni deployment.
 
 ## Evidencia y alcance
 
@@ -57,4 +57,4 @@ Referencia WCAG 2.2: https://www.w3.org/TR/WCAG22/ ; pausa: https://www.w3.org/W
 
 ## Recomendación de gate P0
 
-V4-B es una base técnica aprovechable. No invertir en rediseño cosmético de una demo que será reemplazada. Completar prueba en navegador (local o URL desde entorno con acceso), clasificar bloqueantes y decidir si corregir solo lo indispensable o congelar la demo con limitaciones explícitamente aceptadas. No marcar WEB-001 DONE, WEB-002 ni P0 aprobados antes de evidencias y visto bueno. P1 (WEB-003/004) será el brief y sistema visual FRAXA; no seleccionar logo, paleta, marca jurídica, dominio ni proveedores todavía.
+V4-B es una base técnica aprovechable. No invertir en rediseño cosmético de una demo que será reemplazada. Completar prueba en navegador (local o URL desde entorno con acceso), clasificar bloqueantes y decidir si corregir solo lo indispensable o congelar la demo con limitaciones explícitamente aceptadas. No marcar WEB-001 DONE, WEB-002 ni P0 aprobados antes de evidencias y visto bueno. P1 (WEB-003/004) será el brief y sistema visual de **FRACXA**, nombre aprobado después de esta auditoría; no seleccionar logo, paleta, dominio ni proveedores todavía.

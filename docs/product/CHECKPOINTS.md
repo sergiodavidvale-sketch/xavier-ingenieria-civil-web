@@ -20,3 +20,12 @@ Registro cronológico de trabajo. Cada entrada debe identificar evidencia y dife
 - Usuario indica FRAXA como nombre de trabajo para nueva identidad. Confirmar grafía y relación con denominación legal en WEB-003; no cambiar marca visible XAVA todavía.
 - Rama: `agent/web-001-audit-20261209`; PR asociado documenta integración. No modificaciones de código, assets ni configuración; no freeze ni aceptación visual inferidos.
 - Siguiente: completar QA navegador, acordar ajustes mínimos y gate P0; después brief FRAXA. No seleccionar identidad final ni proveedores en esta auditoría.
+
+## CP-WEB-003 — 2026-12-09 — Decisión de identidad FRACXA
+
+- Fase/tarea activa sin cambio: P0 / WEB-001 IN_PROGRESS. La decisión de identidad no cierra WEB-001, no inicia WEB-003 y no aprueba el gate P0.
+- Decisión: el usuario aprueba **FRACXA** como nombre definitivo de la marca corporativa y del producto digital, en correspondencia nominal con **FRACXA, S.A. de C.V.** XAVA permanece como identidad histórica de V4-B y FRAXA como propuesta anterior sustituida.
+- Alcance: documentación canónica solamente. Sin cambios en frontend, CSS, logos, assets, configuración, repositorio, dominio o deployment; sin datos corporativos privados.
+- Rama: `agent/corporate-identity-fracxa-20261209`, creada desde `1a048a2` de `agent/initial-mvp`. El commit que contiene esta entrada y el push de la rama constituyen la evidencia de persistencia; no se infiere integración.
+- Validación documental: links/rutas, consistencia, privacidad, `git diff --check`, `git diff --stat` y revisión completa del diff. Build, navegador y `npm run check`: NOT_RUN por tratarse de un cambio exclusivamente documental y porque `npm run check` incluye el build.
+- Pendiente: terminar QA en navegador de WEB-001 y decidir el gate P0. Después, ejecutar WEB-003 conforme a sus dependencias para definir descriptor, propuesta de valor, tono y referencias de FRACXA.

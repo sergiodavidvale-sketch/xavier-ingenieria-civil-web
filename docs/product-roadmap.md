@@ -1,4 +1,4 @@
-# XAVA Ingeniería Civil — Product Roadmap
+# FRACXA — Product Roadmap
 
 ## Purpose
 
@@ -21,7 +21,7 @@ Las fases P0–P7 son los gates operativos; los 23 puntos detallados de abajo se
 | P6 | Gestión comercial | Prospectos, clientes, oportunidades, estados, actividades y cotizaciones básicas; permisos y pruebas de uso |
 | P7 | Production v1.0 | Dominio/correo operativos, SEO, rendimiento, accesibilidad, seguridad, privacidad, backups, QA end-to-end, aprobación y rollback; lanzamiento y operación |
 
-La marca final y el stack futuro no están seleccionados. Se podrá decidir un lanzamiento corporativo intermedio sin captación, con gate propio, pero Production v1.0 objetivo incluye el flujo comercial acordado. El usuario aprueba cada cambio de fase. Portal de obra/clientes, ERP y funciones avanzadas quedan fuera del alcance inicial.
+La marca final **FRACXA** fue aprobada el 2026-12-09; su sistema visual y el stack futuro todavía no están seleccionados. Se podrá decidir un lanzamiento corporativo intermedio sin captación, con gate propio, pero Production v1.0 objetivo incluye el flujo comercial acordado. El usuario aprueba cada cambio de fase. Portal de obra/clientes, ERP y funciones avanzadas quedan fuera del alcance inicial.
 
 ## Current state
 
@@ -71,16 +71,16 @@ Cuando la demo sea aprobada:
 
 # Phase 2 — Final identity and real content
 
-## 3. Confirm corporate identity
+## 3. Complete the corporate identity system
 
-Cerrar:
+El nombre definitivo **FRACXA** ya está aprobado. Cerrar en WEB-003/004:
 
-- nombre comercial definitivo;
+- descriptor y propuesta de valor;
 - logotipo/isotipo definitivo;
 - paleta y tipografías;
 - aplicaciones de marca.
 
-Confirmar si **XAVA Ingeniería Civil** será la marca definitiva antes de renombrar repositorio, rutas o infraestructura técnica heredada.
+El nombre definitivo aprobado es **FRACXA**, en correspondencia nominal con **FRACXA, S.A. de C.V.** Definir en WEB-003/004 el descriptor, logotipo/isotipo, paleta, tipografías y aplicaciones. No renombrar repositorio, rutas o infraestructura técnica heredada sin una decisión de implementación separada.
 
 ## 4. Replace demo assets with owned material
 
@@ -157,8 +157,8 @@ Seleccionar y registrar un dominio únicamente cuando la marca esté confirmada.
 
 Ejemplos a evaluar por disponibilidad:
 
-- `xavaingenieria.com`
-- `xavaingenieriacivil.com`
+- `fracxa.com`
+- `fracxaingenieria.com`
 
 ## 9. Configure corporate email
 
@@ -195,7 +195,7 @@ Campos preliminares a validar antes del desarrollo:
 
 Cada solicitud aceptada debe generar un folio único, por ejemplo:
 
-`XAVA-REQ-000124`
+`FRACXA-REQ-000124`
 
 El folio debe vincular la solicitud con su fecha, prospecto y estado de seguimiento.
 
@@ -243,7 +243,7 @@ Cuando un visitante envíe correctamente una solicitud, el sistema deberá ejecu
 2. registrar la solicitud;
 3. generar el folio;
 4. enviar confirmación automática al solicitante;
-5. enviar notificación interna a XAVA.
+5. enviar notificación interna a FRACXA.
 
 El correo al solicitante debe incluir como mínimo:
 

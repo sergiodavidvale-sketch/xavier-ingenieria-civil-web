@@ -30,3 +30,9 @@ PRJ-NNN; nombre autorizado; servicio; necesidad; alcance ejecutado por la empres
 ## Datos corporativos
 
 Marca, descriptor, logo, colores, textos, datos de contacto comerciales, cobertura y razón social publicable tienen estado por campo (PROPOSED/VERIFIED/APPROVED/PUBLISHED). No importar perfiles de accionistas ni datos del expediente notarial. Consultar estado corporativo privado solo cuando el dato sea necesario y trasladar únicamente lo autorizado para publicación.
+
+| Campo | Valor | Estado | Nota |
+|---|---|---|---|
+| Marca corporativa y producto digital | FRACXA | APPROVED | Decisión del usuario 2026-12-09; corresponde nominalmente con FRACXA, S.A. de C.V. sin acreditar su estado jurídico |
+| Identidad visible de V4-B | XAVA Ingeniería Civil | DEMO_BASELINE | Histórica; se conserva sin cambios de frontend hasta una fase aprobada |
+| Propuesta anterior | FRAXA | SUPERSEDED | Sustituida por FRACXA el 2026-12-09 |
