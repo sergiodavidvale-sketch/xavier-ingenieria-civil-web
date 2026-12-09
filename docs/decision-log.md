@@ -50,3 +50,7 @@ Este registro conserva las decisiones vigentes de la demo y sus límites de uso.
 ## DEC-WEB-003 — Identidad y plataforma técnica pendientes
 
 **Estado:** OPEN. No se decide nombre comercial final, relación visual con FRACXA, logo, hosting, dominio, CMS, backend ni correo. Evaluar en las fases correspondientes, preservar nombre técnico y despliegue existente hasta decisión expresa.
+
+## DEC-WEB-004 — Nombre de trabajo para identidad (2026-12-09)
+
+**Instrucción del usuario:** FRAXA, grafía exacta indicada al iniciar WEB-001. **Estado:** WORKING_NAME / confirmación de grafía, relación con denominación jurídica y aprobación visual pendientes en WEB-003. No confundir con marca demo XAVA ni modificar denominación social. No se renombra código, repositorio, dominio ni sitio en esta etapa. Referencia: [auditoría WEB-001](product/WEB-001-AUDIT-V4B.md).
