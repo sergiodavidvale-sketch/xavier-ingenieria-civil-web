@@ -404,7 +404,7 @@ function App() {
             <div className="contact__status">
               <span aria-hidden="true" />
               <p>Describe el alcance, la ubicación y los servicios de ingeniería civil que necesitas.</p>
-              {siteConfig.contact.respondentUrl ? (
+              {siteConfig.contact.captureEnabled && siteConfig.contact.respondentUrl ? (
                 <a className="button button--primary" href={siteConfig.contact.respondentUrl}>Cuéntanos sobre tu proyecto</a>
               ) : (
                 <>
@@ -418,7 +418,14 @@ function App() {
         </section>
         <section className="container privacy-notice" aria-labelledby="aviso-de-privacidad">
           <h2 id="aviso-de-privacidad" tabIndex={-1}>Aviso de privacidad integral</h2>
-          <p>El aviso integral está pendiente de aprobación. Se publicará aquí antes de habilitar las solicitudes.</p>
+          {__NOTICE_TEXT__ ? (
+            <>
+              <p>Versión 1.0 · Aprobada por el responsable</p>
+              {__NOTICE_TEXT__.split(/\n\s*\n/).map((block) => block.startsWith('## ')
+                ? <h3 key={block}>{block.slice(3)}</h3>
+                : <p key={block}>{block}</p>)}
+            </>
+          ) : <p>La publicación del aviso integral está pendiente de autorización.</p>}
         </section>
       </main>
 

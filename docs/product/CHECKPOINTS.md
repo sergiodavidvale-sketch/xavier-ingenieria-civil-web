@@ -81,3 +81,7 @@ Usuario aprueba nueve campos y presentación; v0.2 TypeError corregido por v0.2.
 Rama `agent/web-010-lead-capture-mvp`, PR #26, desde `569dbf4`. Un incremento de contacto, configuración de enlace vacía y ancla de privacidad enlazada desde contacto y footer. Lint, typecheck, build, diff y revisión local 390/1440 px PASS. Evidencia previa de las demás secciones en CP-WEB-008. [Estado v0.4 y pendientes manuales](WEB-010-LEAD-CAPTURE-MVP.md#cp-web-012--integración-de-contacto-en-preview). Integración real NOT_RUN. WEB-010 IN_PROGRESS; WEB-012/013 abiertos.
 
 Complemento CP-WEB-012: revisión remota de `efb9eaf` confirma contacto condicional y privacidad provisional, PR #26 abierto. Instalación v0.4 PASS por captura; destinatarios definidos y aviso v1.0 aprobado internamente (12 meses propuestos aceptados); propiedades, proveedor, permisos, aviso público y E2E v0.4 aún pendientes. Ver detalle en WEB-010. Mantener un único checkpoint de implementación; no se repite QA visual ni se cambia código.
+
+## CP-WEB-013 — Preview v0.3 candidata / captación OFF
+
+Rama de PR #26 sincronizada primero con `fcf849b`. Aviso integral v1.0 y enlace de encuestado cargados solo en la candidata local. CTA deshabilitado. Chrome 390/1440 PASS: texto de seis apartados cotejado con fuente local, enlaces de contacto/footer, teclado y overflow. Lint/typecheck/build y diff PASS. [Operación y límites](WEB-010-LEAD-CAPTURE-MVP.md#cp-web-013--candidata-v03-local). E2E v0.4 confirmado por el usuario; no repetido. Publicación y LIVE pendientes de autorización.

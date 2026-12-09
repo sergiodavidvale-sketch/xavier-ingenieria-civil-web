@@ -2,8 +2,8 @@ export const siteConfig = {
   brand: 'FRACXA Ingeniería Civil',
   descriptor: 'Proyectos · Supervisión · Construcción',
   contact: {
-    // Solo para el enlace oficial de encuestado autorizado para operación pública.
-    respondentUrl: '',
+    captureEnabled: false,
+    respondentUrl: __RESPONDENT_URL__,
     email: '',
     phoneDisplay: '',
     phoneHref: '',

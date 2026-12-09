@@ -1,6 +1,6 @@
 # FRACXA — Lead Capture MVP (preview de contacto)
 
-**Estado vigente:** CP-WEB-012, preview local con captación deshabilitada. Evidencia histórica v0.3 TEST en CP-WEB-011.
+**Estado vigente:** CP-WEB-013. Preview v0.3 candidata en OFF; E2E v0.4 confirmado por el usuario.
 
 ## Objetivo y alcance
 
@@ -102,3 +102,9 @@ PASS local: lint, typecheck, build, diff y Chrome a 390/1440 px (CTA deshabilita
 - Revisión remota del incremento de Codex efb9eaf: PR #26 abierto, no merge; App.tsx, siteConfig.ts y styles.css incorporan CTA condicional por respondentUrl (vacío), enlace directo y ancla de privacidad provisional. No se repiten pruebas locales PASS reportadas por Codex; no se inspecciona servidor localhost desde el conector. Mantener elección de enlace directo y evitar rediseño o un segundo formulario.
 - Siguiente acción: comprobar propiedades privadas y MODE TEST, publicar solo con acceso restringido al administrador y enviar una sola respuesta sintética idéntica a la prueba anterior. Contrastar nueva fila FORM-TEST, folio coincidente, tipo Industrial, M/N ENVIADO, dos correos exclusivos al administrador. Despublicar manualmente después; verificar modo/activador antes de preparar LIVE. Usar evidencia local existente de controles negativos y pruebas focalizadas faltantes, sin dar por aprobada seguridad en producción. Conservar límites y cierre de WEB-012/013. No ejecutar prepararOperacionComercial hasta aprobar condiciones y verificar aviso público; habilitar CTA y enlace autorizado en un solo cierre de configuración, sin más cambios de diseño. No repetir sustitución del script salvo defecto.
 - Esta actualización documental no cambia frontend, Apps Script, formulario, hoja, permisos ni publicación. No incluye aviso con datos personales, enlaces de edición/encuestado restringido ni identificadores privados. No se ejecutan pruebas npm o navegador (solo documentación); playbook global local no accesible.
+
+## CP-WEB-013 — Candidata v0.3 local
+
+El usuario confirma E2E v0.4 PASS, funcionamiento de Sheets y Gmail, destinatarios comerciales configurados y captación suspendida en OFF. No se repitieron envíos. El aviso integral v1.0 está aprobado para esta revisión; la autorización para publicarlo junto con el enlace de encuestado sigue pendiente.
+
+En el equipo preparado, ejecutar `npm run dev -- --mode candidate --host 127.0.0.1 --port 5197`. Solo este modo de desarrollo carga los valores privados de la configuración local ignorada por Git. El build ordinario conserva el marcador público. El interruptor de captación en siteConfig es independiente del enlace y queda deshabilitado. Revisar la fecha efectiva y el aviso público al autorizar publicación y antes de abrir solicitudes.
