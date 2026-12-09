@@ -6,6 +6,23 @@ Este documento define la ruta de evolución de la demo actual hacia un sitio cor
 
 La intención es separar claramente cuatro etapas: **demo**, **sitio corporativo productivo**, **captación comercial** y **gestión interna**. No deben mezclarse en una misma iteración sin una decisión explícita.
 
+## Programa de ejecución propuesto — 2026-12-09
+
+Las fases P0–P7 son los gates operativos; los 23 puntos detallados de abajo se conservan como catálogo de alcance. [Backlog](product/BACKLOG.md) y [workflow](product/WORKFLOW.md) establecen el orden de ejecución. **Privacidad y seguridad son precondiciones, no una revisión posterior a captar datos.**
+
+| Gate | Fase | Entregable y condición de cierre |
+|---|---|---|
+| P0 | Baseline | Auditoría V4-B, correcciones acordadas, aceptación y congelación Demo v1.0 con referencia verificable |
+| P1 | Identidad | Brief, marca/razón social, sistema visual y criterios aprobados |
+| P2 | Contenido | Inventario de medios, permisos, arquitectura de información, fichas de servicios/proyectos y flujo editorial aprobado |
+| P3 | Sitio corporativo | Preview responsive con contenido verificado, datos comerciales aprobados y plan de dominio/correo; sin captar datos reales aún |
+| P4 | Diseño comercial y técnico | Requisitos, modelo de datos, selección de arquitectura, costos y gate previo de privacidad/seguridad |
+| P5 | Captación | Formulario, persistencia, folio, confirmación, aviso interno y panel privado verificados en staging con datos sintéticos |
+| P6 | Gestión comercial | Prospectos, clientes, oportunidades, estados, actividades y cotizaciones básicas; permisos y pruebas de uso |
+| P7 | Production v1.0 | Dominio/correo operativos, SEO, rendimiento, accesibilidad, seguridad, privacidad, backups, QA end-to-end, aprobación y rollback; lanzamiento y operación |
+
+La marca final y el stack futuro no están seleccionados. Se podrá decidir un lanzamiento corporativo intermedio sin captación, con gate propio, pero Production v1.0 objetivo incluye el flujo comercial acordado. El usuario aprueba cada cambio de fase. Portal de obra/clientes, ERP y funciones avanzadas quedan fuera del alcance inicial.
+
 ## Current state
 
 - Versión actual: **V4-B**.
@@ -256,7 +273,7 @@ No automatizar estados comerciales sin definir primero responsables y proceso in
 
 # Phase 9 — Privacy and security gate
 
-Esta fase es obligatoria **antes de almacenar datos personales reales**.
+**Este gate transversal se ejecuta en P4 antes de habilitar la captación real (incluida cualquier prueba con datos reales), aunque su detalle esté numerado aquí después de las funciones comerciales.** Revalidar antes del lanzamiento.
 
 ## 18. Privacy
 
@@ -330,7 +347,7 @@ Validar:
 
 Cuando contenido, dominio, privacidad, captación, automatizaciones y QA estén aprobados, publicar:
 
-**XAVA Ingeniería Civil — Production v1.0**
+**Marca comercial aprobada — Production v1.0**
 
 El hosting definitivo podrá mantenerse o cambiar según los requerimientos del backend seleccionado.
 
@@ -379,7 +396,9 @@ Posible evolución futura:
 
 → **Domain and corporate email**
 
-→ **Functional form**
+→ **Requirements + architecture + privacy/security gate**
+
+→ **Functional form (staging, synthetic data)**
 
 → **Requests database + folios**
 
@@ -387,7 +406,7 @@ Posible evolución futura:
 
 → **Customers / lightweight CRM**
 
-→ **Privacy + security hardening**
+→ **Privacy + security revalidation**
 
 → **SEO + analytics + final QA**
 
