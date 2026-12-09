@@ -1,4 +1,4 @@
-# FRACXA formation — historical public snapshot (public-safe)
+# FRACXA formation and brand — historical legal snapshot (public-safe)
 
 > **Nota de precedencia — 2026-12-09:** el estado que sigue corresponde al 25 de noviembre y ya no es vigente. La memoria privada recibió nueva evidencia el 8 de diciembre de 2026. Consultar su `CURRENT_STATE.md` con acceso autorizado para conocer el estado real; no usar este snapshot para decisiones legales, capital, nombramientos o publicación corporativa. La actualización integral del índice público jurídico es una tarea separada. No se copia información privada a esta rama.
 
@@ -48,7 +48,7 @@ See [OPEN_ITEMS.md](OPEN_ITEMS.md); the new documentary review requirements are 
 
 ## Corporate web / brand boundary
 
-Existing public website and internal product brand remain **XAVA Ingeniería Civil** for now. **FRACXA is the legal denomination in the notary draft**. No frontend asset, public contact, domain, repo name or digital-product text will be automatically renamed.
+The user approved **FRACXA** on 2026-12-09 as the definitive corporate and digital-product brand, in nominal correspondence with **FRACXA, S.A. de C.V.** in the legal proposal. The public V4-B website still shows **XAVA Ingeniería Civil** as its historical baseline. No frontend asset, public contact, domain, repo name or digital-product text is automatically renamed by this documentary decision, and it does not prove incorporation or registration.
 
 The precise current legal/person-level documents and the complete DOC-019 transcription live in the authorized **private** `xava-corporate-memory` GitHub repository. This public repo contains only sanitized summaries and tracking; no original binaries or personal IDs.
 

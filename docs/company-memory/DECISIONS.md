@@ -1,6 +1,6 @@
-# Corporate decisions — XAVA-origin project, FRACXA notarial baseline
+# Corporate decisions — FRACXA and XAVA-origin history
 
-**Updated:** 2026-11-25.
+**Updated:** 2026-12-09.
 
 ## DEC-CORP-010 — Adopt Notaría 20 project as current baseline
 
@@ -11,7 +11,7 @@
 
 ### Terms carried forward from notarial proposal
 
-- **FRACXA, S.A. de C.V.** as proposed legal denomination, while commercial website brand remains XAVA until separate decision.
+- **FRACXA, S.A. de C.V.** as proposed legal denomination. The then-pending commercial-brand decision was later resolved by DEC-CORP-011.
 - **MXN 153,000 minimum fixed capital** represented by **306 shares of MXN 500**, split **275/31** between majority/minority shareholders.
 - **Administrador Único + Gerente General:** majority shareholder.
 - **Apoderado General:** minority shareholder, with broad powers described in draft.
@@ -31,3 +31,13 @@
 - **DEC-CORP-009:** keep public repository sanitized — **REMAINS ACTIVE**.
 
 The original detailed briefs and decisions remain accessible for audit but must **not** override the selected notarial project absent a later explicit change.
+
+## DEC-CORP-011 — Adopt FRACXA as definitive corporate and product brand
+
+**Date:** 2026-12-09
+
+**Decision:** The user approves **FRACXA** as the definitive corporate brand and digital-product name, in nominal correspondence with **FRACXA, S.A. de C.V.**
+
+**Status:** `APPROVED_BRAND_DECISION`.
+
+**Boundary:** This resolves the brand choice only. XAVA remains the historical V4-B identity until separately implemented; FRAXA is a superseded working proposal. The decision does not prove execution of the deed, registration, tax status or ownership of a domain or trademark, and does not authorize frontend, logo, repository or deployment changes.

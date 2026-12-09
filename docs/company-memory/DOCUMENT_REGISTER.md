@@ -1,6 +1,6 @@
-# XAVA — Document Register
+# FRACXA — Document Register (XAVA-origin history)
 
-**Updated:** 2026-11-25
+**Updated:** 2026-12-09
 
 Master index of corporate/formalization documents, version lineage and evidence. This **public** GitHub repository stores only sanitized descriptions and summaries. Document titles/filenames are metadata, **not links proving that their binary files can be retrieved**.
 

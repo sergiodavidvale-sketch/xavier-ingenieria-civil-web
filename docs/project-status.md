@@ -1,12 +1,12 @@
-# XAVA Ingeniería Civil — Project Status
+# FRACXA — Project Status (V4-B XAVA baseline)
 
-## Checkpoint de planificación — 2026-12-09
+## Cierre de P0 — 2026-12-09
 
 - Programa: identidad corporativa, contenido real, sitio, captación, gestión comercial y lanzamiento.
-- Fase activa: **P0 — cierre de baseline**, tarea **WEB-001 IN_PROGRESS**. [Auditoría estática y CI](product/WEB-001-AUDIT-V4B.md) completadas; aceptación en navegador pendiente. FRAXA es el nombre de trabajo indicado por el usuario para P1, sujeto a confirmar grafía y relación con denominación legal.
+- **P0 cerrado. WEB-001 y WEB-002 DONE.** El usuario acepta V4-B como Demo v1.0 con las limitaciones documentadas en la [auditoría](product/WEB-001-AUDIT-V4B.md). FRACXA es el nombre definitivo aprobado.
 - Propuesta de organización: [product workspace](product/README.md), [backlog](product/BACKLOG.md) y [checkpoints](product/CHECKPOINTS.md).
 - Estado de código/publicación: V4-B documentada; no hay cambio de código ni nueva versión en este checkpoint. GitHub Actions run 48330238102: build y deploy exitosos; renderizado no comprobado por falta de acceso a la URL.
-- Marca definitiva, proveedores, dominio y arquitectura productiva pendientes de aprobación. La situación jurídica vigente se consulta en la memoria privada; no se publica automáticamente.
+- Sistema visual, proveedores, dominio y arquitectura productiva pendientes de aprobación. La situación jurídica vigente se consulta en la memoria privada; no se publica automáticamente.
 
 ## Current version
 
@@ -24,7 +24,7 @@ V4-B
 
 Demo funcional y desplegada.
 
-Estado de aceptación: `Demo visual avanzada / pendiente de auditoría final de aceptación`.
+Estado de aceptación: **Demo v1.0 aprobada**. Commit funcional de referencia: `eca456e658e3e27e987fe1c4c1eb6edd5ac7a45e`..
 
 ## What works
 
@@ -51,7 +51,7 @@ Ningún recurso conceptual debe atribuirse a una obra, cliente, ubicación o res
 
 ## Known pending decisions
 
-- identidad y logotipo final;
+- logotipo, descriptor y sistema visual final de FRACXA;
 - datos de contacto;
 - cobertura;
 - contenido comercial definitivo;
@@ -68,13 +68,4 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 
 ## Next session
 
-La siguiente sesión debe comenzar con:
-
-**Completar auditoría visual y funcional de V4-B en navegador (WEB-001).** Consultar hallazgos y pruebas pendientes en [WEB-001](product/WEB-001-AUDIT-V4B.md).
-
-Después de esa auditoría se decidirá si:
-
-- V4-B se congela como Demo v1.0;
-- o requiere una lista corta de correcciones finales.
-
-No iniciar una nueva versión automáticamente.
+WEB-003 está disponible para preparar el brief de identidad FRACXA cuando el usuario indique su inicio.

@@ -1,12 +1,12 @@
-# XAVA — Company Memory
+# FRACXA — Company Memory
 
-Persistent, **public-safe** corporate context for XAVA Ingeniería Civil. This folder exists alongside the existing React/Vite digital product; it is **not** a legal filing system, a sensitive document vault, or a substitute for original notary documents or professional legal/accounting advice.
+Persistent, **public-safe** corporate context for FRACXA and its XAVA-origin history. This folder exists alongside the existing React/Vite digital product; it is **not** a legal filing system, a sensitive document vault, or a substitute for original notary documents or professional legal/accounting advice.
 
-## Current focus (2026-11-25)
+## Current focus (2026-12-09)
 
 **Notaría Pública 20 sent a constitutive deed/bylaws draft** for **FRACXA, S.A. de C.V.**, and the user chose to proceed with that notarial proposal rather than older internal briefs. This is **DOC-019 / SELECTED_WORKING_BASELINE**, not a signed deed or registered company. See [NTR-001 — current DOC-019 summary](notary/NTR-001/DOC-019-FRACXA-summary.md).
 
-The full 18-page text was saved as Markdown **only in the authorized private repo**. DOC-002/004 and DOC-018 remain historical. The brand XAVA website is unchanged until a separate decision.
+The full 18-page text was saved as Markdown **only in the authorized private repo**. DOC-002/004 and DOC-018 remain historical. On 2026-12-09 the user separately approved **FRACXA** as the definitive corporate and digital-product brand; the XAVA V4-B frontend remains unchanged until an implementation phase is approved.
 
 ## Recovery protocol
 

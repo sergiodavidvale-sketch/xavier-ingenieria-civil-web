@@ -1,4 +1,4 @@
-# XAVA — Source Precedence
+# FRACXA — Source Precedence
 
 Use this hierarchy whenever two sources disagree.
 

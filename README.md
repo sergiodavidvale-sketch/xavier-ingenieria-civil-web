@@ -1,21 +1,21 @@
-# XAVA Ingeniería Civil — producto digital
+# FRACXA — producto digital corporativo
 
-Landing demo para visualizar la futura presencia digital de **XAVA Ingeniería Civil**.
+Repositorio del producto digital corporativo de **FRACXA**. La landing V4-B conserva por ahora la identidad histórica **XAVA Ingeniería Civil** como baseline visual sin cambios de frontend.
 
 ## Programa de evolución — 2026-12-09
 
-Objetivo: nueva identidad corporativa, contenido real, sitio corporativo, captación y gestión comercial, y Production v1.0. El [workspace de producto](docs/product/README.md) organiza fases, decisiones, backlog, medios y checkpoints. La propuesta se documenta sin iniciar desarrollo productivo ni aprobar la marca definitiva. La web V4-B permanece como baseline.
+Objetivo: identidad corporativa FRACXA, contenido real, sitio corporativo, captación y gestión comercial, y Production v1.0. El [workspace de producto](docs/product/README.md) organiza fases, decisiones, backlog, medios y checkpoints. **FRACXA** fue aprobada el 2026-12-09 como nombre definitivo de la marca corporativa y del producto digital, en correspondencia nominal con **FRACXA, S.A. de C.V.**; esta decisión no acredita por sí sola la constitución o registro de la sociedad. La web V4-B permanece como baseline.
 
 ## Estado actual
 
 **V4-B deployed**
 
-`Demo visual avanzada / pendiente de auditoría final de aceptación`
+**Demo v1.0** — V4-B aprobada como baseline funcional (CP-WEB-005).
 
 La versión pública está disponible en:
 <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>
 
-La marca visible vigente es **XAVA Ingeniería Civil**. El repositorio, la ruta local y la URL de GitHub Pages conservan temporalmente el nombre técnico heredado `xavier-ingenieria-civil-web`.
+La marca definitiva del programa es **FRACXA**. La demo V4-B publicada todavía muestra **XAVA Ingeniería Civil** como identidad histórica; no se modificó el frontend en este checkpoint. El repositorio, la ruta local y la URL de GitHub Pages conservan temporalmente el nombre técnico heredado `xavier-ingenieria-civil-web`.
 
 ## Qué existe actualmente
 
@@ -138,15 +138,7 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 - V4-A — storytelling visual.
 - V4-B — marca XAVA, hero secuencial y capacidades técnicas.
 
-### Next
-
-#### Gate 1
-
-Auditoría visual final de aceptación de V4-B.
-
-#### Gate 2
-
-Congelar **Demo v1.0** si la auditoría se aprueba. Si no se aprueba, definir únicamente una lista corta de correcciones finales.
+P0 cerrado. Referencia funcional verificada: `eca456e658e3e27e987fe1c4c1eb6edd5ac7a45e`.
 
 ### Después
 

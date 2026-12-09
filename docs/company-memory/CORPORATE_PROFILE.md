@@ -1,6 +1,6 @@
-# Corporate profile — FRACXA legal proposal / XAVA commercial project
+# Corporate profile — FRACXA legal proposal and definitive brand
 
-**Updated:** 2026-11-25. **Status:** `NOTARY_DRAFT_SELECTED / NOT_SIGNED`.  
+**Updated:** 2026-12-09. **Status:** `NOTARY_DRAFT_SELECTED / NOT_SIGNED`.
 **Primary document:** [DOC-019](notary/NTR-001/DOC-019-FRACXA-summary.md) (public sanitized summary); full notary text in private corporate-memory repo.
 
 ## Current legal proposal received from Notaría 20
@@ -18,8 +18,9 @@ All appointments/powers above are **proposed notarial text**, not effective gran
 
 ## Commercial and product boundaries
 
-- Existing **XAVA Ingeniería Civil** remains the **commercial identity on the demo website** until the founders make a separate branding decision.
-- Legal denomination **FRACXA** does **not** trigger an automatic rename of the website repo, logo, public claims, domain, mail or forms.
+- **FRACXA** is the definitive corporate and digital-product brand by user decision dated 2026-12-09, in nominal correspondence with the proposed legal denomination.
+- **XAVA Ingeniería Civil** remains visible only as the historical V4-B demo baseline until an implementation phase is approved.
+- The FRACXA brand decision does **not** trigger an automatic rename of the website repo, logo, public claims, domain, mail or forms, and does not prove legal execution or registration.
 - Preserve separate flags for official legal name, brand, verified projects, commercial contact details and privacy documentation.
 
 ## Former internal plan — preserved as history

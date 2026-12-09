@@ -1,12 +1,12 @@
-# Product workspace — evolución de XAVA a plataforma corporativa
+# Product workspace — evolución de la demo XAVA al producto FRACXA
 
 **Inicio de planificación:** 2026-12-09  
 **Estado:** PROPUESTA DOCUMENTADA / DESARROLLO PRODUCTIVO NO INICIADO  
-**Baseline:** V4-B, demo estática publicada; su aceptación visual todavía no está acreditada.
+**Baseline:** V4-B aprobada como Demo v1.0 en CP-WEB-005.
 
 ## Objetivo y límites
 
-Transformar la demo en un producto digital corporativo con nueva identidad, publicación de fotografías, renders, videos y proyectos reales, captación de oportunidades, gestión comercial y lanzamiento productivo. No se selecciona proveedor de backend, dominio, CMS, correo ni hosting definitivo en este checkpoint. La identidad comercial definitiva (XAVA u otra) y su relación con la razón social FRACXA se aprobarán de forma independiente.
+Transformar la demo XAVA en el producto digital corporativo **FRACXA**, con publicación de fotografías, renders, videos y proyectos reales, captación de oportunidades, gestión comercial y lanzamiento productivo. No se selecciona proveedor de backend, dominio, CMS, correo ni hosting definitivo en este checkpoint. El usuario aprobó FRACXA el 2026-12-09 como marca definitiva y nombre del producto digital, en correspondencia nominal con **FRACXA, S.A. de C.V.**; la ejecución visual sigue pendiente y el estado jurídico de la sociedad se verifica por separado.
 
 El repositorio actual es la memoria canónica del producto. El repositorio privado `xava-corporate-memory` conserva la formalización jurídica y datos personales de socios; no es una base de datos comercial. No se incorporan prospectos, clientes, cotizaciones reales ni documentos privados al Git público.
 
@@ -35,4 +35,4 @@ No duplicar estados en múltiples documentos: project-status es el punto de entr
 
 ## Próxima acción
 
-P0 / WEB-001: [auditoría de la demo V4-B](WEB-001-AUDIT-V4B.md), revisión estática y CI completadas; QA en navegador pendiente. Obtener evidencia en desktop/tablet/móvil y acordar congelación Demo v1.0 o una lista limitada de ajustes. La nueva identidad se trabaja a continuación; no se inicia backend antes de su gate.
+WEB-003 disponible: brief de identidad FRACXA. La [auditoría de V4-B](WEB-001-AUDIT-V4B.md) conserva las evidencias de P0.
