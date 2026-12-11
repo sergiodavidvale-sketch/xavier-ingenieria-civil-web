@@ -44,3 +44,7 @@ DEC-WEB-008 permite adelantar un piloto privado con Google Forms, Sheets, Apps S
 DEC-WEB-009: un único incremento de implementación para configurar el script existente, aviso de privacidad, destinatarios privados y conexión visual soportada de Google Forms; no backend propio, nuevo formulario ni CRM en este MVP. Gates de privacidad, pruebas y autorización previos a apertura comercial; ver [plan consolidado](WEB-010-LEAD-CAPTURE-MVP.md).
 
 Estado actual CP-WEB-014: CTA y aviso integral se inyectan en build productivo mediante configuración externa; ningún secreto real debe entrar al bundle. Los controles del sitio, publicación/permiso de Forms y MODE de Apps Script son independientes. Ver [evidencia y operación](WEB-010-LEAD-CAPTURE-MVP.md).
+
+## Variante candidata — WhatsApp Contact & Lead Capture MVP (CP-WEB-015)
+
+DEC-WEB-011 amplía el alcance con un motor propio determinista, no un agente IA. Frontend estático con enlace wa.me, Coexistence de Meta y YCloud API/webhooks como candidato, Worker TypeScript y D1 candidatos para motor/estado, adaptador de registro y notificación hacia Sheets/Gmail existentes. Separar canal, motor, datos, transporte y atención humana; credenciales solo backend. No implementar hasta validar elegibilidad, firma, eco manual, costos y continuidad en G1. Ver [contratos, QA y gates](WEB-019-WHATSAPP-CAPTURE-MVP.md). No sustituye arquitectura vigente ni autorización de lanzamiento.

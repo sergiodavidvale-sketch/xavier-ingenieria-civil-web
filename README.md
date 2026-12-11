@@ -121,6 +121,7 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 - [Product workspace — índice y recuperación](docs/product/README.md)
 - [Flujo de trabajo](docs/product/WORKFLOW.md)
 - [Backlog operativo](docs/product/BACKLOG.md)
+- [Subproyecto WhatsApp — plan CP-WEB-015](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md) (Preview v0.4 objetivo, aún no implementada)
 - [Decision log](docs/decision-log.md)
 - [Project status / handoff](docs/project-status.md)
 - [Product roadmap — de Demo v1.0 a Production v1.0](docs/product-roadmap.md)

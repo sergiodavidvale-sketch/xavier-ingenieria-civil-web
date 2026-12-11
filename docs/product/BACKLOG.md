@@ -1,6 +1,6 @@
 # Backlog inicial — producto digital
 
-**Corte:** 2026-12-09. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
+**Corte:** 2026-12-11. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
 
 | ID | Fase | Entregable / criterio de aceptación | Depende de | Estado |
 |---|---|---|---|---|
@@ -23,6 +23,10 @@
 | WEB-017 | P7 | Go/no-go Production v1.0: aprobación, dominio/TLS, contacto real, aviso, seguridad, pruebas y rollback; publicación y smoke test | 009,012,016 | PROPOSED |
 | WEB-018 | P7 | Operación: responsables de contenido, prospectos, soporte y mantenimiento; revisión de métricas y backups | 017 | PROPOSED |
 
+| WEB-019 | P4/P5 piloto WhatsApp | [Prueba de viabilidad YCloud + Coexistence](WEB-019-WHATSAPP-CAPTURE-MVP.md): número, API/webhook firmado, eco humano, costos y continuidad (G1) | CP-WEB-014, aprobación de recursos TEST | READY — preparación; sin implementación ni compra |
+| WEB-020 | P4/P5 piloto WhatsApp | Chatbot propio de reglas y registro Sheets/Gmail; QA E2E, regresión y recuperación (G2) | 019 G1 PASS | BLOCKED |
+| WEB-021 | P5 piloto WhatsApp | CTA y aviso, seguridad, aceptación visual, build/deploy y operación autorizada Preview v0.4 (G3) | 020 G2 PASS, 012/013, aprobación expresa | BLOCKED |
+
 Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/contabilidad, automatizaciones complejas, cobros, adjuntos de clientes sin diseño de seguridad. Registrar nueva decisión si se incorporan.
 
 ## Criterio de selección
@@ -36,3 +40,5 @@ P1 cerrado; demo v0.2 desplegada (CP-WEB-009/010). Excepción aprobada DEC-WEB-0
 **CP-WEB-014:** v0.3 publicada con aviso; prueba LIVE restringida registrada, notificación comercial recibida. Redeploy del CTA solicitado, no equivale a autorización de recepción pública. Mantener WEB-012/013 abiertos hasta revisar condiciones de proveedores, privacidad y controles pendientes. P2/P3 y restantes fases sin cambios.
 
 **CP-WEB-014 consolidado:** desarrollo funcional del MVP terminado para camino exitoso, sin nuevos módulos. No marcar DONE WEB-010/013 ni cerrar P4/P5 hasta revisar criterios pendientes. Prioridad inmediata: gate WEB-012 y autorización de operación; P2/P3 sin cambios.
+
+**CP-WEB-015 / DEC-WEB-011:** se abre subproyecto [WhatsApp Contact & Lead Capture MVP](WEB-019-WHATSAPP-CAPTURE-MVP.md), sin cambiar prioridades P2/P3 ni cerrar gates del formulario. WEB-019 es la única tarea nueva habilitada para preparación; G1 debe acreditar Coexistence antes del chatbot completo. No activar servicios ni gastar sin aprobación.

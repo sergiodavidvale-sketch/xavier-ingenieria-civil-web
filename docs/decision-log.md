@@ -88,3 +88,9 @@ El usuario seleccionó el descriptor Ingeniería Civil y el concepto de precisi�
 ## DEC-WEB-010 — Publicación de Preview v0.3 y alcance del cierre técnico (2026-12-09)
 
 **APPROVED:** usuario acepta diseño y autoriza publicación del aviso integral v1.0 y despliegue de la web; solicita redeploy del CTA. Se verifica el flujo LIVE mediante controles y se confirma recepción de ambas clases de correo en pruebas distintas. [CP-WEB-014](product/WEB-010-LEAD-CAPTURE-MVP.md). Mantener arquitectura mínima y configuración externa, sin nuevas versiones de Apps Script salvo defecto. **No equivale** a autorización de captación general, validación legal o cierre de P4/P5. Las condiciones de proveedores y controles pendientes permanecen abiertos. Conservar contenido conceptual como demo y datos de control fuera de Git.
+
+## DEC-WEB-011 — WhatsApp: recepción propia basada en reglas (2026-12-11)
+
+**APPROVED — dirección funcional y planificación:** usuario elige chatbot propio determinista, tres preguntas estratégicas, transferencia humana en el mismo hilo y reutilización de Sheets/Gmail. Se añade WhatsApp como canal complementario, sin reemplazar Forms ni usar IA. Autoriza organizar y documentar el subproyecto en el repositorio.
+
+**PROPOSED — implementación condicionada:** número dedicado, YCloud Free + Meta Coexistence, Worker/D1 y TypeScript como candidatos. No comprometer compra, cuenta, suscripción, proveedor definitivo, publicación, tratamiento de datos reales ni implementación completa por esta decisión. WEB-019 G1 primero; WEB-020/021 bloqueados. La excepción al alcance de DEC-WEB-009 aplica exclusivamente a este nuevo módulo y sus gates; no reabrir el código del formulario salvo compatibilidad verificada. [Plan maestro](product/WEB-019-WHATSAPP-CAPTURE-MVP.md).

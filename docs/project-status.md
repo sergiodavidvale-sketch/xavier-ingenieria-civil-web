@@ -66,3 +66,7 @@ Incluye como etapas posteriores: identidad final, material real, casos verificad
 ## Next session
 
 CP-WEB-014 consolidado: [evidencias, configuración, límites y recuperación](product/WEB-010-LEAD-CAPTURE-MVP.md#consolidación-cp-web-014--cierre-técnico-y-handoff-2026-12-09). Despliegue vigente: [Actions 48429461847](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/actions/runs/48429461847), commit `328ad50`, build/deploy SUCCESS. CTA y enlace verificados por captura del usuario, aviso publicado; ambas clases de correo recibidas en pruebas de control distintas. No se confirma acceso anónimo, apertura comercial general ni cumplimiento de proveedores. Resolver WEB-012/013 y autorización de operación, sin más programación salvo defecto. Los recursos gráficos siguen conceptuales y el sitio sigue en condición de demo. La documentación posterior no implica un nuevo despliegue.
+
+## Subproyecto activo de planificación — CP-WEB-015 (2026-12-11)
+
+Nueva línea de trabajo: [WhatsApp Contact & Lead Capture MVP](product/WEB-019-WHATSAPP-CAPTURE-MVP.md), objetivo Preview v0.4. DEC-WEB-011: recepción automatizada con reglas propias, sin IA; atención humana y base comercial reutilizada. Próxima tarea WEB-019 READY: comprobar número dedicado y YCloud Free/Coexistence, mensaje entrante, respuesta API y eco manual antes de programar flujo completo. WEB-020/021 BLOCKED. Cloudflare Workers/D1 son candidatos; no cuentas, compras, implementaciones ni publicación. CP-WEB-014 y WEB-012/013 permanecen vigentes; Preview v0.3 sigue siendo la versión publicada.

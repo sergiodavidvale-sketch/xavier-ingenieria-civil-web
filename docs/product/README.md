@@ -23,6 +23,7 @@ El repositorio actual es la memoria canónica del producto. El repositorio priva
 | ¿Qué arquitectura, requisitos y límites se proponen? | [ARCHITECTURE](ARCHITECTURE.md) |
 | ¿Dónde se quedó el trabajo y qué se verificó? | [CHECKPOINTS](CHECKPOINTS.md) |
 | ¿Cómo funciona el piloto privado de captación y qué se probó? | [Lead Capture MVP v0.4](WEB-010-LEAD-CAPTURE-MVP.md) |
+| ¿Cómo se ejecutará el nuevo canal WhatsApp? | [WhatsApp Contact & Lead Capture MVP — WEB-019/020/021](WEB-019-WHATSAPP-CAPTURE-MVP.md) |
 
 No duplicar estados en múltiples documentos: project-status es el punto de entrada; el backlog contiene tareas; roadmap los gates; decision-log decisiones; checkpoints evidencia cronológica. Si una decisión cambia, registrar la sustitución y actualizar las referencias.
 
@@ -37,3 +38,5 @@ No duplicar estados en múltiples documentos: project-status es el punto de entr
 ## Próxima acción
 
 P1 cerrado; Preview v0.3 desplegada y CTA verificado. [Lead Capture MVP v0.4](WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-014 consolidado: E2E LIVE de control PASS, cerrar gates WEB-012/013 antes de apertura pública.  P2: inventario y flujo editorial en paralelo. La [auditoría de V4-B](WEB-001-AUDIT-V4B.md) conserva las evidencias de P0.
+
+**CP-WEB-015:** nuevo subproyecto WhatsApp, planificación aprobada. Recuperar su plan maestro y WEB-019; no crear código del chatbot hasta G1. Mantener los gates de CP-WEB-014 y la versión pública v0.3.

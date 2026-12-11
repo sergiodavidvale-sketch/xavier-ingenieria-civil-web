@@ -423,3 +423,7 @@ Usuario autoriza anticipar WEB-010 para preparar captación con Google Forms/She
 **Actualización CP-WEB-011 / DEC-WEB-009:** E2E TEST validado y formulario aprobado. Siguiente: incremento único de automatización, aviso, destinatarios e integración visual con el mismo Google Form; revisión de seguridad y autorización antes de activar. No crear infraestructura adicional. P2/P3 siguen en paralelo.
 
 **Actualización CP-WEB-014:** Preview v0.3 desplegada, enlace comprobado y E2E LIVE de control PASS. Cierre técnico del camino exitoso, no Production v1.0; WEB-010/013 en REVIEW y WEB-012 IN_PROGRESS. Resolver condiciones de proveedores y controles pendientes antes de apertura comercial. No alterar P2/P3 ni introducir CRM/nuevos canales sin aprobación.
+
+## Subproyecto WhatsApp — DEC-WEB-011 / CP-WEB-015 (2026-12-11)
+
+Objetivo Preview v0.4: canal complementario con recepción propia de reglas, transferencia humana y registro en la base actual. [Plan maestro](product/WEB-019-WHATSAPP-CAPTURE-MVP.md). WEB-019 G1 viabilidad YCloud/Coexistence → WEB-020 G2 chatbot e integración comercial → WEB-021 G3 frontend y publicación autorizada. No comprometer infraestructura hasta validar G1; no cerrar WEB-012/013 ni P4/P5 por este piloto, no modificar P2/P3. No Production v1.0.
