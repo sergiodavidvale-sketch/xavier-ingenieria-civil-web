@@ -121,7 +121,7 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 - [Product workspace — índice y recuperación](docs/product/README.md)
 - [Flujo de trabajo](docs/product/WORKFLOW.md)
 - [Backlog operativo](docs/product/BACKLOG.md)
-- [Subproyecto WhatsApp — CP-WEB-022 / Kapso y Cloudflare](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#20-cierre-de-transporte-y-adopción-de-kapso--cp-web-022-2026-12-12) (transporte Sandbox PASS; YCloud archivado; G1 empresarial pendiente; Preview v0.4 objetivo)
+- [Subproyecto WhatsApp — CP-WEB-023 / transición Kapso](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#21-transición-empresarial-y-bloqueo-de-facturación--cp-web-023-2026-12-12) (Sandbox PASS; conexión empresarial BLOCKED por facturación 3441091; liberación solicitada; Preview v0.4 objetivo)
 - [Decision log](docs/decision-log.md)
 - [Project status / handoff](docs/project-status.md)
 - [Product roadmap — de Demo v1.0 a Production v1.0](docs/product-roadmap.md)

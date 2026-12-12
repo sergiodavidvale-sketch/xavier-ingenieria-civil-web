@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 1.7 | 2026-12-12 | **CP-WEB-022 — transporte Sandbox PASS, Kapso seleccionado / G1 empresarial pendiente**
+**Versión del plan:** 1.8 | 2026-12-12 | **CP-WEB-023 — transición Kapso bloqueada por facturación / WA-INC-002**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisiones vigentes:** DEC-WEB-011/012/014. WEB-019-SB DONE (transporte Sandbox PASS); WEB-019 READY para preparar G1 empresarial con Kapso, sin autorización de vinculación; WEB-020/021 BLOCKED por sus gates. YCloud descartado y WA-INC-001 cerrado administrativamente, sin resolución técnica. La recuperación YCloud DEC-WEB-013 y §14–16 es histórica; no ejecutar. Ver [§20](#20-cierre-de-transporte-y-adopción-de-kapso--cp-web-022-2026-12-12) para ruta vigente. G1/G2/G3 conservados; Forms referencia funcional. No cambios de servicios ni apertura comercial.
+**Decisiones vigentes:** DEC-WEB-011/012/014. WEB-019 BLOCKED por WA-INC-002 (Meta 3441091, facturación de socio anterior); G1 empresarial no aprobado. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED y WA-INC-001 (131031) cerrado sin resolución técnica; WEB-020/021 BLOCKED por gates. [§21](#21-transición-empresarial-y-bloqueo-de-facturación--cp-web-023-2026-12-12) es la ruta vigente; §20 conserva cierre funcional. Contacto YCloud solo para liberar facturación, nunca recuperar 131031. Kapso seleccionado, Forms referencia funcional; sin cambios de servicios ni apertura comercial.
 
 ## 1. Propósito y alcance
 
@@ -98,9 +98,9 @@ Proteger celdas contra inyección de fórmulas; escrituras autenticadas, idempot
 
 ## 7. Plan de ejecución y puertas de aceptación
 
-### WEB-019 — Viabilidad empresarial (READY para preparación — CP-WEB-022)
+### WEB-019 — Viabilidad empresarial (BLOCKED — CP-WEB-023)
 
-Ruta vigente Kapso según §20. Los pasos YCloud originales siguientes se conservan como historial, no instrucciones.
+Ruta vigente Kapso según §21; §20 conserva cierre Sandbox. Los pasos YCloud originales siguientes se conservan como historial, no instrucciones.
 
 **No desarrollar chatbot completo antes de G1.** El fallo YCloud CP-WEB-017 se archiva por DEC-WEB-014. No ejecutar recuperación §15. Preparar G1 Kapso sin rebind ni cambios hasta autorización.
 
@@ -531,3 +531,37 @@ Motivos WhatsApp: motivo_cotizacion, motivo_informacion, motivo_asesor. Orden y 
 - Preview v0.3, Forms y registros existentes intactos. Sin recursos nuevos, gastos, migración, cambios de código, servicios o publicación.
 
 Validación documental remota; playbooks globales locales inaccesibles, npm/navegador/git diff --check local NOT_RUN. No reejecutar pruebas heredadas; resultados basados en evidencia aportada y preservada. Aplicar AGENTS.md y WORKFLOW.md versionados.
+
+## 21. Transición empresarial y bloqueo de facturación — CP-WEB-023 (2026-12-12)
+
+**Estado vigente.** WEB-019 BLOCKED por WA-INC-002 (Meta 3441091, facturación de socio anterior); G1 empresarial no aprobado. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED y WA-INC-001 (131031) cerrado sin resolución técnica; WEB-020/021 BLOCKED por gates. DEC-WEB-014 se mantiene. No se reabre YCloud como alternativa; solo salida administrativa. Sustituye handoff §20.4, sin borrar evidencia.
+
+### 21.1 Evidencia de incorporación
+
+Capturas del usuario 12/12/2026: WhatsApp Business muestra YCloud conectado como socio; Meta Business Suite muestra solo activos ajenos a FRACXA en la sesión actual, sin acceso administrativo acreditado al portafolio/WABA. Kapso Default project muestra 0/1 números propios y una sesión Sandbox. Set up number → Connect WhatsApp Business App (Coexistence) → Connect your app → Meta Embedded Signup. Tras aceptar condiciones de incorporación (incluida opción de compartir eventos para marketing, pendiente revisar/desactivar si procede), el asistente solicita número y muestra error 3441091 al introducir el número dedicado con MX +52: WABA facturada por otro socio. No se completó verificación SMS, QR, conexión ni migración.
+
+| Control | Resultado |
+|---|---|
+| Socio anterior conectado en app | PASS visual: YCloud |
+| Control administrativo WABA/portafolio | No acreditado; vista Meta de otros activos |
+| Cupo Kapso | 0/1 número propio; Sandbox activo según captura |
+| Modalidad Coexistence | Disponible; asistente abierto |
+| Conexión número FRACXA | FAIL: Meta 3441091; no verificación/alta final |
+| Reporte a Kapso | Enviado según aviso reportado; ticket/respuesta no acreditados |
+| Solicitud liberación YCloud | SENT confirmado Gmail; liberación pendiente |
+
+Kapso UI advierte: app activa con historial establecido, posibles restricciones temporales Meta de hasta 24 h (no garantía para 131031/3441091), sincronización inicial potencialmente incompleta a escala, 5 mensajes/s y mensaje desde la app al menos cada 14 días. Son condiciones mostradas, no pruebas de elegibilidad/capacidad real FRACXA.
+
+### 21.2 Seguimiento de comunicaciones
+
+Usuario pulsó Informar del error a Kapso; confirmó aviso emergente de envío, sin ticket/respuesta acreditados. Con autorización expresa se envió por Gmail el 12/12/2026 una respuesta al hilo anterior de soporte YCloud (asunto original: Coexistence QR onboarding — Business Portfolio access and error 131031), en inglés, solicitando revocar asignación de línea de crédito WABA, confirmar liberación y procedimiento de salida preservando número y app. Gmail devuelve SENT; no acredita recepción humana ni ejecución. Buscar el hilo en Enviados por asunto y proveedor; consultar Kapso por error 3441091. No publicar IDs privados de correo, sesión, cuenta, WABA, teléfono ni capturas. No seguir diagnóstico 131031 ni pedir recuperación YCloud.
+
+### 21.3 Ruta de desbloqueo
+
+Fuente oficial revisada 12/12/2026: [Migrate from YCloud](https://docs.kapso.ai/docs/migrate/from-ycloud), sección Coexistence; no aplicar pasos de eliminación del flujo API-only. Primero obtener confirmación de titularidad/autorización y verificar otros números, plantillas y activos de la WABA; la revocación de crédito afecta a toda la WABA. Si no hay control administrativo, solicitar aclaración a soporte. Tras confirmación de liberación y revisión de impactos, pedir aprobación específica para desconectar YCloud únicamente desde WhatsApp Business (Ajustes → Cuenta → Aplicaciones y servicios comerciales/Business Platform); no eliminar número ni WABA. La guía indica esperar unos diez minutos tras desconexión antes de repetir flujo Coexistence Kapso. No garantizar plazo ni resolución de restricciones Meta. La guía indica nueva WABA para Kapso en Coexistence; revisar titularidad, plantillas, facturación y permisos; no importar historial sin aprobación. Verificar recepción, respuesta API, eco humano, continuidad y costo según G1 antes de automatizar. Si persiste bloqueo, escalar con Kapso y no repetir intentos a ciegas.
+
+### 21.4 Trabajo paralelo y recuperación
+
+Trabajo paralelo propuesto, solo diseño documental: recuperar Google Forms vigente y homologar preguntas, tipos de proyecto, servicios múltiples, aviso de privacidad y campos mínimos con Sheets A:P; preparar borrador de flujo y criterios de handoff/dedup. No se autoriza implementar motor, cambiar código, configurar recursos ni enviar mensajes comerciales; WEB-020 sigue BLOCKED hasta G1 PASS. Simulación ejecutable requiere aprobación separada.
+
+Al reanudar: leer §21 y DEC-WEB-014, comprobar HEAD y respuestas de soporte, mantener cierre Sandbox y no repetir pruebas. Si no hay respuesta, seguir solo diseño documental y preparar una consulta de seguimiento, sin afirmar liberación ni ticket abierto. No enviar nuevos correos sin autorización. Sin cambios adicionales a Cloudflare, Kapso Sandbox, YCloud, Meta, Google o frontend por la actualización documental; no se desconectó socio ni se eliminó cuenta, no se adquirió SIM ni plan. Preview v0.3 intacta. Costos efectivos, Invocation logs, dedup/replay y Coexistence empresarial pendientes. Revisión remota de consistencia, privacidad y diff; npm/navegador/git diff --check local NOT_RUN, playbooks globales locales inaccesibles. No reejecutar pruebas Sandbox.

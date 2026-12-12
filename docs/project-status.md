@@ -95,6 +95,10 @@ WEB-019 **BLOCKED**: Coexistence manual y sincronización PASS, GET API autentic
 
 [Receptor operativo y handoff](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#19-receptor-operativo-y-alcance-mínimo--cp-web-021-2026-12-12). WEB-019-SB IN_PROGRESS: Cloudflare Free, Worker desplegado y webhook Kapso v2 activo; 17 pruebas sintéticas y siete HTTP PASS, registro text real confirmado. Código y tests conservados en rama experimental ec7dc58. Siguiente: botón/lista reales y comprobación de entrega/logs; no añadir infraestructura. WEB-019/020/021 BLOCKED, bloqueo 131031 sin resolver, proveedor definitivo no seleccionado. Sin cambio a Preview v0.3 ni Forms.
 
-## Estado vigente — CP-WEB-022
+## Estado histórico — CP-WEB-022
 
 [Plan maestro v1.7](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#20-cierre-de-transporte-y-adopción-de-kapso--cp-web-022-2026-12-12). WEB-019-SB DONE (transporte Sandbox PASS); WEB-019 READY para preparar G1 empresarial con Kapso, sin autorización de vinculación; WEB-020/021 BLOCKED por sus gates. YCloud descartado y WA-INC-001 cerrado administrativamente, sin resolución técnica. Kapso + Cloudflare seleccionado por DEC-WEB-014; Forms referencia funcional, Sheets/Gmail comunes. No continuar YCloud; preservar activos sin desconectar/rebind. Preparar G1 Kapso antes de solicitar autorización de vinculación. No Coexistence empresarial ni costo efectivo acreditados; Preview v0.3 y Forms intactos, WEB-012/013 abiertos.
+
+## Estado vigente — CP-WEB-023
+
+[Plan maestro v1.8 / seguimiento](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#21-transición-empresarial-y-bloqueo-de-facturación--cp-web-023-2026-12-12). WEB-019 BLOCKED por WA-INC-002 (Meta 3441091, facturación de socio anterior); G1 empresarial no aprobado. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED y WA-INC-001 (131031) cerrado sin resolución técnica; WEB-020/021 BLOCKED por gates. Informe a Kapso enviado según usuario y correo de liberación a YCloud confirmado SENT. No se ha liberado facturación ni completado incorporación. Próxima acción: verificar respuesta y titularidad/impactos; autorización antes de desconectar/reintentar. Diseño documental Forms paralelo propuesto, sin implementación. Preview v0.3 y recursos existentes intactos; WEB-012/013 abiertos.
