@@ -1,0 +1,33 @@
+import worker from './worker.mjs';
+import {webcrypto, createHmac} from 'node:crypto';
+import assert from 'node:assert/strict';
+globalThis.crypto ??= webcrypto;
+const env = {KAPSO_WEBHOOK_SECRET:'synthetic-test-secret-not-for-deployment', KAPSO_SANDBOX_ID:'test-sender', KAPSO_TEST_PHONE:'+15555550123'};
+const payload = {phone_number_id:'test-sender', message:{from:'15555550123',type:'text',text:{body:'synthetic'},kapso:{direction:'inbound'}}};
+const sign = s=>createHmac('sha256',env.KAPSO_WEBHOOK_SECRET).update(s).digest('hex');
+let count=0;const captured=[];console.info=x=>captured.push(x);
+async function test(name, expected, opts={}) {
+ const raw=opts.raw??JSON.stringify(opts.data??payload);
+ const headers={'X-Webhook-Signature':sign(raw),'X-Webhook-Event':'whatsapp.message.received','X-Webhook-Payload-Version':'v2',...opts.headers};
+ const method=opts.method??'POST';
+ const r=await worker.fetch(new Request('https://example.test'+(opts.path??'/webhooks/kapso'),{method,headers,...(method==='POST'?{body:raw}:{})}),opts.env??env);
+ assert.equal(r.status,expected,name);count++;console.log('PASS',name,r.status);
+}
+await test('health',200,{method:'GET',path:'/health'});
+await test('wrong path',404,{path:'/wrong'});
+await test('wrong method',405,{method:'GET'});
+await test('missing config',503,{env:{}});
+await test('missing signature',401,{headers:{'X-Webhook-Signature':''}});
+await test('modified body',401,{headers:{'X-Webhook-Signature':sign('different')}});
+await test('valid text',200);assert.deepEqual(captured.at(-1),{event:'sandbox_received',kind:'text'});
+await test('wrong sender',403,{data:{...payload,phone_number_id:'other'}});
+await test('wrong contact',403,{data:{...payload,message:{...payload.message,from:'15555550999'}}});
+await test('wrong event',400,{headers:{'X-Webhook-Event':'whatsapp.message.sent'}});
+await test('wrong version',400,{headers:{'X-Webhook-Payload-Version':'v1'}});
+await test('batch',400,{data:{batch:true,data:[payload]}});
+await test('invalid JSON',400,{raw:'{'});
+await test('oversized',413,{raw:'x'.repeat(65537)});
+await test('button',200,{data:{...payload,message:{...payload.message,type:'interactive',interactive:{type:'button_reply',button_reply:{id:'motivo_cotizacion'}}}}});assert.equal(captured.at(-1).selection,'motivo_cotizacion');
+await test('list',200,{data:{...payload,message:{...payload.message,type:'interactive',interactive:{type:'list_reply',list_reply:{id:'industrial'}}}}});assert.equal(captured.at(-1).selection,'industrial');
+await test('unknown option not logged',200,{data:{...payload,message:{...payload.message,type:'interactive',interactive:{type:'button_reply',button_reply:{id:'private-value'}}}}});assert.equal(captured.at(-1).selection,undefined);
+console.log(count+' tests passed; '+captured.length+' sanitized logs');
