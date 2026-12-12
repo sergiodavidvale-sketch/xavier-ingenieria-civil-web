@@ -121,7 +121,7 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 - [Product workspace — índice y recuperación](docs/product/README.md)
 - [Flujo de trabajo](docs/product/WORKFLOW.md)
 - [Backlog operativo](docs/product/BACKLOG.md)
-- [Subproyecto WhatsApp — CP-WEB-024 / activos Meta y vinculación parcial Kapso](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#22-control-de-activos-meta-y-vinculación-parcial-kapso--cp-web-024-2026-12-12) (Sandbox PASS; portafolio/WhatsApp visibles con acceso total; 3441091 superado en intento, 3441112 pendiente; Preview v0.4 objetivo)
+- [Subproyecto WhatsApp — CP-WEB-025 / incorporación empresarial confirmada](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#23-incorporación-empresarial-confirmada--cp-web-025-2026-12-12) (Coexistence PASS configuración; Kapso 1/1 y app conectada; facturación y validación G1 pendientes; Sandbox PASS; Preview v0.4 objetivo)
 - [Decision log](docs/decision-log.md)
 - [Project status / handoff](docs/project-status.md)
 - [Product roadmap — de Demo v1.0 a Production v1.0](docs/product-roadmap.md)
