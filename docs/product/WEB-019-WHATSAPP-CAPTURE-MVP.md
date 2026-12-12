@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 1.6 | 2026-12-12 | **CP-WEB-021 — receptor Sandbox operativo, alcance mínimo / G1 bloqueado**
+**Versión del plan:** 1.7 | 2026-12-12 | **CP-WEB-022 — transporte Sandbox PASS, Kapso seleccionado / G1 empresarial pendiente**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisiones:** DEC-WEB-011/012 y control de recuperación DEC-WEB-013. WEB-019 BLOCKED: mensajería manual y sincronización PASS; autenticación API y aceptación de solicitud PASS, entrega API FAIL (131031). WABA Pending, empresa unverified, acceso administrativo sin confirmar. WEB-020/021 BLOCKED. Webhook y backend comerciales NOT_RUN; publicación nuevo canal NOT_RUN. Ver §15–19; no repetir pruebas superadas sin motivo. WEB-019-SB IN_PROGRESS: Worker experimental desplegado, 17 pruebas sintéticas locales y 7 HTTP remotas PASS; webhook Kapso activo y recepción real de texto confirmada. Próximo: un botón y una lista reales, comprobar entrega y cerrar prueba de transporte. No acredita Coexistence FRACXA ni selecciona proveedor definitivo.
+**Decisiones vigentes:** DEC-WEB-011/012/014. WEB-019-SB DONE (transporte Sandbox PASS); WEB-019 READY para preparar G1 empresarial con Kapso, sin autorización de vinculación; WEB-020/021 BLOCKED por sus gates. YCloud descartado y WA-INC-001 cerrado administrativamente, sin resolución técnica. La recuperación YCloud DEC-WEB-013 y §14–16 es histórica; no ejecutar. Ver [§20](#20-cierre-de-transporte-y-adopción-de-kapso--cp-web-022-2026-12-12) para ruta vigente. G1/G2/G3 conservados; Forms referencia funcional. No cambios de servicios ni apertura comercial.
 
 ## 1. Propósito y alcance
 
@@ -11,7 +11,7 @@ Complementar el formulario existente con una recepción conversacional de baja c
 
 - Mantener Google Forms, Sheets, Apps Script y Gmail del MVP actual. La ruta web/formulario debe seguir funcionando de manera independiente.
 - Un número mexicano dedicado a FRACXA; WhatsApp Business en un teléfono compatible y acceso mediante dispositivos vinculados para ambos responsables. Equipo principal durante G1: Samsung Galaxy S23+ del administrador técnico (decisión del usuario); vinculación del S25+ del responsable comercial pospuesta. Titularidad, recuperación y custodia por verificar. No registrar de nuevo el número en el segundo equipo.
-- YCloud Free como primer candidato para acceso oficial a API, webhooks y Coexistence; no usar su bot, campañas ni CRM. Cloudflare Workers y D1 como candidatos para ejecutar y persistir el motor TypeScript.
+- Kapso seleccionado (DEC-WEB-014); API/webhooks Sandbox validados, Coexistence FRACXA pendiente. No usar bot de proveedor, campañas ni CRM. Cloudflare Worker existente como referencia; motor propio y persistencia mínima a definir tras G1, D1 solo candidato.
 - Fuera de alcance: IA/LLM, WhatsApp personal automatizado, APIs no oficiales, bandeja de atención propia, chat embebido en la web, campañas, CRM nuevo, pagos, adjuntos descargados, cotizaciones automáticas, nuevos planes de pago, dominio y migración de hosting. Cualquier ampliación requiere decisión.
 
 ## 2. Arquitectura objetivo (condicionada a G1)
@@ -25,7 +25,7 @@ flowchart TD
   W --> L[wa.me: cliente pulsa enviar]
   L --> B[WhatsApp Business / Meta]
   B <--> H[Atención humana: app y dispositivos vinculados]
-  B <--> Y[YCloud: Coexistence]
+  B <--> Y[Kapso: Coexistence por validar]
   Y <--> C[Worker: adaptador y motor de reglas]
   C <--> D[D1: sesión, eventos y entregas pendientes]
   C --> I[Adaptador de registro comercial]
@@ -33,9 +33,9 @@ flowchart TD
   I --> M
 ```
 
-El navegador no llama a YCloud ni contiene credenciales. Cloudflare ejecutaría el backend aunque los equipos estén apagados. D1 no es un CRM: guarda únicamente datos mínimos de sesión, idempotencia, estado y entregas pendientes. Sheets es el registro comercial canónico. El adaptador de YCloud separa transporte de lógica para poder sustituir proveedor; migración de número, historial, permisos y costos requieren validación independiente.
+El navegador no llama a YCloud ni contiene credenciales. Cloudflare ejecutaría el backend aunque los equipos estén apagados. D1 no es un CRM: guarda únicamente datos mínimos de sesión, idempotencia, estado y entregas pendientes. Sheets es el registro comercial canónico. El adaptador del proveedor separa transporte de lógica para poder sustituir proveedor; migración de número, historial, permisos y costos requieren validación independiente.
 
-La vía Sheets/aviso interno se decidirá en WEB-020: preferir reutilizar el servicio existente con una interfaz autenticada y acotada o una integración oficial de Google con mínimo privilegio, sin publicar una hoja ni exponer un endpoint sin autenticación. El activador de Forms **no** se dispara por escritura directa en Sheets; se necesita una ruta explícita de notificación. Validar compatibilidad con el esquema y triggers existentes, y no guardar credenciales en archivos versionados. No desplegar Apps Script como receptor directo de YCloud sin verificación de firma sobre cabecera y cuerpo original.
+La vía Sheets/aviso interno se decidirá en WEB-020: preferir reutilizar el servicio existente con una interfaz autenticada y acotada o una integración oficial de Google con mínimo privilegio, sin publicar una hoja ni exponer un endpoint sin autenticación. El activador de Forms **no** se dispara por escritura directa en Sheets; se necesita una ruta explícita de notificación. Validar compatibilidad con el esquema y triggers existentes, y no guardar credenciales en archivos versionados. No desplegar Apps Script como receptor directo del proveedor sin verificación de firma sobre cabecera y cuerpo original.
 
 ## 3. Contrato de recepción comercial propuesto
 
@@ -63,7 +63,9 @@ Estados de sesión: NEW → ASK_REASON → ASK_PROJECT → ASK_CONTEXT → HANDO
 - Registrar y notificar una sola vez por oportunidad, también si solicita asesor antes de completar preguntas; campos desconocidos quedan vacíos. Una actualización posterior completa el mismo registro, no genera otra oportunidad involuntariamente.
 - No enviar fuera de ventana de atención permitida, no usar plantillas/campañas inicialmente. Si hay fallas o saldo insuficiente, mantener el canal humano y revisar pendientes sin bucles. Si el envío es ambiguo, reconciliar con estado del proveedor antes de repetirlo.
 
-## 5. Contrato técnico inicial de YCloud
+## 5. Contrato técnico inicial de YCloud (histórico, no aplicar a Kapso)
+
+DEC-WEB-014 descarta esta vía. Recuperar contrato Kapso de §17–20; no reutilizar cabeceras ni eventos YCloud.
 
 | Operación | Interfaz documentada / por verificar en G1 |
 |---|---|
@@ -96,9 +98,11 @@ Proteger celdas contra inyección de fórmulas; escrituras autenticadas, idempot
 
 ## 7. Plan de ejecución y puertas de aceptación
 
-### WEB-019 — Prueba de viabilidad (BLOCKED — CP-WEB-017)
+### WEB-019 — Viabilidad empresarial (READY para preparación — CP-WEB-022)
 
-**No desarrollar chatbot completo antes de G1.** En CP-WEB-017 la prueba de entrega API falló; antes de avanzar al webhook o contratar infraestructura, aplicar la secuencia de recuperación de §15.
+Ruta vigente Kapso según §20. Los pasos YCloud originales siguientes se conservan como historial, no instrucciones.
+
+**No desarrollar chatbot completo antes de G1.** El fallo YCloud CP-WEB-017 se archiva por DEC-WEB-014. No ejecutar recuperación §15. Preparar G1 Kapso sin rebind ni cambios hasta autorización.
 
 1. Verificar eSIM de prepago con número mexicano, llamadas/SMS, compatibilidad/desbloqueo del equipo, titularidad y vigencia. Usuario compra y controla la línea; no comprar ni registrar por él. Mantener su cuenta personal independiente.
 2. Configurar WhatsApp Business con perfil aprobado. Por DEC-WEB-012, probar primero únicamente con el S23+ principal; vinculación y prueba del segundo teléfono se posponen hasta después de las primeras pruebas de API, antes del cierre definitivo G1. WhatsApp Web es opcional para esta prueba inicial. Verificar límites y restricciones de dispositivos; no garantizar compatibilidad de cliente Windows nativo.
@@ -110,7 +114,7 @@ Proteger celdas contra inyección de fórmulas; escrituras autenticadas, idempot
 
 ### WEB-020 — Chatbot y registro comercial (BLOCKED por G1)
 
-Un incremento consolidado: TypeScript, Worker, persistencia D1 (candidatos sujetos a G1), motor de reglas, adaptador YCloud, integración privada Sheets/Gmail y control de estados. Desarrollar primero con simulaciones; pruebas con cuenta controlada después. Respaldar esquema, script y datos en privado antes de cambiar. Mantener el circuito Forms operativo sin alterar destinatarios/permiso. Implementar configuración de modo, secretos fuera del código, límite de consumo, recuperación de pendientes y control manual de pausa/rearme.
+Un incremento consolidado tras G1: motor propio de reglas alineado con Forms, Worker, adaptador Kapso, persistencia mínima si se requiere (D1 solo candidato), integración privada Sheets/Gmail y control de estados. Desarrollar primero con simulaciones; pruebas con cuenta controlada después. Respaldar esquema, script y datos en privado antes de cambiar. Mantener el circuito Forms operativo sin alterar destinatarios/permiso. Implementar configuración de modo, secretos fuera del código, límite de consumo, recuperación de pendientes y control manual de pausa/rearme.
 
 **G2 — aceptación:** matriz QA aprobada y resultado E2E con folio, una fila y un aviso comercial recibido, respuesta humana sin interferencias, acceso desde ambos teléfonos, fallos recuperables, prueba regresión de Forms y rollback. Requisitos de privacidad de las pruebas resueltos. Costos reales dentro de presupuesto acordado. Sin G2 PASS, no WEB-021.
 
@@ -118,11 +122,13 @@ Un incremento consolidado: TypeScript, Worker, persistencia D1 (candidatos sujet
 
 Propuesta visual: conservar CTA de Forms y añadir botón secundario WhatsApp en sección Contacto, sin widget ni botón flotante inicialmente. Enlace oficial wa.me con número E.164 autorizado (sin + en URL) y texto codificado; cliente pulsa enviar. Usar configuración independiente de Forms y switch OFF por defecto. Revisar vite.config.ts, siteConfig.ts, App.tsx, styles.css, workflow y tipos existentes antes de implementar; no refactor general. Solo número comercial autorizado y texto público pueden entrar al bundle, nunca credenciales.
 
-Actualizar aviso integral antes de publicación: canal, proveedores, fines, categorías, retención, derechos y transferencias/encargos conforme a revisión competente; no prometer cumplimiento por publicar aviso. Resolver condiciones de GitHub Pages/Google/Meta/YCloud/Cloudflare y acceso de terceros, seguridad y conservación de la base. Solicitar autorización explícita de publicación y operación. Validar 390/1440 px y tablet si procede, teclado, contraste, enlaces, apertura móvil/Web, ruta Forms, estado OFF y caso de proveedor no disponible.
+Actualizar aviso integral antes de publicación: canal, proveedores, fines, categorías, retención, derechos y transferencias/encargos conforme a revisión competente; no prometer cumplimiento por publicar aviso. Resolver condiciones de GitHub Pages/Google/Meta/Kapso/Cloudflare y acceso de terceros, seguridad y conservación de la base. Solicitar autorización explícita de publicación y operación. Validar 390/1440 px y tablet si procede, teclado, contraste, enlaces, apertura móvil/Web, ruta Forms, estado OFF y caso de proveedor no disponible.
 
 **G3 — aceptación:** usuario aprueba candidata visual, aviso, acceso y presupuesto; pruebas E2E y privacidad/seguridad cerradas; build/deploy SUCCESS y smoke test público confirmado con contacto controlado. Publicar Preview v0.4, no Production v1.0. Si solo se autoriza piloto privado, CTA público permanece OFF. No confundir merge con despliegue o permiso de captación.
 
 ## 8. Matriz QA mínima
+
+La columna Estado inicial conserva evidencia histórica YCloud. Para estado Kapso ver §20; no convertir PASS aislado en G1 PASS.
 
 | ID | Control | Gate | Estado inicial |
 |---|---|---|---|
@@ -134,7 +140,7 @@ Actualizar aviso integral antes de publicación: canal, proveedores, fines, cate
 | WA-Q06 | Intervención manual anticipada, mensajes simultáneos/fuera de orden, rearme autorizado | G2 | NOT_RUN |
 | WA-Q07 | Abandono, multimedia, respuesta inválida, expiración de ventana | G2 | NOT_RUN |
 | WA-Q08 | Folio y una fila por oportunidad; campos parciales, BSUID y celdas seguras | G2 | NOT_RUN |
-| WA-Q09 | Aviso interno recibido, fallo Sheets/Gmail/YCloud y reintento sin duplicar | G2 | NOT_RUN |
+| WA-Q09 | Aviso interno recibido, fallo Sheets/Gmail/proveedor y reintento sin duplicar | G2 | NOT_RUN |
 | WA-Q10 | Regresión Forms: registro, folio, ambos correos y 16 columnas originales | G2/G3 | NOT_RUN |
 | WA-Q11 | Desactivar bot, recuperar pendientes, preservar manual y desconectar proveedor | G1/G2 | NOT_RUN |
 | WA-Q12 | Privacidad, acceso, retención/borrado, respaldo/restauración y costos | G3 | NOT_RUN |
@@ -159,7 +165,7 @@ src/                              # frontend existente
 services/whatsapp/                # solo después de G1, salvo webhook mínimo de prueba
   src/
     webhook.ts                    # firma, filtrado y recepción durable
-    ycloud-adapter.ts             # transporte y eventos normalizados
+    kapso-adapter.ts              # transporte y eventos normalizados (propuesto)
     conversation.ts               # máquina de estados y reglas
     messages.ts                   # contenido y opciones
     sessions.ts                   # persistencia e idempotencia
@@ -477,3 +483,51 @@ La prueba de transporte se justifica porque el motor de reglas necesita saber qu
 Mantener conexión empresarial YCloud y revisar respuesta técnica de soporte antes de rebind; no migrar línea. Abrir Cloudflare → Workers & Pages → fracxa-whatsapp-sandbox → Observability → Live. En WhatsApp personal abrir Kapso Sandbox; realizar únicamente las dos selecciones pendientes y comprobar campos sanitizados. Si no aparece registro, inspeccionar Kapso Logs y código HTTP antes de modificar receptor. No repetir las siete pruebas de seguridad salvo cambio de código/config que las afecte. No activar respuestas, no añadir nueva infraestructura. Si se interrumpe la sesión, considerar pausar el webhook experimental con aprobación del usuario; verificar estado al reanudar. No confundir estado Active del webhook con aprobación comercial.
 
 **Cierre documental:** usuario operó paneles y compartió evidencias; acceso directo al Worker no disponible. Código de referencia corregido y tests preservados en rama separada; 17 PASS ejecutados en contenedor, siete remotos reportados por usuario. npm run check del sitio y git diff --check local del repo NOT_RUN (sin checkout de equipo, sin cambios frontend); revisión remota de paths, privacidad y consistencia. Playbooks globales locales inaccesibles. No costo efectivo verificado, no nuevas respuestas soporte acreditadas, no dedup persistente ni Coexistence de producción. No tocar infraestructura previa ni su advertencia de seguridad. No nuevos despliegues ni cambios de servicios realizados por esta actualización documental. Preview v0.3 y Forms sin cambios.
+
+## 20. Cierre de transporte y adopción de Kapso — CP-WEB-022 (2026-12-12)
+
+**DEC-WEB-014 aprobado.** WEB-019-SB DONE (transporte Sandbox PASS); WEB-019 READY para preparar G1 empresarial con Kapso, sin autorización de vinculación; WEB-020/021 BLOCKED por sus gates. YCloud descartado y WA-INC-001 cerrado administrativamente, sin resolución técnica. Sustituye instrucciones de reanudación §14–19, sin borrar evidencia. Kapso + Cloudflare seleccionado para continuar; no se afirma que número empresarial ya funcione con Kapso.
+
+### 20.1 Evidencia de cierre funcional
+
+12/12/2026: Cloudflare registra sandbox_received / button_reply / motivo_informacion y sandbox_received / list_reply / comercial tras selecciones reales. Kapso Logs confirma whatsapp.message.received / delivered, HTTP 200: Obtener información 13:19:56 y Comercial 13:21:15; tres textos previos 12:58:07, 13:00:22 y 13:01:00 (horas del panel). 3/3 modalidades reales y 2/2 nuevas selecciones con entrega PASS. 17 fixtures y 7 HTTP PASS heredados de CP-WEB-021, no reejecutados. Evidencia: registros y captura aportados por usuario, sin copiar identificadores privados.
+
+| Control | Resultado | Evidencia |
+|---|---|---|
+| Texto real | PASS | kind text CP-WEB-021; tres HTTP 200 en Kapso |
+| Botón real | PASS | button_reply, motivo_informacion; HTTP 200 |
+| Lista real | PASS | list_reply, comercial; HTTP 200 |
+| SB-04c.6 transporte | PASS | Tres modalidades reales; dos nuevas selecciones verificadas |
+| SB-04c.7 operación | PARCIAL / NOT_RUN | Costos efectivos, Invocation logs y dedup/replay no acreditados |
+| G1 empresarial Kapso | NOT_RUN / no aprobado | Número FRACXA no vinculado en piloto |
+
+Código preservado en [ec7dc58](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/commit/ec7dc58c45d799c7cedcbbb07a2551aa70d5bb2e), rama agent/web-019-wa-sandbox-receiver, copia funcional no exportación exacta del panel. No modificar ni fusionar. No copiar logs completos, teléfonos, URLs privadas, IDs, secretos ni capturas al repo público.
+
+### 20.2 Cambio de proveedor y alcance
+
+WA-INC-001 CLOSED por decisión de abandonar YCloud; entrega FAIL 131031 permanece evidencia histórica, causa sin establecer. No continuar recuperación/soporte YCloud ni afirmar resolución de Meta. No acredita Coexistence FRACXA, eco humano, dedup/replay, costo efectivo ni persistencia de ajuste Invocation logs. No repetir pruebas funcionales ni añadir infraestructura. Preservar número y activos YCloud sin desconexión/rebind automático; no continuar diagnóstico ni soporte. Preparar G1 Kapso: titularidad, elegibilidad, vinculación/desvinculación oficial, entrega API y espejo en app, eco humano en dispositivos, seguridad, continuidad y costos; autorización específica antes de vincular o modificar activos. Presupuesto sin suscripciones adicionales durante piloto; confirmar costos y límites Kapso/Cloudflare antes de operar. Precios, contratos y QA específicos YCloud anteriores son históricos, no tarifas/contratos Kapso.
+
+### 20.3 Contrato funcional de referencia
+
+Google Forms aprobado CP-WEB-011/014 es referencia funcional: un proceso comercial, dos entradas, una base Sheets. Conservar nueve preguntas como referencia sin exigir todas por chat. Homologar siete categorías y servicios múltiples; comprobar opciones exactas del formulario vigente antes de implementar. Reutilizar lógica Apps Script/Gmail mediante interfaz privada a definir; escritura directa en Sheets no dispara activador Forms. Mantener 16 columnas A:P y revisar propuesta Q/R antes de cambiar. Datos mínimos, aviso, atención humana, motor propio de reglas sin IA; sin otro formulario ni CRM.
+
+| Tipo de proyecto aprobado en Forms | ID en receptor |
+|---|---|
+| Industrial | industrial |
+| Comercial | comercial |
+| Residencial | residencial |
+| Edificación | edificacion |
+| Remodelación | remodelacion |
+| Urbanización e infraestructura | urbanizacion |
+| Otro | otro |
+
+Motivos WhatsApp: motivo_cotizacion, motivo_informacion, motivo_asesor. Orden y número de preguntas a definir en WEB-020; maqueta no es contrato aprobado. No forzar correo, empresa ni datos redundantes. Servicios múltiples aunque lista WhatsApp sea de selección única. Validar catálogo, selección y aviso antes de implementar. Una oportunidad y aviso único, dedup y transferencia humana antes de efectos reales.
+
+### 20.4 Handoff y gates vigentes
+
+- WEB-019-SB: DONE solo transporte experimental. No repetir batería ni ampliar infraestructura. Costos/logs pendientes operativos.
+- WEB-019: READY para preparar G1 Kapso; revisar requisitos oficiales y estado de línea, preservar activos y solicitar aprobación específica antes de ejecutar. G1 conserva criterios generales §7 (entrega, recepción, eco humano, seguridad, duplicación, titularidad, continuidad, costos). Sandbox no sustituye pruebas empresariales.
+- WEB-020: BLOCKED hasta G1 PASS; recuperar formulario vigente y desarrollar incremento mínimo de reglas, estado, dedup, handoff y registro/aviso. WEB-021 BLOCKED hasta G2 y WEB-012/013, aprobación expresa.
+- Preview v0.3, Forms y registros existentes intactos. Sin recursos nuevos, gastos, migración, cambios de código, servicios o publicación.
+
+Validación documental remota; playbooks globales locales inaccesibles, npm/navegador/git diff --check local NOT_RUN. No reejecutar pruebas heredadas; resultados basados en evidencia aportada y preservada. Aplicar AGENTS.md y WORKFLOW.md versionados.

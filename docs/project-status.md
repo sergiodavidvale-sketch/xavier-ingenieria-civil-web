@@ -91,6 +91,10 @@ WEB-019 **BLOCKED**: Coexistence manual y sincronización PASS, GET API autentic
 
 [Handoff exacto de Kapso y Cloudflare](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#18-cierre-de-jornada--cp-web-020-2026-12-11). Vía A WEB-019 BLOCKED por 131031, soporte enviado y respuesta no acreditada; conservar número y socio. Vía B WEB-019-SB READY para preparación aislada: texto/botones/lista PASS, formulario webhook Sandbox v2 inspeccionado pero no guardado; cuenta Cloudflare existente en Account home, Compute → Workers & Pages pendiente y plan Free sin verificar. Próximo: abrir Workers & Pages, revisar inventario/plan y preparar receptor seguro antes de aprobación de despliegue. Nombre propuesto fracxa-whatsapp-sandbox; sin Worker, endpoint, secreto ni D1 creado. No cambiar dominio/infraestructura previos, no conectar GitHub, no integrar Google. WEB-020/021 BLOCKED, Preview v0.3 y Forms intactos.
 
-## Estado vigente — CP-WEB-021
+## Estado histórico — CP-WEB-021
 
 [Receptor operativo y handoff](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#19-receptor-operativo-y-alcance-mínimo--cp-web-021-2026-12-12). WEB-019-SB IN_PROGRESS: Cloudflare Free, Worker desplegado y webhook Kapso v2 activo; 17 pruebas sintéticas y siete HTTP PASS, registro text real confirmado. Código y tests conservados en rama experimental ec7dc58. Siguiente: botón/lista reales y comprobación de entrega/logs; no añadir infraestructura. WEB-019/020/021 BLOCKED, bloqueo 131031 sin resolver, proveedor definitivo no seleccionado. Sin cambio a Preview v0.3 ni Forms.
+
+## Estado vigente — CP-WEB-022
+
+[Plan maestro v1.7](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#20-cierre-de-transporte-y-adopción-de-kapso--cp-web-022-2026-12-12). WEB-019-SB DONE (transporte Sandbox PASS); WEB-019 READY para preparar G1 empresarial con Kapso, sin autorización de vinculación; WEB-020/021 BLOCKED por sus gates. YCloud descartado y WA-INC-001 cerrado administrativamente, sin resolución técnica. Kapso + Cloudflare seleccionado por DEC-WEB-014; Forms referencia funcional, Sheets/Gmail comunes. No continuar YCloud; preservar activos sin desconectar/rebind. Preparar G1 Kapso antes de solicitar autorización de vinculación. No Coexistence empresarial ni costo efectivo acreditados; Preview v0.3 y Forms intactos, WEB-012/013 abiertos.
