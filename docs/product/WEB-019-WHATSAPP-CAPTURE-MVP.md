@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 1.2 | 2026-12-11 | **CP-WEB-017 — pruebas manuales/API e incidencia 131031 / G1 bloqueado**
+**Versión del plan:** 1.3 | 2026-12-11 | **CP-WEB-018 — diagnóstico WABA y evaluación sandbox independiente / G1 bloqueado**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisiones:** DEC-WEB-011/012 y control de recuperación DEC-WEB-013. WEB-019 BLOCKED: mensajería manual y sincronización PASS; autenticación API y aceptación de solicitud PASS, entrega API FAIL (131031). WABA Pending, empresa unverified, acceso administrativo sin confirmar. WEB-020/021 BLOCKED. Webhook, backend y publicación del nuevo canal NOT_RUN. Ver §15; no repetir pruebas superadas sin motivo.
+**Decisiones:** DEC-WEB-011/012 y control de recuperación DEC-WEB-013. WEB-019 BLOCKED: mensajería manual y sincronización PASS; autenticación API y aceptación de solicitud PASS, entrega API FAIL (131031). WABA Pending, empresa unverified, acceso administrativo sin confirmar. WEB-020/021 BLOCKED. Webhook, backend y publicación del nuevo canal NOT_RUN. Ver §15 y actualización §16; no repetir pruebas superadas sin motivo. CP-WEB-018 no cambia el gate ni selecciona otro proveedor.
 
 ## 1. Propósito y alcance
 
@@ -264,3 +264,47 @@ Al terminar cada incremento registrar fecha, rama/PR/commit, fuentes, pruebas, p
 - [YCloud: contacto publicado](https://www.ycloud.com/resources/en): correo oficial de contacto (no acredita creación de ticket técnico).
 
 Fuentes de proveedor no son diagnóstico de esta cuenta. Evidencias de pruebas proceden de capturas/salida de PowerShell aportadas por usuario; soporte SENT procede de resultado Gmail. Sin acceso directo a Meta/YCloud ni terminal local. QA WA-Q01 PARCIAL, WA-Q02 FAIL parcial, WA-Q03–13 NOT_RUN (segundo dispositivo diferido). Sin G1 PASS. Cambio documental solamente; sin npm/build/navegador ni git diff --check local, playbooks globales locales no accesibles. Aplicar AGENTS.md y WORKFLOW.md; verificar comparación remota, referencias y privacidad. No redeploy intencional.
+
+## 16. Diagnóstico ampliado y prueba aislada — CP-WEB-018 (2026-12-11)
+
+**Base:** 27a49b5, rama agent/initial-mvp. Complementa §15 y DEC-WEB-013, no sustituye la conexión existente. WEB-019 BLOCKED, G1 NO-GO temporal, WEB-020/021 BLOCKED. La recuperación de YCloud sigue siendo prioritaria.
+
+### 16.1 Consultas de solo lectura realizadas por el usuario
+
+PowerShell 5.1, autenticación con clave TEST no publicada. GET /v2/whatsapp/businessAccounts y GET /v2/whatsapp/businessAccounts/{id}: ambas consultas devolvieron datos. Sin nuevo POST, cambio de configuración ni gasto acreditado.
+
+| Campo | Resultado observado | Interpretación limitada |
+|---|---|---|
+| accountReviewStatus | PENDING en ambas | Revisión de WABA pendiente; no determina causa ni plazo. |
+| businessStatus | APPROVED en ambas | Estado reportado del portafolio; la documentación indica APPROVED como valor predeterminado, no prueba aprobación integral, acceso administrativo ni ausencia de bloqueo. |
+| businessVerificationStatus | not_verified en ambas | Empresa sin verificar. |
+| ownershipType | CLIENT_OWNED | Clasificación de propiedad del cliente, no acredita administrador, identidad del propietario ni permisos de la sesión de Meta. |
+| paymentMethodAttached | True | Método de pago asociado según proveedor; no confirma suscripción, saldo disponible, cargo ni identidad del pagador. |
+| isOnBizApp | True | Consistente con Coexistence observada. |
+| decision, updateEvent, banState, banDate, violationType, restrictions, country | null en proyección PowerShell del GET específico | Select-Object puede crear propiedades nulas si faltan en el objeto fuente. No se inspeccionó JSON original; no distinguir ausente de null ni concluir ausencia de sanciones. Varios campos se documentan en eventos de actualización de cuenta. |
+
+Nombre mostrado mantiene errata observada en CP-WEB-017; no corregir sin comprobar requisitos y autorización. Incidencia 131031 permanece abierta. No repetir consultas que no aporten información diagnóstica. La causa no está confirmada; sitio web registrado, titularidad administrativa, método de onboarding y elegibilidad de la línea siguen sin comprobar. No atribuir el fallo a falta de pago, antigüedad, QR o verificación exclusivamente. No se recibió evidencia nueva de respuesta de soporte en esta sesión.
+
+### 16.2 Vía paralela: prueba de transporte independiente (propuesta)
+
+Se revisó Kapso como candidato, no como proveedor seleccionado. Su página oficial anuncia un sandbox compartido incluido en Free sin tarjeta de crédito; plan publicado de USD 0/mes, límite 2,000 mensajes/mes y crédito inicial USD 2, tarifas Meta separadas cuando apliquen. Condiciones de cuenta, límites efectivos, privacidad y costos deberán revisarse antes de iniciar una prueba. El sandbox permite mensajes de texto, botones/listas y webhooks; solo contactos de prueba con sesión activa; no plantillas ni acceso general a clientes. No demuestra Coexistence del número FRACXA ni soluciona 131031.
+
+**Alcance de la evaluación:** usar exclusivamente número sandbox del proveedor y un contacto controlado voluntario; sesión mediante código enviado desde el WhatsApp de prueba. No vincular WhatsApp Business FRACXA, no añadir número propio a producción, no crear WABA, no conectar Facebook, no migrar, no compartir credenciales ni autorizar acceso al repositorio. No activar pago, AI/agents, workflows automáticos, CRM o acceso a Google. Si exige tarjeta, gasto, conexión de la cuenta real o permisos de producción, detener y revisar. No registrar datos de clientes. La cuenta sandbox, si usuario decide abrirla, se mantiene separada del canal FRACXA.
+
+| Control de exploración | Criterio observable | Estado |
+|---|---|---|
+| SB-01 | Revisar registro Free y condiciones; disponer de número sandbox sin asociar la línea comercial | NOT_RUN |
+| SB-02 | Sesión activada mediante código desde contacto controlado | NOT_RUN |
+| SB-03 | Una respuesta de texto mediante API, aceptada y efectivamente recibida en el contacto de prueba; comprobar estado y costo | NOT_RUN |
+| SB-04 | Revisar compatibilidad de eventos, autenticación, firma y contrato de botones/listas a partir de documentación; comparación de adaptadores sin implementar ni desplegar | NOT_RUN |
+
+El siguiente paso propuesto es SB-01, revisar pantalla de registro y condiciones. No confundir PASS de sandbox con G1, eco manual de Coexistence, titularidad, recuperación de FRACXA o aprobación de arquitectura. Antes de avanzar a webhook real, creación de recursos o motor completo, respetar DEC-WEB-013 y gates vigentes. La arquitectura de adaptador de transporte del plan maestro permite evaluar otro proveedor sin modificar el contrato comercial; todavía no hay decisión de migración. No iniciar una segunda plataforma operativa ni duplicar el desarrollo.
+
+### 16.3 Fuentes revisadas (2026-12-11)
+
+- [YCloud: List WABAs](https://ycloud.readme.io/reference/whatsapp_business_account-list) y [Retrieve a WABA](https://ycloud.readme.io/reference/whatsapp_business_account-retrieve): endpoints y campos de cuenta.
+- [YCloud: eventos de actualización WABA](https://ycloud.readme.io/reference/whatsapp-business-account-updated-webhook-examples): campos de restricciones en eventos; no garantiza detalles en respuesta GET.
+- [YCloud: errores WhatsApp](https://ycloud.readme.io/reference/whatsapp-errors): 131031 indica cuenta restringida o problema de verificación de datos; no identifica causa concreta en esta cuenta.
+- [Kapso: sandbox](https://kapso.com/whatsapp-api-sandbox), [precios](https://kapso.com/pricing): alcance y condiciones publicadas, no probadas en cuenta FRACXA.
+
+**Siguiente acción:** preservar YCloud y esperar respuesta de soporte; en paralelo, inspeccionar registro sandbox sin comprometer activos o gastos. No hay cuenta Kapso creada ni pruebas sandbox ejecutadas, no webhook ni código nuevo. QA WA-Q01 PARCIAL, WA-Q02 FAIL parcial, WA-Q03–13 NOT_RUN. No nuevos envíos reales. Preview v0.3 y Forms intactos. Actualización solo documental, playbooks globales locales inaccesibles; revisión de privacidad, consistencia y comparación remota; npm/build/navegador/git diff --check local NOT_RUN.
