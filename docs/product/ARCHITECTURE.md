@@ -48,3 +48,7 @@ Estado actual CP-WEB-014: CTA y aviso integral se inyectan en build productivo m
 ## Variante candidata — WhatsApp Contact & Lead Capture MVP (CP-WEB-015)
 
 DEC-WEB-011 amplía el alcance con un motor propio determinista, no un agente IA. Frontend estático con enlace wa.me, Coexistence de Meta y YCloud API/webhooks como candidato, Worker TypeScript y D1 candidatos para motor/estado, adaptador de registro y notificación hacia Sheets/Gmail existentes. Separar canal, motor, datos, transporte y atención humana; credenciales solo backend. No implementar hasta validar elegibilidad, firma, eco manual, costos y continuidad en G1. Ver [contratos, QA y gates](WEB-019-WHATSAPP-CAPTURE-MVP.md). No sustituye arquitectura vigente ni autorización de lanzamiento.
+
+## Vía experimental aislada — WEB-019-SB (CP-WEB-020)
+
+Kapso Sandbox compartido → evento entrante v2 firmado → Worker de prueba independiente en cuenta Cloudflare existente (propuesto, no creado). Sin respuesta automática, persistencia comercial, D1 ni cambios en el frontend. Receptor con verificación de cuerpo crudo, allowlist privada y logs mínimos; contrato y pruebas pendientes. YCloud/FRACXA permanece conectado pero entrega API bloqueada 131031. No confundir prueba de Sandbox con elegibilidad Coexistence de producción. Separación de transporte y motor de reglas se conserva; [estado y gates](WEB-019-WHATSAPP-CAPTURE-MVP.md#18-cierre-de-jornada--cp-web-020-2026-12-11).

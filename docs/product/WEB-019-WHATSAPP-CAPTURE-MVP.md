@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 1.4 | 2026-12-11 | **CP-WEB-019 — pruebas funcionales Kapso Sandbox / G1 bloqueado**
+**Versión del plan:** 1.5 | 2026-12-11 | **CP-WEB-020 — cierre de jornada, Kapso Webhooks y Cloudflare / G1 bloqueado**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisiones:** DEC-WEB-011/012 y control de recuperación DEC-WEB-013. WEB-019 BLOCKED: mensajería manual y sincronización PASS; autenticación API y aceptación de solicitud PASS, entrega API FAIL (131031). WABA Pending, empresa unverified, acceso administrativo sin confirmar. WEB-020/021 BLOCKED. Webhook, backend y publicación del nuevo canal NOT_RUN. Ver §15–17; no repetir pruebas superadas sin motivo. Kapso Sandbox: texto, botones y lista entregados; selecciones visibles en Inbox. No acredita Coexistence FRACXA ni selecciona proveedor definitivo. Siguiente: revisión documental y visual del webhook sandbox, sin despliegue.
+**Decisiones:** DEC-WEB-011/012 y control de recuperación DEC-WEB-013. WEB-019 BLOCKED: mensajería manual y sincronización PASS; autenticación API y aceptación de solicitud PASS, entrega API FAIL (131031). WABA Pending, empresa unverified, acceso administrativo sin confirmar. WEB-020/021 BLOCKED. Webhook, backend y publicación del nuevo canal NOT_RUN. Ver §15–18; no repetir pruebas superadas sin motivo. Vía paralela WEB-019-SB: Kapso Sandbox con texto, botones y lista entregados; selecciones visibles en Inbox; formulario webhook inspeccionado y cuenta Cloudflare existente abierta. Siguiente: Compute → Workers & Pages, verificar plan y preparar receptor aislado seguro, sin despliegue hasta aprobación. No acredita Coexistence FRACXA ni selecciona proveedor definitivo.
 
 ## 1. Propósito y alcance
 
@@ -372,3 +372,65 @@ No comparar estas dos pruebas como si usaran la misma WABA o línea. El sandbox 
 La revisión visual/documental del webhook sandbox es exploración SB-04, no avance de G1 del número comercial; DEC-WEB-013 y restricciones de CP-WEB-017 se mantienen para FRACXA/YCloud. Preservar conexión y consultar respuesta de soporte antes de intentar rebind. Segundo equipo diferido.
 
 **Cierre documental:** evidencia capturas de usuario y salida PowerShell; no acceso directo a paneles, no factura ni payload de webhook revisado. WA-Q01 PARCIAL, WA-Q02 FAIL parcial, WA-Q03–13 NOT_RUN. SB-01/02 PASS alcance experimental, SB-03 PASS funcional/costo NOT_RUN, SB-04 PARCIAL. Solo Markdown; sin compilación, navegador local ni git diff --check local (NOT_RUN). Playbooks globales locales no accesibles; protocolo AGENTS.md/WORKFLOW.md y revisión remota de cambios. Preview v0.3 y circuito Forms permanecen sin modificación.
+
+## 18. Cierre de jornada — CP-WEB-020 (2026-12-11)
+
+**Base:** 7a56bd0, rama canónica agent/initial-mvp. Corte al final de la jornada del 11 de diciembre, hora Monterrey; retomar el 12 de diciembre. El usuario solicita detener la ejecución y documentar la recuperación de contexto, incluidos Kapso, Cloudflare y la vía alternativa. **No desplegar ni crear recursos en esta sesión.**
+
+### 18.1 Dos vías separadas
+
+| Vía | Estado al cierre | Próximo control |
+|---|---|---|
+| A — WEB-019: YCloud + número FRACXA + Coexistence | BLOCKED / WA-INC-001 | Consultar respuesta al correo de soporte ya enviado; aclarar restricción 131031 y acceso administrativo. Mantener la línea y aplicación conectadas. |
+| B — WEB-019-SB: Kapso Sandbox + receptor Cloudflare | READY para preparación del receptor; ejecución condicionada | Inspeccionar Workers & Pages y plan; definir receptor firmado, validar localmente con datos sintéticos y obtener aprobación específica antes de desplegar y registrar webhook. |
+
+WEB-019-SB es una etiqueta de subtarea experimental de WEB-019 (no una fase de producción ni otro proyecto comercial). No sustituye G1 del número empresarial, no desbloquea WEB-020/021, no convierte Kapso en proveedor definitivo, no autoriza cambiar de proveedor. Ambas vías comparten el contrato semántico del motor de reglas, no credenciales, números, cuentas de producción o registros. El formulario vigente continúa independiente.
+
+### 18.2 Kapso — punto de recuperación exacto
+
+- Cuenta/proyecto existente en plan Free, proyecto Default project observado. Sandbox activo. Acceso general: https://app.kapso.ai/ . Usar la sesión del usuario y seleccionar el proyecto ya existente, no registrarlo otra vez.
+- Evidencia CP-WEB-019 (§17): onboarding respondido, autenticación propia PowerShell, texto entregado 20:10, tres botones 20:12 y siete categorías 20:16; selección cotización e industrial visible en Inbox. No repetir esas pruebas salvo cuando se necesite generar un evento nuevo para el webhook. Costo efectivo no comprobado.
+- Clave API de proyecto FRACXA-SANDBOX-TEST existente, sin expiración observada. No crear otra por rutina, no pegar en chat o Git; conservar en gestor privado y revocar al cierre. El receptor de solo entrada no necesita esta clave.
+- Ruta exacta: Integrate → Webhooks → pestaña WhatsApp → Sandbox WhatsApp → Add webhook → Advanced. Capturas del usuario muestran formulario, aviso de que Sandbox solo soporta eventos Kapso (no raw Meta forwarding), y No webhooks antes de abrirlo.
+- Estado del formulario: se muestra un evento seleccionado; se indicó elegir Message received, nombre whatsapp.message.received; confirmar casilla al reabrir. Advanced muestra secreto de firma vacío con opción de autogeneración, Custom headers sin configurar, Payload version v2 (recommended). Endpoint URL no proporcionada. No se pulsó Create webhook según secuencia visible. Si el diálogo se perdió al cerrar navegador, reabrirlo sin asumir que se guardó.
+- Configuración objetivo: exactamente un webhook de Sandbox, evento whatsapp.message.received, versión v2, HTTPS del receptor aislado (aún inexistente), mismo secreto aleatorio de firma en Kapso y Worker, sin custom headers inicialmente. No activar otros eventos, automatizaciones, IA, campañas, OAuth, Slack, ni número de producción.
+
+### 18.3 Cloudflare — punto de recuperación exacto
+
+- El usuario confirma que ya dispone de cuenta Cloudflare; captura de Account home muestra cuenta existente, un dominio propio y configuración anterior de infraestructura. No registrar otra cuenta ni importar recursos anteriores. Acceso general: https://dash.cloudflare.com/ .
+- **Pantalla de cierre:** Account home, menú lateral Build → Compute aún por abrir. La primera acción de mañana en Cloudflare es desplegar Compute, localizar Workers & Pages y revisar inventario, plan Workers y opciones de creación; no pulsar Deploy de forma automática.
+- Nombre propuesto y aún no reservado: fracxa-whatsapp-sandbox. Ruta HTTPS propuesta: workers.dev del Worker de prueba, con path /webhooks/kapso; usar URL real del panel solo después de desplegar. No cambiar subdominio global de la cuenta, DNS, dominio existente, túneles, Zero Trust, rutas o permisos de otros proyectos. No vincular GitHub ni instalar agentes para esta prueba.
+- Plan deseado Free, no verificado en la cuenta Cloudflare. Revisar plan, cuotas, facturación, condiciones del uso experimental y límites antes de alta; si solicita suscripción, tarjeta nueva o permisos ajenos al alcance, detener. workers.dev es público y Cloudflare lo recomienda para pruebas/no crítico, no se adopta como dominio de producción.
+- Se observó advertencia Overprovisioned Access Policies en infraestructura previa. Pendiente independiente, no diagnosticada; no cambiar ni ignorar definitivamente. No copiar nombre del dominio, URL de origen, ID de cuenta o capturas al repositorio público. Revisar por separado con permiso del usuario.
+- **No existe evidencia de Worker FRACXA creado, código, endpoint, despliegue, binding de secreto, base de datos ni integración GitHub.** El panel de Cloudflare abierto no equivale a recurso habilitado.
+
+### 18.4 Diseño mínimo del receptor — propuesta pendiente de implementación
+
+Objetivo: probar recepción de eventos autenticados de Kapso Sandbox, sin contestar, sin persistencia de conversaciones y sin integrar Google. Un Worker separado; no D1, KV, Durable Objects, colas ni motor conversacional por ahora.
+
+Contrato preliminar basado en el formulario y documentación del proveedor:
+- POST a /webhooks/kapso; cualquier otro método/ruta no procesa mensajes. Límite explícito de cuerpo, rechazar solicitudes malformadas. GET /health opcional, respuesta genérica, sin datos ni configuración.
+- Kapso X-Webhook-Signature: HMAC-SHA256 del cuerpo original, representación hexadecimal sin prefijo según SDK; confirmar detalles de contrato v2 antes de programar y probar con fixtures. Verificar usando Web Crypto sobre bytes crudos, antes de parsear; no recomponer JSON. Firma ausente o inválida o secreto no configurado => rechazo, sin mostrar detalles sensibles. No reutilizar API key ni secreto de YCloud.
+- Secreto propuesto KAPSO_WEBHOOK_SECRET como binding Secret del Worker; allowlist privada del remitente sandbox y contacto de prueba (nombres de bindings a decidir). Generar localmente un secreto aleatorio fuerte, cargarlo de forma privada en ambos paneles y evitar que aparezca en capturas/terminal/historial. Verificar identidad/remitente y evento según esquema v2 real; no inventar rutas JSON.
+- Extraer solamente tipo de evento, tipo de mensaje y el ID de selección si coincide con lista de opciones permitida. Texto libre de prueba no se registra; usar indicadores genéricos. No loguear cuerpos, cabeceras de autenticación, identificadores, contactos o secretos. Revisar observabilidad y retención del proveedor y Worker; logs mínimos sanitizados, acceso privado. No colectores públicos de webhooks.
+- Confirmar recepción válida con 2xx rápido, sin trabajo externo; comprobar contrato de timeout/reintentos en documentación enlazada desde el panel. No asumir que X-Idempotency-Key está presente en este tipo de evento ni que existe timestamp firmado. Verificar ambos y IDs de evento/mensaje en la evidencia real. Sin estado durable no se acredita dedup/replay; en esta prueba sin efectos laterales no hay envío ni registro que duplicar. Dedup durable y recuperación se validarán antes de cualquier efecto comercial o de respuesta automática.
+
+Fuentes revisadas en CP-WEB-020: [Kapso WhatsApp webhooks](https://kapso.com/whatsapp-webhooks), [SDK oficial de Kapso](https://www.npmjs.com/package/@kapso/whatsapp-cloud-api) (verificación de firma de bytes originales), [Cloudflare Dashboard](https://developers.cloudflare.com/workers/get-started/dashboard/), [workers.dev](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/), [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/), [límites](https://developers.cloudflare.com/workers/platform/limits/). La verificación de contrato detallado v2 y plan de cuenta queda pendiente; documentación no equivale a prueba ejecutada.
+
+### 18.5 Secuencia de mañana y aceptación
+
+| Paso | Control | Estado |
+|---|---|---|
+| SB-04c.1 | Revisar panel Kapso y Advanced: evento, secreto, v2 | PASS visual / sin guardar |
+| SB-04c.2 | Abrir Cloudflare existente | PASS acceso visual |
+| SB-04c.3 | Compute → Workers & Pages; verificar Free, inventario, cuotas, políticas y método de creación aislado sin repo conectado | READY, NOT_RUN |
+| SB-04c.4 | Preparar código mínimo, revisar esquema oficial y probar fixtures de firma correcta, ausente, modificada; ruta/método/evento/identidad no permitidos | NOT_RUN |
+| SB-04c.5 | Con aprobación explícita, desplegar Worker separado con secreto, verificar health y rechazo sin firma antes de activar Kapso | NOT_RUN |
+| SB-04c.6 | Registrar webhook Sandbox v2 exclusivamente, probar mensaje de texto y selección de botón/lista con datos sintéticos; verificar IDs motivo_cotizacion e industrial y recepción 2xx | NOT_RUN |
+| SB-04c.7 | Registrar resultados y costo efectivo; desactivar webhook al terminar, revisar logs mínimos, definir dedup/replay y revalidar antes de respuestas automáticas | NOT_RUN |
+
+Si la sesión de Sandbox de WhatsApp expiró, reabrirla mediante una nueva interacción de prueba conforme al flujo oficial; no repetir onboarding de producción. Si el formulario no permite configurar secreto o el esquema real difiere, detener y revisar, sin desactivar verificación. Antes de cualquier código, recuperar playbooks y estado local si está disponible; rama de trabajo propuesta agent/web-019-wa-sandbox-receiver desde la base vigente, no creada. No mezclar con frontend ni activar CI de Pages. Para implementación usar una prueba sintética reproducible y preservar rollback (desactivar/eliminar únicamente webhook y Worker experimentales, revocar secretos de prueba según corresponda). No tocar recursos previos. 
+
+**Reanudación corta:** leer este §18, §17 (IDs/contrato de mensajes), §15–16 (incidente YCloud), BACKLOG, CHECKPOINTS, DEC-WEB-013 y AGENTS/WORKFLOW. Verificar HEAD y estado de trabajo antes de modificar. Consultar respuesta de soporte si está disponible; no asumir que llegó. Abrir la sesión Cloudflare existente y mostrar Workers & Pages. Mantener producción y segundo equipo diferidos. No desarrollar chatbot completo sin G1.
+
+**Cierre:** WEB-019 BLOCKED, WEB-019-SB READY para preparación, WEB-020/021 BLOCKED; WA-Q01 parcial, WA-Q02 FAIL parcial, WA-Q03–13 NOT_RUN. No nueva prueba API ni webhook en esta última sesión. Solo documentación, sin secretos/IDs/capturas ni datos de infraestructura previa. No acceso directo a paneles; evidencia de capturas del usuario. No npm, navegador local ni git diff --check local (NOT_RUN); playbooks globales locales inaccesibles. Se aplica protocolo versionado, revisión de consistencia/privacidad y diff remoto. Preview v0.3 y Forms intactos.
