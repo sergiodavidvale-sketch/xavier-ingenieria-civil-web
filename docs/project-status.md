@@ -70,3 +70,7 @@ CP-WEB-014 consolidado: [evidencias, configuración, límites y recuperación](p
 ## Subproyecto activo de planificación — CP-WEB-015 (2026-12-11)
 
 Nueva línea de trabajo: [WhatsApp Contact & Lead Capture MVP](product/WEB-019-WHATSAPP-CAPTURE-MVP.md), objetivo Preview v0.4. DEC-WEB-011: recepción automatizada con reglas propias, sin IA; atención humana y base comercial reutilizada. Próxima tarea WEB-019 READY: comprobar número dedicado y YCloud Free/Coexistence, mensaje entrante, respuesta API y eco manual antes de programar flujo completo. WEB-020/021 BLOCKED. Cloudflare Workers/D1 son candidatos; no cuentas, compras, implementaciones ni publicación. CP-WEB-014 y WEB-012/013 permanecen vigentes; Preview v0.3 sigue siendo la versión publicada.
+
+## Estado vigente del subproyecto WhatsApp — CP-WEB-016
+
+WEB-019 IN_PROGRESS: línea exclusiva activada y registrada en WhatsApp Business del S23+ del administrador; YCloud Free y número Connected observados, WABA Pending. [Handoff vigente](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#14-handoff-vigente--cp-web-016-2026-12-11). Próximo paso: prueba manual de ida/vuelta y sincronización; luego API/webhook firmado y echo humano. Vinculación del segundo teléfono diferida por DEC-WEB-012; G1 no cerrado. WEB-020/021 BLOCKED. No cambios a código, Google ni publicación v0.3. No repetir adquisición o registro salvo defecto.

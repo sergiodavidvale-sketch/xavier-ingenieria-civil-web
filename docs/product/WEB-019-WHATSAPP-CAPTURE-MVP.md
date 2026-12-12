@@ -1,16 +1,16 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 1.0 | 2026-12-11 | **CP-WEB-015 — planificación, no implementación**
+**Versión del plan:** 1.1 | 2026-12-11 | **CP-WEB-016 — incorporación inicial de YCloud / G1 abierto**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisión:** DEC-WEB-011. WEB-019 READY para preparación y comprobación de viabilidad; WEB-020/021 BLOCKED hasta superar sus dependencias. Ninguna cuenta, línea, credencial, backend ni canal WhatsApp se ha creado en este checkpoint.
+**Decisión:** DEC-WEB-011 y ajuste de secuencia DEC-WEB-012. WEB-019 IN_PROGRESS: línea activada, WhatsApp Business registrado y número Connected en YCloud Free; WABA Pending. WEB-020/021 BLOCKED. Sin API, webhook, backend ni publicación del nuevo canal probados.
 
 ## 1. Propósito y alcance
 
 Complementar el formulario existente con una recepción conversacional de baja complejidad. El usuario eligió un motor propio de reglas, no un agente de IA: identificar motivo, tipo de proyecto y contexto preliminar; permitir atención humana en cualquier momento; registrar la oportunidad y avisar al responsable comercial. El cliente permanece en la misma conversación de WhatsApp. No se trata de asesorar técnicamente ni vender automáticamente.
 
 - Mantener Google Forms, Sheets, Apps Script y Gmail del MVP actual. La ruta web/formulario debe seguir funcionando de manera independiente.
-- Un número mexicano dedicado a FRACXA; WhatsApp Business en un teléfono compatible y acceso mediante dispositivos vinculados para ambos responsables. Preferencia: instalar en el equipo del responsable comercial; titularidad, custodia y equipo principal por confirmar.
+- Un número mexicano dedicado a FRACXA; WhatsApp Business en un teléfono compatible y acceso mediante dispositivos vinculados para ambos responsables. Equipo principal durante G1: Samsung Galaxy S23+ del administrador técnico (decisión del usuario); vinculación del S25+ del responsable comercial pospuesta. Titularidad, recuperación y custodia por verificar. No registrar de nuevo el número en el segundo equipo.
 - YCloud Free como primer candidato para acceso oficial a API, webhooks y Coexistence; no usar su bot, campañas ni CRM. Cloudflare Workers y D1 como candidatos para ejecutar y persistir el motor TypeScript.
 - Fuera de alcance: IA/LLM, WhatsApp personal automatizado, APIs no oficiales, bandeja de atención propia, chat embebido en la web, campañas, CRM nuevo, pagos, adjuntos descargados, cotizaciones automáticas, nuevos planes de pago, dominio y migración de hosting. Cualquier ampliación requiere decisión.
 
@@ -96,12 +96,12 @@ Proteger celdas contra inyección de fórmulas; escrituras autenticadas, idempot
 
 ## 7. Plan de ejecución y puertas de aceptación
 
-### WEB-019 — Prueba de viabilidad (READY)
+### WEB-019 — Prueba de viabilidad (IN_PROGRESS)
 
 **No desarrollar chatbot completo antes de G1.**
 
 1. Verificar eSIM de prepago con número mexicano, llamadas/SMS, compatibilidad/desbloqueo del equipo, titularidad y vigencia. Usuario compra y controla la línea; no comprar ni registrar por él. Mantener su cuenta personal independiente.
-2. Configurar WhatsApp Business con perfil aprobado y vincular el segundo teléfono y WhatsApp Web; probar notificaciones y continuidad. Verificar límites y restricciones de dispositivos; no garantizar compatibilidad de cliente Windows nativo.
+2. Configurar WhatsApp Business con perfil aprobado. Por DEC-WEB-012, probar primero únicamente con el S23+ principal; vinculación y prueba del segundo teléfono se posponen hasta después de las primeras pruebas de API, antes del cierre definitivo G1. WhatsApp Web es opcional para esta prueba inicial. Verificar límites y restricciones de dispositivos; no garantizar compatibilidad de cliente Windows nativo.
 3. Crear cuenta de YCloud bajo control del titular; revisar Free, permisos de API/webhooks, cargos, saldo mínimo, soporte, condiciones de cancelación y propiedad/portabilidad del WABA. Incorporar mediante Coexistence oficial, no onboarding API-only ni migrar/desregistrar por accidente. Sin sincronizar historial innecesario.
 4. Tras autorización de servicios de prueba, crear una rama de trabajo y un webhook mínimo HTTPS con firma, allowlist de prueba, estado OFF/TEST y datos mínimos. Sin Sheets real, sin flujos complejos. Probar en ambos dispositivos.
 5. Documentar evidencia sanitizada: fecha, modalidad, plan, costo real observado, eventos/estados sin identificadores, pruebas PASS/FAIL y procedimiento de desconexión.
@@ -126,7 +126,7 @@ Actualizar aviso integral antes de publicación: canal, proveedores, fines, cate
 
 | ID | Control | Gate | Estado inicial |
 |---|---|---|---|
-| WA-Q01 | Coexistence activa, propiedad del número, Free y costo efectivo | G1 | NOT_RUN |
+| WA-Q01 | Coexistence activa, propiedad del número, Free y costo efectivo | G1 | PARCIAL — Free y Connected observados, WABA Pending; funcionamiento, titularidad y costo efectivo pendientes |
 | WA-Q02 | Mensaje entrante firmado y respuesta API visible/entregada | G1 | NOT_RUN |
 | WA-Q03 | Echo humano desde equipo principal y vinculado, pausa sin interferencia | G1/G2 | NOT_RUN |
 | WA-Q04 | Firma incorrecta, timestamp/replay, número no autorizado y evento duplicado | G1/G2 | NOT_RUN |
@@ -184,8 +184,34 @@ Los archivos se pueden agrupar si una implementación menor cubre el contrato; n
 
 La documentación comercial/técnica no demuestra elegibilidad de una línea nueva, eventos reales en dispositivos vinculados, acceso a todas las funciones de Free ni continuidad tras desconexión. Revalidar políticas, precios y límites en G1/G3. No registrar como PASS ningún servicio aún no probado.
 
-## 13. Handoff vigente — CP-WEB-015
+## 13. Handoff histórico — CP-WEB-015
 
 Primera acción: WEB-019, preparar número dedicado y comprobar onboarding, no escribir todavía el chatbot. Usuario solicitó organizar el nuevo proyecto y eligió reglas propias sin IA. Proveedor y hosting candidatos; compras, creación de cuentas, activaciones, costos y publicación requieren aprobación separada. No se modificaron frontend, Google, credenciales, permisos ni despliegue. CP-WEB-014 y gates WEB-012/013 siguen vigentes.
 
 Al terminar cada incremento registrar fecha, rama/PR/commit, fuentes, pruebas, pendientes, costos y próxima acción en CHECKPOINTS; actualizar BACKLOG y project-status sin duplicar el plan. Guardar evidencia privada fuera de Git público. Si se retoma en otro chat, leer este documento, AGENTS.md, WORKFLOW, BACKLOG y último checkpoint antes de ejecutar.
+
+## 14. Handoff vigente — CP-WEB-016 (2026-12-11)
+
+### Evidencia de incorporación (hora local Monterrey)
+
+| Control | Estado | Fuente / límite |
+|---|---|---|
+| Adquisición de número exclusivo | PASS | Captura del correo de Telcel: eSIM Amigo con Paquete Sin Límite 100, línea mexicana asignada. No se publica número, QR ni identificadores. |
+| Instalación y registro WhatsApp Business | PASS reportado | Usuario confirma activación de la línea, instalación de la app y registro del nuevo número en su Samsung S23+. No se ha probado mensajería después de conectar YCloud. |
+| YCloud Free | PASS visual | Captura del panel FRACXA: Plan Free, wallet USD 0.50. Saldo visible, origen y condiciones de consumo no comprobados; no evidencia de depósito o cargo adicional. |
+| Opción Coexistence | PASS visual | Captura de Channels ofrece WhatsApp Business APP Coexistence junto a API convencional; se indicó usar Coexistence. |
+| Incorporación del número | PASS visual de conexión inicial | Captura de WhatsApp accounts tras procedimiento de incorporación: número empresarial Connected, WABA Pending, Owned by BM con nombre de FRACXA y señal de advertencia, Message limit 250 customers, Quality Rating Unknown. No acreditar aprobación, verificación empresarial, titularidad efectiva, alcance de límite ni acceso funcional API únicamente por esta pantalla. |
+| Mensajes cliente ↔ app y sincronización YCloud | NOT_RUN | Siguiente prueba controlada. |
+| API, webhook, firma y eco manual | NOT_RUN | Sin credenciales, backend, endpoint o pruebas documentadas en este checkpoint. |
+| Segundo equipo | DEFERRED | Usuario solicita trabajar solo con su Samsung y la línea comercial; vincular equipo de Xavier más adelante. No es prerrequisito para iniciar pruebas, sigue siendo criterio de cierre G1. |
+
+### Secuencia inmediata
+
+1. Revisar que WhatsApp Business permanezca activo en el S23+ y conserva separado el WhatsApp personal. Desde una cuenta personal controlada, enviar texto sintético al número comercial y responder manualmente desde Business. Comprobar ambas direcciones y presencia de mensajes en la bandeja YCloud si está disponible en Free. Si no aparece el mensaje, registrar resultado y revisar la cuenta, no declarar FAIL de Coexistence solo por limitación de la bandeja.
+2. Revisar estado WABA Pending y advertencia en el administrador empresarial; obtener detalle exacto antes de atribuir causa. No iniciar nuevo registro API-only, eliminar cuenta, forzar migración, sincronizar historial ni recargar saldo por defecto.
+3. Tras prueba manual y autorización de recursos TEST, comprobar acceso a configuración de clave API y webhook; diseñar/implementar el mínimo receptor HTTPS firmado y respuesta controlada. No compartir claves, QR o capturas con datos privados. Verificar costos, permisos, eco manual, deduplicación y rechazo de firma inválida.
+4. Vincular el segundo dispositivo únicamente cuando el usuario lo indique, probar notificaciones y eco manual, y completar G1 con todos los controles. WEB-020 y WEB-021 siguen bloqueados. No desarrollar motor completo ni modificar Sheets antes de superar G1.
+
+**Estado de recursos:** Telcel, WhatsApp Business y cuenta YCloud Free preparados por el usuario; número visible como Connected. Coexistence operativa aún no verificada. Cloudflare Workers/D1 continúan como candidatos, sin recursos creados por el asistente. No se ha registrado cambio de suscripción, recarga de proveedor, envío automático, ni apertura pública. Preview v0.3 y CP-WEB-014 permanecen intactos.
+
+**QA:** WA-Q01 parcial, WA-Q02–13 NOT_RUN; sin G1 PASS. Evidencias procedentes de capturas y declaración del usuario, no acceso directo al panel. Se preservan datos personales, número, ID WABA, ID de compañía, QR y credenciales fuera de Git público. Actualización exclusivamente documental, sin build, navegador ni git diff --check local; se revisa comparación remota y consistencia. Playbook global local inaccesible, aplicar AGENTS.md y WORKFLOW.md. No desplegar ni contratar servicios desde este checkpoint.

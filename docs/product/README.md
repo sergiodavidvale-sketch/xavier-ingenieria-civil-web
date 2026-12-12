@@ -40,3 +40,5 @@ No duplicar estados en múltiples documentos: project-status es el punto de entr
 P1 cerrado; Preview v0.3 desplegada y CTA verificado. [Lead Capture MVP v0.4](WEB-010-LEAD-CAPTURE-MVP.md), CP-WEB-014 consolidado: E2E LIVE de control PASS, cerrar gates WEB-012/013 antes de apertura pública.  P2: inventario y flujo editorial en paralelo. La [auditoría de V4-B](WEB-001-AUDIT-V4B.md) conserva las evidencias de P0.
 
 **CP-WEB-015:** nuevo subproyecto WhatsApp, planificación aprobada. Recuperar su plan maestro y WEB-019; no crear código del chatbot hasta G1. Mantener los gates de CP-WEB-014 y la versión pública v0.3.
+
+**CP-WEB-016 vigente:** WEB-019 en ejecución, eSIM y WhatsApp Business preparados, número Connected en YCloud Free, WABA Pending. Consultar [handoff vigente](WEB-019-WHATSAPP-CAPTURE-MVP.md#14-handoff-vigente--cp-web-016-2026-12-11). Próximo: prueba manual y sincronización; segundo teléfono pospuesto, sin G1 PASS.
