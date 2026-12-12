@@ -121,7 +121,7 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 - [Product workspace — índice y recuperación](docs/product/README.md)
 - [Flujo de trabajo](docs/product/WORKFLOW.md)
 - [Backlog operativo](docs/product/BACKLOG.md)
-- [Subproyecto WhatsApp — diagnóstico y alternativa CP-WEB-018](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#16-diagnóstico-ampliado-y-prueba-aislada--cp-web-018-2026-12-11) (WEB-019 BLOCKED por entrega API 131031; Preview v0.4 objetivo, aún no implementada)
+- [Subproyecto WhatsApp — resultados Sandbox CP-WEB-019](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#17-resultados-kapso-sandbox--cp-web-019-2026-12-11) (WEB-019 BLOCKED por entrega API 131031; Preview v0.4 objetivo, aún no implementada)
 - [Decision log](docs/decision-log.md)
 - [Project status / handoff](docs/project-status.md)
 - [Product roadmap — de Demo v1.0 a Production v1.0](docs/product-roadmap.md)

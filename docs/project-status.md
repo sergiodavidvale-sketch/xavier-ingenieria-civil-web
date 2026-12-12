@@ -82,3 +82,7 @@ WEB-019 **BLOCKED**: Coexistence manual y sincronización PASS, GET API autentic
 ## Actualización vigente — CP-WEB-018
 
 [Diagnóstico ampliado y prueba aislada propuesta](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#16-diagnóstico-ampliado-y-prueba-aislada--cp-web-018-2026-12-11): GET WABA PASS; CLIENT_OWNED, APPROVED, PENDING, not_verified, paymentMethodAttached True, isOnBizApp True. Campos de restricciones null en proyección, causa no aclarada. WEB-019 sigue BLOCKED y DEC-WEB-013 vigente; correo enviado, respuesta no comprobada. Kapso sandbox candidato para explorar transporte sin línea propia, sin migración ni cuenta creada; pruebas SB-01–04 NOT_RUN. Próximo: revisar registro sandbox con límites y preservar YCloud. No abrir WEB-020/021, no cambiar Preview v0.3 ni Forms.
+
+## Actualización vigente — CP-WEB-019
+
+[Kapso Sandbox: resultados y siguiente control](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#17-resultados-kapso-sandbox--cp-web-019-2026-12-11): cuenta Free aislada, texto enviado por API y recibido, botones de motivo y lista de siete proyectos entregados; selección cotización e industrial visibles en Inbox. Recepción programática, costos, firma, dedup y Coexistence con FRACXA sin probar. SB-04 PARCIAL. Próxima acción: revisar Integrate → Webhooks sin crear recurso ni activar destino; preservar YCloud y revisar soporte. WEB-019 BLOCKED por 131031, WEB-020/021 BLOCKED; no migración ni implementación completa. Preview v0.3 y Forms intactos.

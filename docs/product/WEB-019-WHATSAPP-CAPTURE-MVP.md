@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 1.3 | 2026-12-11 | **CP-WEB-018 — diagnóstico WABA y evaluación sandbox independiente / G1 bloqueado**
+**Versión del plan:** 1.4 | 2026-12-11 | **CP-WEB-019 — pruebas funcionales Kapso Sandbox / G1 bloqueado**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisiones:** DEC-WEB-011/012 y control de recuperación DEC-WEB-013. WEB-019 BLOCKED: mensajería manual y sincronización PASS; autenticación API y aceptación de solicitud PASS, entrega API FAIL (131031). WABA Pending, empresa unverified, acceso administrativo sin confirmar. WEB-020/021 BLOCKED. Webhook, backend y publicación del nuevo canal NOT_RUN. Ver §15 y actualización §16; no repetir pruebas superadas sin motivo. CP-WEB-018 no cambia el gate ni selecciona otro proveedor.
+**Decisiones:** DEC-WEB-011/012 y control de recuperación DEC-WEB-013. WEB-019 BLOCKED: mensajería manual y sincronización PASS; autenticación API y aceptación de solicitud PASS, entrega API FAIL (131031). WABA Pending, empresa unverified, acceso administrativo sin confirmar. WEB-020/021 BLOCKED. Webhook, backend y publicación del nuevo canal NOT_RUN. Ver §15–17; no repetir pruebas superadas sin motivo. Kapso Sandbox: texto, botones y lista entregados; selecciones visibles en Inbox. No acredita Coexistence FRACXA ni selecciona proveedor definitivo. Siguiente: revisión documental y visual del webhook sandbox, sin despliegue.
 
 ## 1. Propósito y alcance
 
@@ -267,6 +267,8 @@ Fuentes de proveedor no son diagnóstico de esta cuenta. Evidencias de pruebas p
 
 ## 16. Diagnóstico ampliado y prueba aislada — CP-WEB-018 (2026-12-11)
 
+> Histórico: resultados de la propuesta SB-01–04 actualizados en §17. Se conserva la evidencia original.
+
 **Base:** 27a49b5, rama agent/initial-mvp. Complementa §15 y DEC-WEB-013, no sustituye la conexión existente. WEB-019 BLOCKED, G1 NO-GO temporal, WEB-020/021 BLOCKED. La recuperación de YCloud sigue siendo prioritaria.
 
 ### 16.1 Consultas de solo lectura realizadas por el usuario
@@ -308,3 +310,65 @@ El siguiente paso propuesto es SB-01, revisar pantalla de registro y condiciones
 - [Kapso: sandbox](https://kapso.com/whatsapp-api-sandbox), [precios](https://kapso.com/pricing): alcance y condiciones publicadas, no probadas en cuenta FRACXA.
 
 **Siguiente acción:** preservar YCloud y esperar respuesta de soporte; en paralelo, inspeccionar registro sandbox sin comprometer activos o gastos. No hay cuenta Kapso creada ni pruebas sandbox ejecutadas, no webhook ni código nuevo. QA WA-Q01 PARCIAL, WA-Q02 FAIL parcial, WA-Q03–13 NOT_RUN. No nuevos envíos reales. Preview v0.3 y Forms intactos. Actualización solo documental, playbooks globales locales inaccesibles; revisión de privacidad, consistencia y comparación remota; npm/build/navegador/git diff --check local NOT_RUN.
+
+## 17. Resultados Kapso Sandbox — CP-WEB-019 (2026-12-11)
+
+**Base:** 5732ac8, rama agent/initial-mvp. Continúa la evaluación independiente de §16, con ejecución de pruebas autorizadas por el usuario. DEC-WEB-013 conserva la conexión FRACXA/YCloud. WEB-019 BLOCKED por WA-INC-001; G1 NO-GO temporal. WEB-020/021 BLOCKED. No se autoriza cambio de proveedor ni apertura comercial.
+
+### 17.1 Evidencia experimental
+
+| Control | Resultado | Evidencia sanitizada / límites |
+|---|---|---|
+| SB-01 — proyecto y sandbox | PASS acceso | Usuario crea cuenta/proyecto Kapso, panel Home muestra Free; asistente Send and receive messages from my code. Número compartido de sandbox, contacto personal voluntario registrado como destinatario. No incorporación de número de producción, Facebook ni WhatsApp Business FRACXA. Condiciones de costos/privacidad para producción no aprobadas. |
+| SB-02 — sesión inicial | PASS | 20:06 hora Monterrey: asistente muestra plantilla de verificación kapso_verify_sandbox_api; usuario recibe mensaje de Kapso Sandbox y pulsa Reply & verify. Inbox posterior muestra ambas direcciones. Asistente pasa a pantalla de número de producción, que se omite para entrar al panel. Rectificación del alcance descrito en §16: la activación observada fue plantilla de onboarding y respuesta interactiva, no código enviado por el usuario; no implica acceso general a plantillas personalizadas. |
+| SB-03a — credencial y texto | PASS autenticación, aceptación y entrega | Integrate → API keys: se crea FRACXA-SANDBOX-TEST; panel muestra Never used y No expiration antes de prueba. PowerShell 5.1 envía texto mediante POST https://api.kapso.ai/meta/whatsapp/v24.0/{sandbox_phone_number_id}/messages, cabecera X-API-Key; cuerpo messaging_product whatsapp, to, type text y text.body. Respuesta contiene messages[0].id (no publicar), message_status vacío. WhatsApp personal recibe mensaje sintético de FRACXA a las 20:10. Inbox confirma presencia. No inferir entrega por id solamente. |
+| SB-03b — costo efectivo | NOT_RUN | Plan Free visible; no se inspeccionó facturación ni consumo. No afirmar costo cero verificado. No se acredita compra ni contratación. |
+| SB-04a — botones | PASS entrega y selección visual | 20:12: mensaje interactivo type button con encabezado, cuerpo en español, pie de prueba y tres reply buttons; captura WhatsApp confirma presentación de las tres opciones y tildes. Usuario pulsa Solicitar cotización; Inbox muestra Selected: Solicitar cotización. No se ha inspeccionado payload del evento ni id recibido. Las otras dos selecciones no se probaron. |
+| SB-04b — lista | PASS entrega y selección visual | 20:16: mensaje interactivo type list con botón Ver proyectos, sección Tipos de proyecto y siete filas. WhatsApp muestra pregunta y selección Industrial; Inbox muestra las siete opciones y Selected: Industrial. No se probaron las seis alternativas restantes ni payload webhook. |
+| SB-04c — recepción programática, firma y comparación de adaptadores | NOT_RUN | Inbox visual no equivale a webhook, API entrante ni motor de reglas. Menú Integrate ofrece Webhooks y Logs. No endpoint configurado, no Worker/D1 ni receptor desplegado. |
+| SB-04d — identidad | OBSERVADO | Inbox muestra Phone/wa_id y BSUID del contacto. Identificadores no registrados aquí; semántica, persistencia y manejo de ausencia por verificar. |
+
+Los tres envíos personalizados fueron acciones separadas iniciadas por el usuario, no respuestas automáticas. No registrar como PASS E2E chatbot, handoff humano, registro comercial, dedup, privacidad, seguridad o producción. No publicar capturas, números, ID de proyecto/remitente/contacto/conversación/mensaje, API key o datos personales. La clave de sandbox sin vencimiento debe mantenerse fuera del código y revocarse al concluir las pruebas o ante exposición.
+
+### 17.2 Contrato de mensajes comprobado
+
+Transporte experimental Kapso, API compatible con formato Meta en la ruta probada. Usar placeholders para remitente sandbox y contacto controlado; no reutilizar los IDs de una prueba en producción. PowerShell usó JSON UTF-8 explícito para mensajes interactivos. El contrato semántico del negocio sigue siendo independiente del proveedor.
+
+| Tipo | Campo / identificador enviado | Texto visible |
+|---|---|---|
+| Botón | motivo_cotizacion | Solicitar cotización |
+| Botón | motivo_informacion | Obtener información |
+| Botón | motivo_asesor | Hablar con asesor |
+| Lista | industrial | Industrial — Naves e instalaciones industriales |
+| Lista | comercial | Comercial — Locales y espacios comerciales |
+| Lista | residencial | Residencial — Viviendas y condominios |
+| Lista | edificacion | Edificación — Edificios y estructuras |
+| Lista | remodelacion | Remodelación — Ampliaciones y adecuaciones |
+| Lista | urbanizacion | Urbanización — Urbanización e infraestructura |
+| Lista | otro | Otro — Otros proyectos y servicios |
+
+El título Urbanización es abreviación de interfaz; el valor comercial canónico permanece Urbanización e infraestructura. El Inbox acredita etiquetas visibles, no los IDs de respuesta. El siguiente control debe contrastar los IDs exactos de button_reply/list_reply con el contrato de eventos realmente recibido; no interpretar solo texto visible. Los textos de prueba no incluyen aún aviso de privacidad productivo y no autorizan uso con clientes reales.
+
+### 17.3 Comparación y límites
+
+| Control | FRACXA / YCloud | Kapso Sandbox |
+|---|---|---|
+| Acceso a API | PASS | PASS |
+| Texto: aceptación y entrega | accepted PASS, entrega FAIL 131031 | PASS con recepción visual |
+| Botones y lista | NOT_RUN | PASS envío y una selección de cada tipo en Inbox |
+| Coexistence con número dedicado | Vínculo y manual/sync PASS, entrega API bloqueada | NOT_RUN; sandbox ajeno no prueba portabilidad |
+| Webhook/eco/firma/dedup | NOT_RUN | NOT_RUN |
+| Control administrativo y costos | Pendientes | No acreditados para FRACXA/producción |
+
+No comparar estas dos pruebas como si usaran la misma WABA o línea. El sandbox funcional no resuelve ni explica el error 131031, no acredita que una migración sea viable y no autoriza un nuevo registro de producción. No hay evidencia nueva de respuesta de soporte YCloud en esta sesión.
+
+### 17.4 Próximo paso — inspección del webhook, sin alta de recursos
+
+1. Abrir Integrate → Webhooks en el proyecto Kapso Sandbox y revisar pantalla de configuración sin crear ni activar destino.
+2. Contrastar documentación oficial y panel: evento entrante disponible para sandbox (candidato whatsapp.message.received, verificar nombre y esquema vigentes), disponibilidad en Free, alcance por remitente/contacto, firma sobre cuerpo original, secreto, timestamps/replay, reintentos, tratamiento de duplicados y estados de entrega. Referencia inicial: [Kapso Sandbox](https://kapso.com/whatsapp-api-sandbox). No inventar contrato de cabeceras o ejemplos de evento; distinguir documentación de evidencia experimental.
+3. Diseñar una prueba receptora HTTPS mínima e independiente que no responda automáticamente, no almacene cuerpos completos, ni comparta datos/secretos. Si requiere Cloudflare Worker u otro endpoint externo, evaluar condiciones, límites, autenticación, autorización y privacidad antes de crear recurso. Evitar colectores públicos de peticiones con datos de contacto. El usuario debe aprobar cualquier despliegue específico. No usar la línea FRACXA en esta evaluación.
+4. Solo tras autorización de esa prueba aislada, validar evento de texto y una selección de cada tipo, comparar IDs reales con §17.2, verificar firma, dedup y rechazo de entradas no autorizadas. No implementar motor completo ni Google Sheets/Gmail ni cambiar frontend. Tercera pregunta de contexto y transferencia siguen siendo requisitos, no resultados.
+
+La revisión visual/documental del webhook sandbox es exploración SB-04, no avance de G1 del número comercial; DEC-WEB-013 y restricciones de CP-WEB-017 se mantienen para FRACXA/YCloud. Preservar conexión y consultar respuesta de soporte antes de intentar rebind. Segundo equipo diferido.
+
+**Cierre documental:** evidencia capturas de usuario y salida PowerShell; no acceso directo a paneles, no factura ni payload de webhook revisado. WA-Q01 PARCIAL, WA-Q02 FAIL parcial, WA-Q03–13 NOT_RUN. SB-01/02 PASS alcance experimental, SB-03 PASS funcional/costo NOT_RUN, SB-04 PARCIAL. Solo Markdown; sin compilación, navegador local ni git diff --check local (NOT_RUN). Playbooks globales locales no accesibles; protocolo AGENTS.md/WORKFLOW.md y revisión remota de cambios. Preview v0.3 y circuito Forms permanecen sin modificación.
