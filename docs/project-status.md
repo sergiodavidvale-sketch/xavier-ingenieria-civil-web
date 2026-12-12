@@ -87,6 +87,10 @@ WEB-019 **BLOCKED**: Coexistence manual y sincronización PASS, GET API autentic
 
 [Kapso Sandbox: resultados y siguiente control](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#17-resultados-kapso-sandbox--cp-web-019-2026-12-11): cuenta Free aislada, texto enviado por API y recibido, botones de motivo y lista de siete proyectos entregados; selección cotización e industrial visibles en Inbox. Recepción programática, costos, firma, dedup y Coexistence con FRACXA sin probar. SB-04 PARCIAL. Próxima acción: revisar Integrate → Webhooks sin crear recurso ni activar destino; preservar YCloud y revisar soporte. WEB-019 BLOCKED por 131031, WEB-020/021 BLOCKED; no migración ni implementación completa. Preview v0.3 y Forms intactos.
 
-## Cierre vigente — CP-WEB-020 (retomar 2026-12-12)
+## Cierre histórico — CP-WEB-020 (retomado 2026-12-12)
 
 [Handoff exacto de Kapso y Cloudflare](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#18-cierre-de-jornada--cp-web-020-2026-12-11). Vía A WEB-019 BLOCKED por 131031, soporte enviado y respuesta no acreditada; conservar número y socio. Vía B WEB-019-SB READY para preparación aislada: texto/botones/lista PASS, formulario webhook Sandbox v2 inspeccionado pero no guardado; cuenta Cloudflare existente en Account home, Compute → Workers & Pages pendiente y plan Free sin verificar. Próximo: abrir Workers & Pages, revisar inventario/plan y preparar receptor seguro antes de aprobación de despliegue. Nombre propuesto fracxa-whatsapp-sandbox; sin Worker, endpoint, secreto ni D1 creado. No cambiar dominio/infraestructura previos, no conectar GitHub, no integrar Google. WEB-020/021 BLOCKED, Preview v0.3 y Forms intactos.
+
+## Estado vigente — CP-WEB-021
+
+[Receptor operativo y handoff](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#19-receptor-operativo-y-alcance-mínimo--cp-web-021-2026-12-12). WEB-019-SB IN_PROGRESS: Cloudflare Free, Worker desplegado y webhook Kapso v2 activo; 17 pruebas sintéticas y siete HTTP PASS, registro text real confirmado. Código y tests conservados en rama experimental ec7dc58. Siguiente: botón/lista reales y comprobación de entrega/logs; no añadir infraestructura. WEB-019/020/021 BLOCKED, bloqueo 131031 sin resolver, proveedor definitivo no seleccionado. Sin cambio a Preview v0.3 ni Forms.

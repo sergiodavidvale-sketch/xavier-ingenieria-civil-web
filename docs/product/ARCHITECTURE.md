@@ -52,3 +52,7 @@ DEC-WEB-011 amplía el alcance con un motor propio determinista, no un agente IA
 ## Vía experimental aislada — WEB-019-SB (CP-WEB-020)
 
 Kapso Sandbox compartido → evento entrante v2 firmado → Worker de prueba independiente en cuenta Cloudflare existente (propuesto, no creado). Sin respuesta automática, persistencia comercial, D1 ni cambios en el frontend. Receptor con verificación de cuerpo crudo, allowlist privada y logs mínimos; contrato y pruebas pendientes. YCloud/FRACXA permanece conectado pero entrega API bloqueada 131031. No confundir prueba de Sandbox con elegibilidad Coexistence de producción. Separación de transporte y motor de reglas se conserva; [estado y gates](WEB-019-WHATSAPP-CAPTURE-MVP.md#18-cierre-de-jornada--cp-web-020-2026-12-11).
+
+## Evidencia experimental — CP-WEB-021
+
+Kapso Sandbox → webhook firmado v2 → Worker Free aislado → log sanitizado. Desplegado y texto real recibido; 17 fixtures y siete HTTP PASS. Sin motor, persistencia comercial, envío automático, Google ni integración web. El Worker de prueba no es el backend comercial. [Código archivado](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/commit/ec7dc58c45d799c7cedcbbb07a2551aa70d5bb2e) y [alcance/gates](WEB-019-WHATSAPP-CAPTURE-MVP.md#19-receptor-operativo-y-alcance-mínimo--cp-web-021-2026-12-12). Propuesta: cerrar transporte con un botón/lista real; diferir componentes adicionales; dedup/estado/handoff obligatorios antes de efectos comerciales. G1 YCloud no resuelto.

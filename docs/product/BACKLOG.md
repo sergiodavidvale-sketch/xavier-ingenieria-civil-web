@@ -1,6 +1,6 @@
 # Backlog inicial — producto digital
 
-**Corte:** 2026-12-11. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
+**Corte:** 2026-12-12. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
 
 | ID | Fase | Entregable / criterio de aceptación | Depende de | Estado |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@
 | WEB-018 | P7 | Operación: responsables de contenido, prospectos, soporte y mantenimiento; revisión de métricas y backups | 017 | PROPOSED |
 
 | WEB-019 | P4/P5 piloto WhatsApp | [Prueba de viabilidad YCloud + Coexistence](WEB-019-WHATSAPP-CAPTURE-MVP.md): número, API/webhook firmado, eco humano, costos y continuidad (G1) | CP-WEB-014, aprobación de recursos TEST | BLOCKED — WA-INC-001: manual/sync y auth API PASS, entrega FAIL 131031; soporte enviado, G1 NO-GO temporal |
-| WEB-019-SB | Exploración aislada de WEB-019 | [Kapso Sandbox + receptor Cloudflare de prueba](WEB-019-WHATSAPP-CAPTURE-MVP.md#18-cierre-de-jornada--cp-web-020-2026-12-11): firma y recepción de texto/botón/lista, sin efectos comerciales | Autorización específica de recursos TEST; no sustituye G1 | READY — preparación; despliegue NOT_RUN |
+| WEB-019-SB | Exploración aislada de WEB-019 | [Kapso Sandbox + receptor Cloudflare]( WEB-019-WHATSAPP-CAPTURE-MVP.md#19-receptor-operativo-y-alcance-mínimo--cp-web-021-2026-12-12): texto real PASS, botón/lista reales pendientes, sin efectos comerciales | No sustituye G1; cierre de transporte mínimo | IN_PROGRESS — receptor desplegado |
 | WEB-020 | P4/P5 piloto WhatsApp | Chatbot propio de reglas y registro Sheets/Gmail; QA E2E, regresión y recuperación (G2) | 019 G1 PASS | BLOCKED |
 | WEB-021 | P5 piloto WhatsApp | CTA y aviso, seguridad, aceptación visual, build/deploy y operación autorizada Preview v0.4 (G3) | 020 G2 PASS, 012/013, aprobación expresa | BLOCKED |
 
@@ -53,3 +53,5 @@ P1 cerrado; demo v0.2 desplegada (CP-WEB-009/010). Excepción aprobada DEC-WEB-0
 **CP-WEB-019:** [Kapso Sandbox: resultados y siguiente control](WEB-019-WHATSAPP-CAPTURE-MVP.md#17-resultados-kapso-sandbox--cp-web-019-2026-12-11). SB-01/02 PASS, SB-03 entrega PASS/costo NOT_RUN, SB-04 PARCIAL: texto, botones y lista recibidos; selecciones cotización e industrial visibles en Inbox. Próximo: inspeccionar Integrate → Webhooks y contrastar contrato oficial; sin alta de recursos. WA-INC-001 abierto, WEB-019/020/021 BLOCKED, G1 no cerrado. Sin migración, chatbot, integración Google ni publicación.
 
 **CP-WEB-020 — cierre de jornada:** [handoff Kapso + Cloudflare](WEB-019-WHATSAPP-CAPTURE-MVP.md#18-cierre-de-jornada--cp-web-020-2026-12-11). Formulario webhook Sandbox inspeccionado, Message received previsto, Advanced v2 y secreto disponibles; no creado. Cuenta Cloudflare existente abierta, Compute → Workers & Pages pendiente, plan Free por verificar. WEB-019-SB READY para preparación, ejecución condicionada; WEB-019/020/021 BLOCKED. Preservar recursos previos y YCloud; sin despliegue, código ni publicación.
+
+**CP-WEB-021:** [Receptor operativo y simplificación propuesta](WEB-019-WHATSAPP-CAPTURE-MVP.md#19-receptor-operativo-y-alcance-mínimo--cp-web-021-2026-12-12). Free confirmado, Worker desplegado, 17 fixtures y 7 HTTP PASS, webhook v2 activo, texto real PASS. Código archivado en rama experimental ec7dc58 sin merge. Próximo: una selección real de botón y lista, comprobar entrega y logs; no ampliar infraestructura. WEB-019-SB IN_PROGRESS; WEB-019/020/021 BLOCKED. No cambios comerciales.
