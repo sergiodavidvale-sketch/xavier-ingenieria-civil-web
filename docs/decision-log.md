@@ -98,3 +98,9 @@ El usuario seleccionó el descriptor Ingeniería Civil y el concepto de precisi�
 ## DEC-WEB-012 — Secuencia de prueba con un solo equipo (2026-12-11)
 
 **APPROVED:** usuario determina que las pruebas iniciales de WEB-019 se realicen exclusivamente con su Samsung S23+ y la nueva línea dedicada FRACXA, manteniendo su WhatsApp personal separado. Posponer vinculación del equipo de Xavier; validar el segundo dispositivo antes de cierre definitivo G1. No elimina el requisito de handoff multiusuario ni autoriza migración de número, gasto, desarrollo completo o captación pública. La adquisición, activación y conexión inicial Free se registran como evidencia, no como aprobación de la WABA. [CP-WEB-016](product/WEB-019-WHATSAPP-CAPTURE-MVP.md).
+
+## DEC-WEB-013 — Incidente Coexistence y preservación de activos (2026-12-11)
+
+**APPROVED — alcance actual:** usuario autoriza correo de soporte y documentación de incidencia; conservar número, WhatsApp Business y conexión vigente. Correo enviado. No autorización para desconectar, migrar, crear otro portafolio/WABA, pagar, publicar CTA o desarrollar chatbot.
+
+**PROPOSED — recuperación condicionada:** verificar titularidad y permisos del portafolio, clase de revisión/restricción de Meta, elegibilidad, datos de registro y efectos de cualquier rebind. Para futuro onboarding, preferir Connect with Facebook bajo portafolio administrado por FRACXA, sujeto a confirmación de proveedor y autorización específica. QR probable y causa de 131031 no confirmados; no atribuir causalidad. Si revisión activa, conservar conexión y seguir instrucciones; evaluar rebind solo después de esclarecer restricciones, respaldo, acceso y continuidad. No avanzar G1 a webhook antes de validar entrega API y acceso administrativo. [CP-WEB-017](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#15-handoff-vigente--cp-web-017-2026-12-11). DEC-WEB-011/012 y límites del canal Forms permanecen vigentes.

@@ -74,3 +74,7 @@ Nueva línea de trabajo: [WhatsApp Contact & Lead Capture MVP](product/WEB-019-W
 ## Estado vigente del subproyecto WhatsApp — CP-WEB-016
 
 WEB-019 IN_PROGRESS: línea exclusiva activada y registrada en WhatsApp Business del S23+ del administrador; YCloud Free y número Connected observados, WABA Pending. [Handoff vigente](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#14-handoff-vigente--cp-web-016-2026-12-11). Próximo paso: prueba manual de ida/vuelta y sincronización; luego API/webhook firmado y echo humano. Vinculación del segundo teléfono diferida por DEC-WEB-012; G1 no cerrado. WEB-020/021 BLOCKED. No cambios a código, Google ni publicación v0.3. No repetir adquisición o registro salvo defecto.
+
+## Estado vigente del subproyecto WhatsApp — CP-WEB-017 (sustituye CP-WEB-016)
+
+WEB-019 **BLOCKED**: Coexistence manual y sincronización PASS, GET API autenticado y POST accepted PASS, entrega FAIL 131031. WABA Pending, empresa unverified, acceso administrativo al portafolio no acreditado. Correo a soporte enviado, ticket/respuesta no confirmados. [Handoff vigente y recuperación](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#15-handoff-vigente--cp-web-017-2026-12-11). Método QR probable, no causa demostrada. Próximo paso: revisar respuesta de YCloud, aclarar restricción y acceso, y preservar conexión; no rebind ni nueva cuenta sin autorización. WEB-020/021 BLOCKED, G1 NO-GO temporal. Segundo equipo diferido; webhook, Worker/D1 y bot no implementados. Preview v0.3 y flujo Forms sin cambios; CP-WEB-014 sigue vigente.

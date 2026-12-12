@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 1.1 | 2026-12-11 | **CP-WEB-016 — incorporación inicial de YCloud / G1 abierto**
+**Versión del plan:** 1.2 | 2026-12-11 | **CP-WEB-017 — pruebas manuales/API e incidencia 131031 / G1 bloqueado**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisión:** DEC-WEB-011 y ajuste de secuencia DEC-WEB-012. WEB-019 IN_PROGRESS: línea activada, WhatsApp Business registrado y número Connected en YCloud Free; WABA Pending. WEB-020/021 BLOCKED. Sin API, webhook, backend ni publicación del nuevo canal probados.
+**Decisiones:** DEC-WEB-011/012 y control de recuperación DEC-WEB-013. WEB-019 BLOCKED: mensajería manual y sincronización PASS; autenticación API y aceptación de solicitud PASS, entrega API FAIL (131031). WABA Pending, empresa unverified, acceso administrativo sin confirmar. WEB-020/021 BLOCKED. Webhook, backend y publicación del nuevo canal NOT_RUN. Ver §15; no repetir pruebas superadas sin motivo.
 
 ## 1. Propósito y alcance
 
@@ -96,9 +96,9 @@ Proteger celdas contra inyección de fórmulas; escrituras autenticadas, idempot
 
 ## 7. Plan de ejecución y puertas de aceptación
 
-### WEB-019 — Prueba de viabilidad (IN_PROGRESS)
+### WEB-019 — Prueba de viabilidad (BLOCKED — CP-WEB-017)
 
-**No desarrollar chatbot completo antes de G1.**
+**No desarrollar chatbot completo antes de G1.** En CP-WEB-017 la prueba de entrega API falló; antes de avanzar al webhook o contratar infraestructura, aplicar la secuencia de recuperación de §15.
 
 1. Verificar eSIM de prepago con número mexicano, llamadas/SMS, compatibilidad/desbloqueo del equipo, titularidad y vigencia. Usuario compra y controla la línea; no comprar ni registrar por él. Mantener su cuenta personal independiente.
 2. Configurar WhatsApp Business con perfil aprobado. Por DEC-WEB-012, probar primero únicamente con el S23+ principal; vinculación y prueba del segundo teléfono se posponen hasta después de las primeras pruebas de API, antes del cierre definitivo G1. WhatsApp Web es opcional para esta prueba inicial. Verificar límites y restricciones de dispositivos; no garantizar compatibilidad de cliente Windows nativo.
@@ -126,8 +126,8 @@ Actualizar aviso integral antes de publicación: canal, proveedores, fines, cate
 
 | ID | Control | Gate | Estado inicial |
 |---|---|---|---|
-| WA-Q01 | Coexistence activa, propiedad del número, Free y costo efectivo | G1 | PARCIAL — Free y Connected observados, WABA Pending; funcionamiento, titularidad y costo efectivo pendientes |
-| WA-Q02 | Mensaje entrante firmado y respuesta API visible/entregada | G1 | NOT_RUN |
+| WA-Q01 | Coexistence activa, propiedad del número, Free y costo efectivo | G1 | PARCIAL — app/sincronización manual PASS, Free observado; WABA Pending, titularidad/acceso, elegibilidad y costo efectivo pendientes |
+| WA-Q02 | Mensaje entrante firmado y respuesta API visible/entregada | G1 | FAIL parcial del flujo: GET autenticado y POST accepted PASS; entrega FAIL 131031; webhook firmado y espejo API en app NOT_RUN/no acreditado |
 | WA-Q03 | Echo humano desde equipo principal y vinculado, pausa sin interferencia | G1/G2 | NOT_RUN |
 | WA-Q04 | Firma incorrecta, timestamp/replay, número no autorizado y evento duplicado | G1/G2 | NOT_RUN |
 | WA-Q05 | Tres preguntas, todas las opciones, texto libre y asesor inmediato | G2 | NOT_RUN |
@@ -192,6 +192,8 @@ Al terminar cada incremento registrar fecha, rama/PR/commit, fuentes, pruebas, p
 
 ## 14. Handoff vigente — CP-WEB-016 (2026-12-11)
 
+> Histórico: sustituido por §15 (CP-WEB-017). Se conserva el encabezado para no romper referencias existentes.
+
 ### Evidencia de incorporación (hora local Monterrey)
 
 | Control | Estado | Fuente / límite |
@@ -215,3 +217,50 @@ Al terminar cada incremento registrar fecha, rama/PR/commit, fuentes, pruebas, p
 **Estado de recursos:** Telcel, WhatsApp Business y cuenta YCloud Free preparados por el usuario; número visible como Connected. Coexistence operativa aún no verificada. Cloudflare Workers/D1 continúan como candidatos, sin recursos creados por el asistente. No se ha registrado cambio de suscripción, recarga de proveedor, envío automático, ni apertura pública. Preview v0.3 y CP-WEB-014 permanecen intactos.
 
 **QA:** WA-Q01 parcial, WA-Q02–13 NOT_RUN; sin G1 PASS. Evidencias procedentes de capturas y declaración del usuario, no acceso directo al panel. Se preservan datos personales, número, ID WABA, ID de compañía, QR y credenciales fuera de Git público. Actualización exclusivamente documental, sin build, navegador ni git diff --check local; se revisa comparación remota y consistencia. Playbook global local inaccesible, aplicar AGENTS.md y WORKFLOW.md. No desplegar ni contratar servicios desde este checkpoint.
+
+## 15. Handoff vigente — CP-WEB-017 (2026-12-11)
+
+**Base:** fc0903a, rama canónica agent/initial-mvp. Fecha local Monterrey. WEB-019 BLOCKED por incidente WA-INC-001; G1 NO-GO temporal, no rechazo definitivo de la arquitectura. WEB-020/021 BLOCKED. Preview v0.3 y circuito Forms sin cambios.
+
+### 15.1 Evidencia sanitizada y cronología
+
+| Control | Resultado | Evidencia / límites |
+|---|---|---|
+| Manual: cliente controlado → app y respuesta app → cliente | PASS | Capturas de WhatsApp personal/Business y conversación YCloud; número dedicado operativo en teléfono principal. |
+| Sincronización YCloud | PASS manual | Inbox inicialmente vacío por filtro Assigned to me; All mostró entrada y respuesta manual. No prueba webhook ni echo programático. |
+| API Keys / Free | PASS acceso visual | Panel Developers muestra clave predeterminada y creación de una clave dedicada TEST. Ningún valor, captura o identificador en Git. |
+| Autenticación y consulta | PASS | PowerShell 5.1, GET /v2/whatsapp/phoneNumbers con X-API-Key; respuesta con status CONNECTED, codeVerificationStatus NOT_VERIFIED, qualityRating UNKNOWN y nombre mostrado con errata. No inferir aprobación de Meta de CONNECTED. |
+| Validaciones locales de destinatario | PASS guardas / dos intentos sin petición | Primero número comercial sin prefijo, luego personal sin +52; ambas ejecuciones se detuvieron antes del POST. No atribuir estos intentos a Meta. |
+| Envío controlado API | PASS aceptación / FAIL entrega | POST /v2/whatsapp/messages/sendDirectly (texto, contacto de control); PowerShell devolvió accepted, sin error inmediato. YCloud Inbox registró etiqueta API y alerta roja; detalle 131031: Business account has been locked. La captura del cliente no acredita recepción. No repetir el envío hasta aclarar bloqueo. No hay evidencia de cargo ni comprobación de facturación. |
+| Estado empresarial | PENDIENTE | YCloud: WABA Pending, número Connected, empresa unverified; indicador de Owned by BM confirma falta de verificación, no causa del bloqueo. |
+| Acceso Meta | NO ACREDITADO | Business Support Home no muestra el portafolio FRACXA en la sesión probada; configuración general, Verify on Meta y enlace directo por BM ID no dieron acceso. Aparece otro activo ajeno al proyecto, no modificado. No concluir que el portafolio no existe ni quién es titular. |
+| App Business Platform | PASS vínculo visual | YCloud figura como aplicación de socio conectada; Añadir empresa no disponible según usuario. La app indica abrirla al menos cada 14 días para conservar conexión. El mensaje inicial de Meta con Connect no prueba un paso pendiente. |
+| Soporte | SENT, no ticket confirmado | Correo autorizado por usuario y enviado desde Gmail al contacto oficial de YCloud; asunto Coexistence QR onboarding — Business Portfolio access and error 131031. Solicita revisar restricción, titularidad/permisos y recuperación preservando número y app. Gmail devolvió SENT; no confirma recepción, caso asignado ni respuesta. Conservar hilo e identificadores en correo privado. |
+| Webhook, eco manual por evento, firma, dedup, segundo dispositivo, costo y recuperación | NOT_RUN / DEFERRED | No Worker/D1, endpoint, bot ni cambios Google; segundo teléfono pospuesto por DEC-WEB-012. |
+
+### 15.2 Incidente WA-INC-001 — hechos e hipótesis
+
+**Hecho:** fallo de entrega 131031 después de accepted. El FAQ de YCloud documenta que los controles de riesgo de Meta pueden producir este error incluso con la app operativa, y que YCloud no puede levantar la restricción de Meta. **No hay diagnóstico causal confirmado.** Pending puede corresponder a revisión empresarial, WABA o registro del número; unverified y NOT_VERIFIED son observaciones distintas, no equivalen por sí solos a bloqueo permanente.
+
+**Hipótesis:** usuario recuerda haber usado QR, pero no lo confirma de manera inequívoca. Ambos métodos oficiales usan QR de autorización; la diferencia es iniciar sesión en Facebook y seleccionar/crear un portafolio. La vía directa QR podría explicar la falta de acceso administrativo, no demuestra que causó 131031. La línea de reciente alta, revisión de seguridad, datos empresariales/nombre y permisos son factores a aclarar. No imponer un plazo universal de siete días, simular actividad o asumir que verificación, plan de pago, saldo o cambio de proveedor levantan el bloqueo.
+
+**Lección del proceso:** antes de incorporar un canal empresarial, comprobar titularidad y acceso administrativo, método de onboarding, requisitos de elegibilidad, denominación legal y sitio web, y estrategia de recuperación. El asistente no priorizó esta comprobación antes de guiar el registro; el onboarding QR está soportado, no se prueba que haya sido un error causal. Para una futura incorporación, preferir Connect with Facebook bajo control directo de FRACXA si las condiciones y el proveedor lo permiten. No presentar esta preferencia como migración aprobada. No declarar concluida formalización legal ni enviar documentos sin comprobar fuente corporativa privada y requisitos.
+
+### 15.3 Recuperación controlada — próximo paso único
+
+1. Consultar respuesta del correo de soporte ya enviado; si no se obtiene atención, utilizar el canal privado de tickets oficial y conservar trazabilidad. Solicitar identificación del tipo de Pending/restricción, método de onboarding, titularidad/acceso al portafolio existente y ruta de reparación que mantenga número y aplicación. No volver a enviar el mismo mensaje API ni repetir enlaces de acceso ya probados por defecto.
+2. Si Meta confirma revisión o restricción activa, mantener conexión y seguir sus instrucciones; el proveedor no puede desbloquearla directamente. Verificar estado y acceso con evidencia antes de cerrar incidencia.
+3. Si el proveedor indica que la cuenta está habilitada para nueva vinculación y no existe revisión/restricción que deba resolverse primero, preparar plan específico de rebind: respaldo recuperable de chats, acceso a verificación del número, permisos empresariales, nombre legal y web válida, impacto en WABA, plantillas/historial, crédito, API key y continuidad de ambos WhatsApp del teléfono. La guía describe desconexión, transferencia temporal entre apps y nuevo registro; puede afectar al WhatsApp personal y al acceso API. No garantizar conservación de activos ni historial. Solicitar autorización expresa del usuario antes de cualquier desconexión, migración, creación de portafolio o gasto; no ejecutarlo como solución por defecto.
+4. Una vez aclarada la restricción y autorizado el paso concreto, validar estado de cuenta y realizar una sola respuesta de texto a interacción entrante nueva de contacto controlado dentro de ventana de servicio. Registrar accepted por separado de delivered y de aparición en ambas apps; verificar facturación y sincronización. Sin entrega efectiva y control administrativo acreditado no avanzar al webhook.
+5. Retomar G1: webhook HTTPS mínimo firmado y filtrado, echo humano, pruebas negativas/dedup, costos, titularidad, recuperación y segundo dispositivo cuando usuario indique. G1 solo PASS con criterios completos; no iniciar motor de reglas, integración Google o CTA público mientras falten.
+
+**Preservación:** mantener eSIM, app y socio conectado; atención manual controlada continúa disponible según última prueba. No crear otra WABA/portafolio, desconectar, cambiar nombre, reconfigurar cuenta ajena, recargar, contratar plan, desplegar bot o publicar CTA sin decisión y revisión. No guardar números, IDs de Meta/YCloud/Gmail, correos personales, claves ni capturas en este repositorio público.
+
+### 15.4 Fuentes verificadas en este checkpoint
+
+- [YCloud: Onboard WhatsApp business app](https://docs.ycloud.com/en/documentation/channels/whatsapp-accounts-management/coexistence/onboard-whatsapp-business-app): métodos y requisitos de verificación; ambos conservan número en app durante incorporación normal.
+- [YCloud: Coexistence FAQ](https://docs.ycloud.com/en/documentation/channels/whatsapp-accounts-management/coexistence/coexistence-faq): distinguir Pending, 131031, revisión activa y ventana de servicio.
+- [YCloud: Rebind a coexistence account](https://docs.ycloud.com/en/documentation/channels/whatsapp-accounts-management/coexistence/coexistence-accounts-migration): recuperación alternativa condicionada; interrupción API, respaldo, verificación, acceso y sitio web.
+- [YCloud: contacto publicado](https://www.ycloud.com/resources/en): correo oficial de contacto (no acredita creación de ticket técnico).
+
+Fuentes de proveedor no son diagnóstico de esta cuenta. Evidencias de pruebas proceden de capturas/salida de PowerShell aportadas por usuario; soporte SENT procede de resultado Gmail. Sin acceso directo a Meta/YCloud ni terminal local. QA WA-Q01 PARCIAL, WA-Q02 FAIL parcial, WA-Q03–13 NOT_RUN (segundo dispositivo diferido). Sin G1 PASS. Cambio documental solamente; sin npm/build/navegador ni git diff --check local, playbooks globales locales no accesibles. Aplicar AGENTS.md y WORKFLOW.md; verificar comparación remota, referencias y privacidad. No redeploy intencional.

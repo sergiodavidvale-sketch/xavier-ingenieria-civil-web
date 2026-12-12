@@ -41,4 +41,6 @@ P1 cerrado; Preview v0.3 desplegada y CTA verificado. [Lead Capture MVP v0.4](WE
 
 **CP-WEB-015:** nuevo subproyecto WhatsApp, planificación aprobada. Recuperar su plan maestro y WEB-019; no crear código del chatbot hasta G1. Mantener los gates de CP-WEB-014 y la versión pública v0.3.
 
-**CP-WEB-016 vigente:** WEB-019 en ejecución, eSIM y WhatsApp Business preparados, número Connected en YCloud Free, WABA Pending. Consultar [handoff vigente](WEB-019-WHATSAPP-CAPTURE-MVP.md#14-handoff-vigente--cp-web-016-2026-12-11). Próximo: prueba manual y sincronización; segundo teléfono pospuesto, sin G1 PASS.
+**CP-WEB-016 histórico (sustituido por CP-WEB-017):** WEB-019 en ejecución, eSIM y WhatsApp Business preparados, número Connected en YCloud Free, WABA Pending. Consultar [handoff vigente](WEB-019-WHATSAPP-CAPTURE-MVP.md#14-handoff-vigente--cp-web-016-2026-12-11). Próximo: prueba manual y sincronización; segundo teléfono pospuesto, sin G1 PASS.
+
+**CP-WEB-017 vigente:** WEB-019 BLOCKED: manual/sync y autenticación API PASS; entrega API FAIL 131031, acceso a Meta no acreditado. Correo soporte SENT, respuesta pendiente de comprobar. [Handoff vigente](WEB-019-WHATSAPP-CAPTURE-MVP.md#15-handoff-vigente--cp-web-017-2026-12-11). Conservar vínculo y número; no rebind, webhook ni chatbot hasta resolver controles. WEB-020/021 BLOCKED; Preview v0.3 permanece publicada.

@@ -23,7 +23,7 @@
 | WEB-017 | P7 | Go/no-go Production v1.0: aprobación, dominio/TLS, contacto real, aviso, seguridad, pruebas y rollback; publicación y smoke test | 009,012,016 | PROPOSED |
 | WEB-018 | P7 | Operación: responsables de contenido, prospectos, soporte y mantenimiento; revisión de métricas y backups | 017 | PROPOSED |
 
-| WEB-019 | P4/P5 piloto WhatsApp | [Prueba de viabilidad YCloud + Coexistence](WEB-019-WHATSAPP-CAPTURE-MVP.md): número, API/webhook firmado, eco humano, costos y continuidad (G1) | CP-WEB-014, aprobación de recursos TEST | IN_PROGRESS — eSIM y app activadas, YCloud Free, número Connected; G1 abierto |
+| WEB-019 | P4/P5 piloto WhatsApp | [Prueba de viabilidad YCloud + Coexistence](WEB-019-WHATSAPP-CAPTURE-MVP.md): número, API/webhook firmado, eco humano, costos y continuidad (G1) | CP-WEB-014, aprobación de recursos TEST | BLOCKED — WA-INC-001: manual/sync y auth API PASS, entrega FAIL 131031; soporte enviado, G1 NO-GO temporal |
 | WEB-020 | P4/P5 piloto WhatsApp | Chatbot propio de reglas y registro Sheets/Gmail; QA E2E, regresión y recuperación (G2) | 019 G1 PASS | BLOCKED |
 | WEB-021 | P5 piloto WhatsApp | CTA y aviso, seguridad, aceptación visual, build/deploy y operación autorizada Preview v0.4 (G3) | 020 G2 PASS, 012/013, aprobación expresa | BLOCKED |
 
@@ -44,3 +44,5 @@ P1 cerrado; demo v0.2 desplegada (CP-WEB-009/010). Excepción aprobada DEC-WEB-0
 **CP-WEB-015 / DEC-WEB-011:** se abre subproyecto [WhatsApp Contact & Lead Capture MVP](WEB-019-WHATSAPP-CAPTURE-MVP.md), sin cambiar prioridades P2/P3 ni cerrar gates del formulario. WEB-019 es la única tarea nueva habilitada para preparación; G1 debe acreditar Coexistence antes del chatbot completo. No activar servicios ni gastar sin aprobación.
 
 **CP-WEB-016 / DEC-WEB-012:** WEB-019 en ejecución. Número conectado en YCloud Free (WABA Pending); siguiente prueba manual bidireccional y sincronización, después API/webhook. Segundo dispositivo pospuesto por el usuario, necesario antes del cierre definitivo de G1. WEB-020/021 BLOCKED; no cambio de alcance ni de publicación.
+
+**CP-WEB-017 / DEC-WEB-013:** [evidencia y recuperación](WEB-019-WHATSAPP-CAPTURE-MVP.md#15-handoff-vigente--cp-web-017-2026-12-11). WEB-019 BLOCKED por 131031 y acceso administrativo sin acreditar. Correo soporte SENT, ticket/respuesta no confirmados. No desconectar, crear otros activos, repetir envío ni iniciar webhook hasta aclarar restricción y acceso. WEB-020/021 BLOCKED; segundo dispositivo sigue diferido; Preview v0.3 y Forms intactos.
