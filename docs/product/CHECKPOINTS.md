@@ -230,3 +230,11 @@ El plazo general de conservación y el procedimiento ARCO están redactados para
 | Bienvenida automática | El usuario confirmó la bienvenida al primer contacto en esta revisión, posterior a CP-WEB-030. |
 
 Las cinco comprobaciones son confirmaciones del usuario. La prueba local de interfaz está registrada en CP-WEB-031. No se repitieron envíos ni se verificó el funcionamiento de la API. Google Forms conserva la captación principal y WhatsApp la atención secundaria. Cambios exclusivamente documentales, pendientes de aprobación.
+
+## CP-WEB-033 — Aviso integral v1.1 listo para aprobación
+
+Candidata consolidada desde CP-WEB-032. El texto íntegro se conserva en el archivo privado local `aviso-integral-v1.1.local`, excluido de Git. Google Forms conserva la captación principal y el folio de solicitud. Para WhatsApp se describen la atención humana, los datos tratados y la participación de Meta y Kapso. El aviso conserva los apartados de conservación, derechos ARCO y cambios al aviso de la v1.0.
+
+Se cotejó el texto íntegro de la candidata con el valor que carga Vite. La v1.1 incluye su versión en la primera línea para presentarla en el mismo lugar que la etiqueta anterior. El portal sigue identificando como v1.0 el aviso anterior sin esa línea. La evidencia funcional sigue en CP-WEB-031/032. No se repitieron pruebas del canal.
+
+Pendiente de aprobación del responsable: texto íntegro, aplicación a chats de la conservación y del procedimiento ARCO, y capacidad de atención. Para publicar esta candidata, la configuración de Pages deberá recibir el texto aprobado completo, incluida su primera línea. La publicación requiere autorización expresa.

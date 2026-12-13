@@ -442,7 +442,7 @@ function App() {
           <summary id="aviso-de-privacidad"><h2>Aviso de privacidad integral</h2></summary>
           {__NOTICE_TEXT__ ? (
             <>
-              <p>Versión 1.0 · Aprobada por el responsable</p>
+              {!__NOTICE_TEXT__.startsWith('Versión ') && <p>Versión 1.0 · Aprobada por el responsable</p>}
               {__NOTICE_TEXT__.split(/\n\s*\n/).map((block) => block.startsWith('## ')
                 ? <h3 key={block}>{block.slice(3)}</h3>
                 : <p key={block}>{block}</p>)}
