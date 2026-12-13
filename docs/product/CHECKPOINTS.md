@@ -242,3 +242,9 @@ Pendiente de aprobación del responsable: texto íntegro, aplicación a chats de
 ## CP-WEB-034 — Aprobación de WEB-021-NATIVE y del aviso v1.1
 
 El responsable aprobó el aviso integral v1.1 y confirmó la conservación, el ejercicio de derechos ARCO en los chats y la capacidad de atención humana. Autorizó push, fusión y despliegue de WEB-021-NATIVE. El botón de WhatsApp acompaña al formulario principal. El resultado del despliegue y la comprobación pública se registran en el PR de esta entrega.
+
+## CP-WEB-035 — Identidad visual del botón de WhatsApp
+
+Sobre CP-WEB-034 (`8304d90`), el botón secundario incorpora el símbolo de WhatsApp en SVG decorativo a la izquierda. El texto, el icono y el borde usan #25D366 sobre fondo transparente. Al pasar el cursor, el borde se refuerza hacia dentro.
+
+Chrome, comparación con la versión pública anterior a esta entrega: a 390 px el botón mide 335 × 50 px y a 1440 px mide 191,08 × 50 px. En ambos casos conserva ancho, altura, posición horizontal y tipografía. Contraste de 6,86:1 en reposo y hover. Google Forms conserva su posición, dimensiones y destino. Pasaron `npm run check` y `git diff --check`. El resultado del despliegue y su comprobación pública se registran en el PR de CP-WEB-035.
