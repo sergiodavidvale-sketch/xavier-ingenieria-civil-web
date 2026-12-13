@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 2.3 | 2026-12-12 | **CP-WEB-028 — alcance mínimo del Plan A**
+**Versión del plan:** 2.4 | 2026-12-12 | **CP-WEB-029 — configuración nativa mínima**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisiones vigentes:** DEC-WEB-011/012/014/015 (complemento CP-WEB-028). Plan A: WhatsApp Business nativo mínimo + Kapso API como principal plataforma de integración y automatización. WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por Kapso); G1 NO-GO temporal. Según última evidencia CP-WEB-027, solicitud interna abierta, caso Meta Direct Support no presentado, causa/remedio pendientes; no se consultó correo nuevamente en este checkpoint. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED, WEB-020/021 BLOCKED. Forms/Sheets/Gmail y Preview v0.3 intactos. [§26](#26-alcance-mínimo-del-plan-a--cp-web-028-2026-12-12) precisa el alcance vigente; §25 preserva soporte y estrategia. Sin altas, pagos ni cambios comerciales sin aprobación.
+**Decisiones vigentes:** DEC-WEB-011/012/014/015. Plan A / DEC-WEB-015 y CP-WEB-028 sin cambio de alcance. Usuario confirma logo, descripción y bienvenida guardados en app empresarial; perfil mínimo parcialmente configurado, funcionamiento NOT_RUN. WEB-019 BLOCKED / WA-INC-004 OPEN, 131031 confirmado; G1 NO-GO temporal. Hilo Kapso releído, última respuesta 18:27:21 Monterrey del 12/12: evidencia suficiente, escalamiento interno abierto, caso Meta Direct Support aún no presentado según ese correo. No repetir pruebas/envíos ni alterar vinculación, nombre o facturación mientras se investiga. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED, WEB-020/021 BLOCKED. Segundo dispositivo y CTA diferidos según gates. Forms/Sheets/Gmail y Preview v0.3 intactos. [§27](#27-configuración-nativa-mínima--cp-web-029-2026-12-12) es el estado actual; §26 conserva alcance aprobado y §25 soporte.
 
 ## 1. Propósito y alcance
 
@@ -784,3 +784,22 @@ WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por Kapso); G1 NO-GO tempor
 ### 26.3 Registro y verificación
 
 Base 98a9a19, rama canónica agent/initial-mvp, sin PR abierto al consultar. Sandbox ec7dc58 y último deployment Preview v0.3 328ad50 / Actions 48429461847 SUCCESS preservados. Actualización exclusivamente Markdown [skip ci], sin código, configuración, nuevos correos, pagos ni despliegue. Revisión remota de consistencia, enlaces internos, diff y privacidad; playbooks globales y terminal local inaccesibles, npm/build/browser/git diff --check local NOT_RUN. No publicar identificadores de soporte ni datos privados.
+
+## 27. Configuración nativa mínima — CP-WEB-029 (2026-12-12)
+
+Plan A / DEC-WEB-015 y CP-WEB-028 sin cambio de alcance. Usuario confirma logo, descripción y bienvenida guardados en app empresarial; perfil mínimo parcialmente configurado, funcionamiento NOT_RUN. WEB-019 BLOCKED / WA-INC-004 OPEN, 131031 confirmado; G1 NO-GO temporal. Hilo Kapso releído, última respuesta 18:27:21 Monterrey del 12/12: evidencia suficiente, escalamiento interno abierto, caso Meta Direct Support aún no presentado según ese correo. No repetir pruebas/envíos ni alterar vinculación, nombre o facturación mientras se investiga. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED, WEB-020/021 BLOCKED. Segundo dispositivo y CTA diferidos según gates. Forms/Sheets/Gmail y Preview v0.3 intactos.
+
+### 27.1 Evidencias y configuración
+
+- Captura del perfil antes del ajuste: nombre con errata 'Fracxa Ingeniera Civil', categoría Empresa de construcción, ubicación Monterrey N.L. México, horario 24 horas, descripción anterior, sin logo ni enlace web. Nombre visible pendiente de Meta; no cambiar para experimentar. Horario no revisado; no asumir disponibilidad efectiva 24/7. Categoría y ubicación conservadas.
+- Usuario confirma carga del logotipo de perfil; se preparó una adaptación cuadrada/circular inspirada en la identidad del portal, con símbolo y nombre debajo, mediante generación de imagen. No confundir la variante generada con el SVG exacto BrandMark de Preview v0.3 (328ad50, src/App.tsx). También se había preparado una versión de isotipo a partir de trazados originales. No se acredita cuál archivo exacto quedó cargado ni se archiva un binario nuevo en Git; falta captura posterior si se requiere identidad exacta. Sin cambio de marca del portal.
+- Usuario confirma actualización de descripción propuesta: 'Proyectos de ingeniería civil, supervisión y construcción de infraestructura industrial, comercial y residencial.' No se ha verificado por captura posterior.
+- Captura de mensaje de bienvenida muestra interruptor activo, destinatarios Enviar a todos y texto: '¡Bienvenido a FRACXA Ingeniería Civil! Gracias por contactarnos. Ofrecemos servicios de proyectos de ingeniería, supervisión y construcción. Cuéntanos brevemente qué necesitas y nuestro equipo te atenderá.' Usuario confirma Guardar. Configuración observada + guardado reportado; no se ha probado entrega. App indica primer contacto o 14 días sin actividad y conexión activa a internet.
+- No configurar catálogo, etiquetas, respuestas rápidas, ausencia, portada, username, Meta One, Instagram ni enlace web por este paso. No modificar nombre ni desconectar Kapso. Sin comprobación directa del estado de los paneles en este turno; conservar activos.
+- Antes de retomar bot, revisar bienvenida nativa y asegurar una sola respuesta automática por evento según CP-WEB-028. Activación de bienvenida nativa reportada no autoriza captación pública ni supone funcionamiento de API.
+
+### 27.2 Siguiente paso
+
+Conservar configuración actual y resolver WA-INC-004 con soporte; no repetir pruebas mientras evidencia suficiente. Tras remedio y autorización, validar entrega real de respuesta API y conversación manual bidireccional, observar bienvenida en contacto de control si procede, eco y no duplicidad; segundo dispositivo conforme DEC-WEB-012 antes de cierre G1, CTA tras WEB-020/G2, WEB-012/013 y aprobación WEB-021/G3. No desarrollar CRM, no comprar servicios. B/C como contingencias sin activar. Sin fecha de corte aprobada.
+
+Base 72da967, rama agent/initial-mvp, sin PR abierto; rama Sandbox ec7dc58 y última publicación 328ad50 / Actions 48429461847 SUCCESS verificadas. Solo Markdown [skip ci]; cambios móviles ejecutados por usuario, no agente. Sin código, pagos, correo nuevo, cambios de paneles o despliegue por esta actualización. Revisión remota documental/diff/privacidad; sin terminal local ni playbooks globales, npm/build/browser/git diff --check local NOT_RUN. No publicar identificadores privados ni capturas.
