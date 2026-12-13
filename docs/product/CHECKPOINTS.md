@@ -238,3 +238,7 @@ Candidata consolidada desde CP-WEB-032. El texto íntegro se conserva en el arch
 Se cotejó el texto íntegro de la candidata con el valor que carga Vite. La v1.1 incluye su versión en la primera línea para presentarla en el mismo lugar que la etiqueta anterior. El portal sigue identificando como v1.0 el aviso anterior sin esa línea. La evidencia funcional sigue en CP-WEB-031/032. No se repitieron pruebas del canal.
 
 Pendiente de aprobación del responsable: texto íntegro, aplicación a chats de la conservación y del procedimiento ARCO, y capacidad de atención. Para publicar esta candidata, la configuración de Pages deberá recibir el texto aprobado completo, incluida su primera línea. La publicación requiere autorización expresa.
+
+## CP-WEB-034 — Aprobación de WEB-021-NATIVE y del aviso v1.1
+
+El responsable aprobó el aviso integral v1.1 y confirmó la conservación, el ejercicio de derechos ARCO en los chats y la capacidad de atención humana. Autorizó push, fusión y despliegue de WEB-021-NATIVE. El botón de WhatsApp acompaña al formulario principal. El resultado del despliegue y la comprobación pública se registran en el PR de esta entrega.

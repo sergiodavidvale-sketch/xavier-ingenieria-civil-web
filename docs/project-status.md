@@ -138,3 +138,5 @@ Plan A / DEC-WEB-015 vigente. Usuario confirma actualización del mensaje prelle
 **CP-WEB-032.** Pendiente de aprobación el ajuste de tres apartados del aviso integral para atención por WhatsApp. Las cinco validaciones del canal nativo constan como confirmaciones del usuario. [Texto propuesto y evidencia](product/CHECKPOINTS.md#cp-web-032--cobertura-del-aviso-y-validaciones-del-canal-nativo).
 
 **CP-WEB-033.** Aviso integral v1.1 con Meta y Kapso listo para aprobación. [Candidata y condiciones de publicación](product/CHECKPOINTS.md#cp-web-033--aviso-integral-v11-listo-para-aprobación).
+
+**CP-WEB-034.** WEB-021-NATIVE y el aviso v1.1 aprobados para publicación por el responsable. [Registro de aprobación](product/CHECKPOINTS.md#cp-web-034--aprobación-de-web-021-native-y-del-aviso-v11).
