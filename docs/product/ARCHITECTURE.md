@@ -91,3 +91,11 @@ Arquitectura objetivo conceptual, no implementada:
 - CRM separado de proveedores/canales; no seleccionar D1, PostgreSQL u otro motor, ni desarrollar portal, migraciones o backend por este checkpoint. Definir modelo, permisos, privacidad, dedup, retención y recuperación en fase propia. Mantener A:P y Forms. La sincronización entrante/eco semiautomática durante bloqueo es solo hipótesis a validar y autorizar más adelante.
 
 [Plan maestro v2.2](WEB-019-WHATSAPP-CAPTURE-MVP.md#25-escalamiento-y-estrategia-de-integración-comercial--cp-web-027-2026-12-12).
+
+## Plan A mínimo — CP-WEB-028 / complemento DEC-WEB-015
+
+**APPROVED — alcance documental del Plan A:** WhatsApp Business nativo mínimo + Kapso API como principal plataforma de integración y automatización. El usuario prioriza API y descarta sobredimensionar la app. La aplicación es canal de atención humana y continuidad incluso cuando la API funcione; no es un segundo CRM ni motor conversacional paralelo. Complementa DEC-WEB-015 sin autorizar configuración, pruebas, pagos, publicación o desarrollo de CRM.
+
+Nativo mínimo: verificar ida/vuelta manual, perfil (nombre/logotipo/descripción aprobados, solo completar faltantes), bienvenida básica sin conflicto con bot, segundo dispositivo Xavier según DEC-WEB-012 después de primeras pruebas API y antes de G1 definitivo, CTA web en WEB-021/G3; ausencia opcional, catálogo fuera del MVP, biblioteca de respuestas rápidas y etiquetas diferidas. Captura estructurada, bot de reglas, integración de mensajes, clientes/oportunidades y futura base/CRM corresponden a Kapso + integración propia, sujetas a gates y validación; no construir CRM ahora.
+
+Mantener interfaces separadas: nativo = atención/continuidad, API/webhooks Kapso + adaptador propio = integración/automatización; Sheets/Gmail siguen base y notificación actuales, CRM futuro independiente. Evitar bienvenida duplicada. Plan B conserva solo mínimos aplicables y registro manual; C Forms/correo. No nuevo recurso ni publicación. [Plan maestro v2.3](WEB-019-WHATSAPP-CAPTURE-MVP.md#26-alcance-mínimo-del-plan-a--cp-web-028-2026-12-12).

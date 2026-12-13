@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 2.2 | 2026-12-12 | **CP-WEB-027 — escalamiento y estrategia de integración comercial**
+**Versión del plan:** 2.3 | 2026-12-12 | **CP-WEB-028 — alcance mínimo del Plan A**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisiones vigentes:** DEC-WEB-011/012/014/015. WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por registro Kapso); G1 NO-GO temporal. Incorporación y recepción Inbox PASS; entrega saliente FAIL. Solicitud interna de escalamiento abierta; caso Meta Direct Support aún no presentado según última respuesta. Causa y remedio pendientes. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED, WEB-020/021 BLOCKED. DEC-WEB-015: intentar recuperar API Kapso como integración preferente con futuro CRM independiente; contingencia WhatsApp Business nativo y registro manual, condicionada a prueba y autorización. Forms/Sheets/Gmail intactos. No construir CRM ni publicar todavía. [§25](#25-escalamiento-y-estrategia-de-integración-comercial--cp-web-027-2026-12-12) es la ruta vigente; §20–24 históricos. Sin altas, pagos ni cambios comerciales sin aprobación.
+**Decisiones vigentes:** DEC-WEB-011/012/014/015 (complemento CP-WEB-028). Plan A: WhatsApp Business nativo mínimo + Kapso API como principal plataforma de integración y automatización. WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por Kapso); G1 NO-GO temporal. Según última evidencia CP-WEB-027, solicitud interna abierta, caso Meta Direct Support no presentado, causa/remedio pendientes; no se consultó correo nuevamente en este checkpoint. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED, WEB-020/021 BLOCKED. Forms/Sheets/Gmail y Preview v0.3 intactos. [§26](#26-alcance-mínimo-del-plan-a--cp-web-028-2026-12-12) precisa el alcance vigente; §25 preserva soporte y estrategia. Sin altas, pagos ni cambios comerciales sin aprobación.
 
 ## 1. Propósito y alcance
 
@@ -752,3 +752,35 @@ WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por registro Kapso); G1 NO-
 ### 25.5 Alcance documental y límites de verificación
 
 Rama canónica agent/initial-mvp, base 79c3bdc; sin PR abierto al consultar. Sandbox ec7dc58 y último deployment Preview v0.3 328ad50 / Actions 48429461847 SUCCESS conservados como referencias. Actualización solo Markdown [skip ci]; no código, configuración, API, infraestructura, pagos, correos ni despliegue en este turno. Verificación remota de documentos, consistencia, enlaces internos, alcance y privacidad; sin acceso a terminal local ni playbooks globales, npm/build/browser/git diff --check local NOT_RUN. Confirmación del error por correo de Kapso, no inspección independiente de registros crudos. No publicar evidencia privada.
+
+## 26. Alcance mínimo del Plan A — CP-WEB-028 (2026-12-12)
+
+**APPROVED — alcance documental del Plan A:** WhatsApp Business nativo mínimo + Kapso API como principal plataforma de integración y automatización. El usuario prioriza API y descarta sobredimensionar la app. La aplicación es canal de atención humana y continuidad incluso cuando la API funcione; no es un segundo CRM ni motor conversacional paralelo. Complementa DEC-WEB-015 sin autorizar configuración, pruebas, pagos, publicación o desarrollo de CRM.
+
+### 26.1 Alcance y criterios observables
+
+| Componente | Prioridad / límite | Aceptación y fase |
+|---|---|---|
+| Mensajería manual | Esencial | Una conversación sintética bidireccional entregada y confirmada en app y teléfono de control; no repetir pruebas mientras soporte solicita preservar conexión. Validar en secuencia G1 autorizada. |
+| Perfil empresarial | Esencial, sin rehacer lo existente | Revisar nombre, logotipo y descripción aprobados; completar solo faltantes. No alterar nombre pendiente de Meta como intento de desbloqueo. |
+| Bienvenida básica | Esencial como capacidad mínima | Un mensaje breve; antes de activarlo comprobar que no duplique o interfiera con automatización Kapso. Si interfiere, una sola capa emite bienvenida; no activar ambas. Texto y activación a revisar. |
+| Atención compartida | Esencial para cierre G1 | Vinculación oficial del equipo de Xavier y prueba de continuidad/eco; respetar DEC-WEB-012: primero equipo principal, segundo después de primeras pruebas API, antes del cierre definitivo. |
+| CTA WhatsApp web | Esencial para publicación | Un enlace oficial visible y validado, sin duplicar formulario; aprobar privacidad y WEB-012/013, G2/G3 según Plan A. No editar ni publicar ahora. |
+| Mensaje de ausencia | Opcional | Solo si necesidad operativa; sin duplicar mensajes API. |
+| Catálogo de servicios | Fuera del alcance | No crear catálogo. |
+| Biblioteca de respuestas rápidas y etiquetas | Diferidas | No diseñar clasificación comercial paralela ni cargar mensajes en masa. |
+| CRM, base relacional y portal | Fase futura | No construir ni elegir motor/proveedor por este MVP. |
+
+La distribución es deliberadamente mínima: app nativa para recepción, respuesta humana y contingencia; Kapso API/webhooks oficiales + integración propia para transporte, automatización determinista homologada con Forms, eco humano, registro estructurado, controles de entrega/dedup y eventual integración con CRM. Kapso no sustituye la base comercial ni garantiza el acceso a mensajes históricos. CRM futuro independiente de Meta, con permisos, privacidad y retención a definir. No añadir otro formulario, proveedor, servidor o servicio por este ajuste. Mantener Google Forms → Apps Script → Sheets/Gmail y A:P; no cambiar Q/R propuestos ni desplegar Worker empresarial.
+
+### 26.2 Secuencia y contingencia
+
+1. Consultar respuesta Kapso y confirmación del caso Meta, causa/remedio; no insistir con envíos, rebind o pago. Si existe solución, autorización específica y prueba real de entrega G1. Sin causa confirmada no hacer cambios como experimento.
+2. Tras autorización, revisar y completar solo mínimos de app en orden G1; conservar conexión Coexistence. Verificar compatibilidad bienvenida nativa/bot antes de activar automatización. Completar G1 previo a WEB-020 (G2); CTA y publicación WEB-021 (G3) con WEB-012/013 y aprobación expresa. No adelantar vinculación segundo equipo contraviniendo DEC-WEB-012.
+3. Plan B si A no viable y usuario decide activarlo: mismos mínimos nativos aplicables, sin API/bot, registro manual/Forms y atención humana solo si permitida y validada; no extender funciones. Plan C si app tampoco viable: Forms/correo. La salida B/C requiere decisión de operación/publicación, no desconectar Kapso por defecto. Sin fecha de corte aprobada.
+
+WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por Kapso); G1 NO-GO temporal. Según última evidencia CP-WEB-027, solicitud interna abierta, caso Meta Direct Support no presentado, causa/remedio pendientes; no se consultó correo nuevamente en este checkpoint. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED, WEB-020/021 BLOCKED. Forms/Sheets/Gmail y Preview v0.3 intactos. WA-Q01 PARCIAL, WA-Q02 FAIL parcial; API/webhook propio empresarial, WA-Q03/04/11, G2/G3 NOT_RUN. No reabrir Sandbox ni trasladar sus PASS a producción. Se preservan historial y evidencia §25, DEC-WEB-011/012/014/015 y demás gates. Este checkpoint precisa alcance, no modifica diagnóstico ni aprobación de implementación.
+
+### 26.3 Registro y verificación
+
+Base 98a9a19, rama canónica agent/initial-mvp, sin PR abierto al consultar. Sandbox ec7dc58 y último deployment Preview v0.3 328ad50 / Actions 48429461847 SUCCESS preservados. Actualización exclusivamente Markdown [skip ci], sin código, configuración, nuevos correos, pagos ni despliegue. Revisión remota de consistencia, enlaces internos, diff y privacidad; playbooks globales y terminal local inaccesibles, npm/build/browser/git diff --check local NOT_RUN. No publicar identificadores de soporte ni datos privados.
