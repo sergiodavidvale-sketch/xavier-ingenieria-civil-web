@@ -149,6 +149,6 @@ WEB-021-NATIVE DONE — CTA nativo y aviso integral v1.1 autorizados, publicados
 
 Hilo Kapso releído: última respuesta disponible del 12/12 a las 18:27:21 Monterrey confirma 131031 y evidencia suficiente; solicitud interna abierta, sin confirmación de presentación ni referencia de Meta Direct Support. No se ha confirmado causa o remedio; no repetir envíos API, rebind, cambios de nombre o facturación mientras se investiga. [PR #27 / CP-WEB-034](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/pull/27#issuecomment-7663845132) y [PR #28 / CP-WEB-035](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/pull/28#issuecomment-7663949499). [Plan maestro v2.6](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12). No más desarrollo hasta respuesta de soporte y autorización; caché observada, causa no comprobada, sin cambio técnico.
 
-## Revisión local de la paleta — 2026-12-13
+## Publicación de la paleta — CP-WEB-037
 
-WEB-037 en REVIEW sobre CP-WEB-036. La rama `agent/web-037-paleta-xava` contiene la candidata visual. La fusión y el despliegue requieren aprobación expresa. [Evidencia de CP-WEB-037](product/CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa).
+WEB-037 DONE. Con autorización del responsable, `agent/initial-mvp` integró el commit `37f40d8`. GitHub Pages lo publicó y se verificaron los doce fondos en el portal público. [Evidencia de CP-WEB-037](product/CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa).

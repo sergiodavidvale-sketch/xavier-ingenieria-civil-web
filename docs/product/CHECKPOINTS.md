@@ -259,10 +259,12 @@ Base 381dd0a; Sandbox ec7dc58 y publicación 381dd0a conservados. Solo Markdown 
 
 ## CP-WEB-037 — Paleta XAVA en FRACXA
 
-2026-12-13 · WEB-037 · REVIEW. Rama local `agent/web-037-paleta-xava`, desde CP-WEB-036 en `agent/initial-mvp` (`049f11c`). Referencia cromática: `src/styles.css` del tag `demo-v1.0-xava` (`eca456e`).
+2026-12-13 · WEB-037 · DONE. Rama de implementación `agent/web-037-paleta-xava`, desde CP-WEB-036 en `agent/initial-mvp` (`049f11c`). Referencia cromática: `src/styles.css` del tag `demo-v1.0-xava` (`eca456e`).
 
 Se aplicaron los doce fondos aprobados y se actualizaron degradados, retículas, bordes y estados interactivos. Los destacados sobre superficies claras usan turquesa oscuro `#00676B` (5,05:1 sobre el fondo de Principios). El CTA principal combina amarillo y azul profundo (11,43:1). El SVG, texto y borde de WhatsApp conservan el verde de CP-WEB-035 sobre fondo transparente (8,57:1 sobre Contacto). El color de la barra del navegador coincide con el encabezado.
 
 Chrome local a 390, 820 y 1440 px: comprobados los doce fondos calculados, los colores del botón de WhatsApp, el CTA de contacto, la presencia del aviso v1.1 y el ajuste al ancho. Comprobados el CTA principal amarillo y su hover `#FFD44D`. Pasaron `npm run check` y `git diff --check`. La vista previa se sirvió en loopback con los recursos compilados, el destino de Forms configurado localmente y el aviso aprobado. Pruebas de envío excluidas del alcance cromático.
 
-Pendiente de revisión visual del responsable y aprobación expresa para fusionar y desplegar. Publicación de referencia en CP-WEB-036: `381dd0a`.
+El responsable autorizó la integración y publicación. La rama canónica incorporó `37f40d8` por avance rápido desde `049f11c`. El push activó la [ejecución 49132551427](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/actions/runs/49132551427), con validación, build y despliegue correctos.
+
+En Chrome a 1440 px se verificaron los colores calculados de los doce fondos del portal público, el CTA principal en reposo y hover y el SVG, texto, borde y fondo de WhatsApp. También se comprobó la presencia del CTA de Forms y del aviso v1.1. La verificación se limitó a la página, sin envíos. [Portal publicado](https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/).
