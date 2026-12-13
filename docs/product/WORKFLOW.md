@@ -24,6 +24,10 @@ Backlog: PROPOSED → READY → IN_PROGRESS → REVIEW → DONE; BLOCKED si falt
 - No activar servicios, planes de pago, dominio, envío de correos reales ni recolección de datos sin autorización expresa y gates correspondientes.
 - Registrar tag/release o commit verificable al congelar una versión. No asignar etiquetas de release que no existan.
 
+## Control previo para cambios críticos (CP-WEB-038)
+
+Antes de proponer cambios de facturación, identidades, activos, vinculación de proveedores o permisos críticos: comprobar fuente vigente y alcance, riesgo, costo, condiciones de reversión y autorización expresa. Si la reversión no es verificable, no presentar el cambio como experimento reversible. Priorizar lectura y soporte; no escalar pruebas por ensayo y error. Distinguir recepción nativa, recepción Inbox, envío por API y entrega comprobada; no inferir PASS de un estado de salud. Separar incidentes financieros de técnicos y registrar número de caso real, no solo solicitud interna. No guardar datos financieros o identificadores privados en Git.
+
 ## Checklist por PR
 
 - ID de tarea y alcance definido; evidencia de revisión.

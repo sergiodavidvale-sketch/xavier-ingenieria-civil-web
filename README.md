@@ -8,7 +8,7 @@ Objetivo: identidad corporativa FRACXA, contenido real, sitio corporativo, capta
 
 ## Estado actual
 
-**Portal FRACXA — CP-WEB-037 publicado y aceptado visualmente** (37f40d8; Actions 49132551427 SUCCESS). WEB-037 DONE: paleta XAVA aplicada sin recuperar la marca histórica. [Checkpoint vigente](docs/product/CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa). WEB-021-NATIVE DONE: Forms principal, WhatsApp secundario con icono verde y atención humana; aviso integral v1.1. Lead Capture MVP: E2E LIVE de control PASS histórico, sin cierre general WEB-012/013. Kapso API bloqueada; Preview v0.4 automatizada no publicada. [Estado consolidado](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12). XAVA Demo v1.0 sigue recuperable (CP-WEB-005).
+**Portal FRACXA — CP-WEB-037 publicado y aceptado visualmente** (37f40d8; Actions 49132551427 SUCCESS). WEB-037 DONE: paleta XAVA aplicada sin recuperar la marca histórica. [Checkpoint vigente](docs/product/CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa). WEB-021-NATIVE DONE: Forms principal, WhatsApp secundario con icono verde y atención humana; aviso integral v1.1. Lead Capture MVP: E2E LIVE de control PASS histórico, sin cierre general WEB-012/013. Kapso API bloqueada; retirada de método de pago pendiente, CP-WEB-038; Preview v0.4 automatizada no publicada. [Estado consolidado](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12). XAVA Demo v1.0 sigue recuperable (CP-WEB-005).
 
 La versión pública está disponible en:
 <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>
@@ -121,6 +121,7 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 - [Product workspace — índice y recuperación](docs/product/README.md)
 - [Flujo de trabajo](docs/product/WORKFLOW.md)
 - [Backlog operativo](docs/product/BACKLOG.md)
+- [Plan maestro v2.7](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#30-auditoría-y-reclamación-financiera--cp-web-038-2026-12-13) — CP-WEB-038: escalamiento técnico y financiero pendiente, sin cambios adicionales.
 - [Subproyecto WhatsApp — CP-WEB-036 / cierre nativo y handoff](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12) (WEB-021-NATIVE DONE, publicación histórica 381dd0a; Kapso G1 NO-GO)
 - [Subproyecto WhatsApp — CP-WEB-030 / prueba nativa y propuesta CTA](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#28-validación-nativa-y-propuesta-de-cta-independiente--cp-web-030-2026-12-12) (enlace y mensajería manual PASS reportado; CTA independiente PROPOSED; API bloqueada) (histórico)
 - [Subproyecto WhatsApp — CP-WEB-029 / configuración nativa mínima](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#27-configuración-nativa-mínima--cp-web-029-2026-12-12) (logo, descripción y bienvenida guardados según usuario; G1 NO-GO) (histórico)

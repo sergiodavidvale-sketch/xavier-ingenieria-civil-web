@@ -154,3 +154,7 @@ WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por registro Kapso); G1 NO-
 **Paleta:** Azules `#041426`, `#071D35`, `#0B2A49`; turquesas `#10B9BD`, `#63D5D5`, oscuro accesible `#00676B`; amarillo `#F3C63B` (hover `#FFD44D`); grises `#435465`, `#71808E`, `#AEB9C1`, `#DBE1E5`, `#E9EDEF`; blancos `#F6F8F8`, `#FFFFFF`; WhatsApp `#25D366`.
 
 **Evidencia:** [CP-WEB-037](product/CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa), publicación `37f40d8`, Actions 49132551427 SUCCESS. Sin cambio de alcance comercial, arquitectura o gates.
+
+## DEC-WEB-018 — Control de riesgo y reversibilidad (2026-12-13)
+
+**Directriz operativa registrada tras inconformidad del responsable:** prioridad a retirar método de pago y gestionar las dos incidencias por soporte, sin cambios experimentales. Antes de proponer acciones críticas, documentar evidencia, costo, riesgo, requisitos, reversión verificada y autorización específica; si no se acredita reversibilidad, no presentar la acción como prueba inocua. No agregar métodos de pago, verificar empresa, cambiar activos, repetir altas o envíos, eliminar cuentas ni contratar servicios para diagnosticar. No inferir recuperación de Health, conexión o recepción; acreditar entrega real desde API/Inbox. Los dos casos Meta siguen pendientes de referencia. [Plan maestro v2.7](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#30-auditoría-y-reclamación-financiera--cp-web-038-2026-12-13).

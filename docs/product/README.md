@@ -1,7 +1,7 @@
 # Product workspace — evolución de la demo XAVA al producto FRACXA
 
 **Inicio de planificación:** 2026-12-09  
-**Estado:** P0/P1 cerrados; CP-WEB-037 publicado y aceptado visualmente; WEB-037 DONE; WEB-021-NATIVE DONE; E2E LIVE de control Forms validado; gates generales pendientes, Kapso G1 NO-GO  
+**Estado:** P0/P1 cerrados; CP-WEB-037 publicado y aceptado visualmente; WEB-037 DONE; WEB-021-NATIVE DONE; E2E LIVE de control Forms validado; gates generales pendientes, Kapso G1 NO-GO; reclamación financiera CP-WEB-038 pendiente  
 **Baseline:** V4-B aprobada como Demo v1.0 en CP-WEB-005.
 
 ## Objetivo y límites
@@ -76,3 +76,5 @@ P1 cerrado; Preview v0.3 desplegada y CTA verificado. [Lead Capture MVP v0.4](WE
 **CP-WEB-036 — cierre nativo histórico, alcance comercial vigente:** WEB-021-NATIVE DONE — CTA nativo y aviso integral v1.1 autorizados, publicados y verificados por Codex (CP-WEB-034/035; PR #27/#28). Publicación de ese checkpoint 381dd0a, Actions 49053271089 SUCCESS; sustituida cromáticamente por CP-WEB-037. Forms sigue principal, WhatsApp secundario con atención humana, bienvenida nativa y enlace oficial. Plan A/DEC-WEB-015 vigente; DEC-WEB-016 APPROVED para CTA nativo exclusivamente. WEB-019 BLOCKED / WA-INC-004 OPEN (131031), G1 NO-GO temporal; WEB-020 y WEB-021 automatizado BLOCKED. WEB-019-SB DONE/PASS y WEB-019-YC CLOSED. No declarar Preview v0.4 automatizada ni Production v1.0; WEB-012/013 generales siguen abiertos. [Plan maestro v2.6](WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12).
 
 **Identidad visual vigente — CP-WEB-037:** CP-WEB-037 publicado y aceptado visualmente por el responsable el 2026-12-13. WEB-037 DONE; commit desplegado `37f40d8`, [Actions 49132551427](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/actions/runs/49132551427) SUCCESS. Identidad FRACXA conservada, con paleta original de XAVA; Forms principal, WhatsApp nativo secundario y aviso v1.1 sin cambio funcional. No se cierran otros gates. [Checkpoint](CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa).
+
+**CP-WEB-038 vigente:** CP-WEB-038 — WEB-019 BLOCKED / WA-INC-004 OPEN (131031 reproducido con WABA AVAILABLE); G1 NO-GO. WA-INC-005 OPEN: método de pago añadido en prueba autorizada, Meta rechazó retirarlo; saldo visible 0 MXN, cargos/autorizaciones pendientes no descartados. BUSINESS LIMITED / 141010 según correo Kapso; causalidad del 131031 no demostrada. Solicitudes técnica y financiera separadas, autorización de escalamiento enviada; no hay casos Meta acreditados. Prioridad: retirada segura del método de pago, preservar activos y no repetir pruebas ni cambios financieros. Portal CP-WEB-037 (`37f40d8`), Forms y canal nativo conservados; WEB-020/021 automatizado BLOCKED. [Plan maestro v2.7](WEB-019-WHATSAPP-CAPTURE-MVP.md#30-auditoría-y-reclamación-financiera--cp-web-038-2026-12-13).
