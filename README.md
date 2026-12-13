@@ -121,6 +121,7 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 - [Product workspace — índice y recuperación](docs/product/README.md)
 - [Flujo de trabajo](docs/product/WORKFLOW.md)
 - [Backlog operativo](docs/product/BACKLOG.md)
+- [Plan maestro v2.8](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#31-pausa-operativa-y-revisión-financiera--cp-web-039-2026-12-13) — CP-WEB-039: pausa de integración y revisión financiera el 20/12/2026.
 - [Plan maestro v2.7](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#30-auditoría-y-reclamación-financiera--cp-web-038-2026-12-13) — CP-WEB-038: escalamiento técnico y financiero pendiente, sin cambios adicionales.
 - [Subproyecto WhatsApp — CP-WEB-036 / cierre nativo y handoff](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12) (WEB-021-NATIVE DONE, publicación histórica 381dd0a; Kapso G1 NO-GO)
 - [Subproyecto WhatsApp — CP-WEB-030 / prueba nativa y propuesta CTA](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#28-validación-nativa-y-propuesta-de-cta-independiente--cp-web-030-2026-12-12) (enlace y mensajería manual PASS reportado; CTA independiente PROPOSED; API bloqueada) (histórico)

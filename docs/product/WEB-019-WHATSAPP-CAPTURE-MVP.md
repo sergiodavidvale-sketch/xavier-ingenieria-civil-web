@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 2.7 | 2026-12-13 | **CP-WEB-038 — auditoría y reclamación financiera**
+**Versión del plan:** 2.8 | 2026-12-13 | **CP-WEB-039 — pausa operativa y revisión financiera**
 **Objetivo de producto:** FRACXA Preview v0.4 automatizada (no publicada); CTA nativo independiente publicado.
 **Baseline:** publicación actual 37f40d8, Actions 49132551427 SUCCESS; histórico Forms 328ad50 / CP-WEB-014.
-**Decisiones vigentes:** DEC-WEB-011/012/014/015/016 (016 aprobada únicamente para CTA nativo) y DEC-WEB-018 (control de riesgo y reversibilidad). WEB-021-NATIVE DONE — CTA nativo y aviso integral v1.1 autorizados, publicados y verificados por Codex (CP-WEB-034/035; PR #27/#28). Publicación histórica 381dd0a, Actions 49053271089 SUCCESS; publicación vigente CP-WEB-037. Forms sigue principal, WhatsApp secundario con atención humana, bienvenida nativa y enlace oficial. Plan A/DEC-WEB-015 vigente; DEC-WEB-016 APPROVED para CTA nativo exclusivamente. WEB-019 BLOCKED / WA-INC-004 OPEN (131031), G1 NO-GO temporal; WEB-020 y WEB-021 automatizado BLOCKED. WEB-019-SB DONE/PASS y WEB-019-YC CLOSED. No declarar Preview v0.4 automatizada ni Production v1.0; WEB-012/013 generales siguen abiertos. [§30](#30-auditoría-y-reclamación-financiera--cp-web-038-2026-12-13) prevalece como estado actual; §26 conserva Plan A, §§27–29 históricos. WA-INC-005 OPEN: retirada del método de pago pendiente; 131031 persiste y BUSINESS LIMITED / 141010 reportado por soporte, sin causalidad demostrada.
+**Decisiones vigentes:** DEC-WEB-011/012/014/015/016 (016 aprobada únicamente para CTA nativo) y DEC-WEB-018 (control de riesgo y reversibilidad), DEC-WEB-019 (pausa y revisión financiera). WEB-021-NATIVE DONE — CTA nativo y aviso integral v1.1 autorizados, publicados y verificados por Codex (CP-WEB-034/035; PR #27/#28). Publicación histórica 381dd0a, Actions 49053271089 SUCCESS; publicación vigente CP-WEB-037. Forms sigue principal, WhatsApp secundario con atención humana, bienvenida nativa y enlace oficial. Plan A/DEC-WEB-015 vigente; DEC-WEB-016 APPROVED para CTA nativo exclusivamente. WEB-019 BLOCKED / WA-INC-004 OPEN (131031), G1 NO-GO temporal; WEB-020 y WEB-021 automatizado BLOCKED. WEB-019-SB DONE/PASS y WEB-019-YC CLOSED. No declarar Preview v0.4 automatizada ni Production v1.0; WEB-012/013 generales siguen abiertos. [§31](#31-pausa-operativa-y-revisión-financiera--cp-web-039-2026-12-13) prevalece como estado actual; §26 conserva Plan A, §§27–30 históricos. Pausa operativa y revisión manual 2026-12-20, fecha estimada de fin de restricción 2026-12-19 reportada por asistente Meta, sin corroboración. WA-INC-005 OPEN: retirada del método de pago pendiente; 131031 persiste y BUSINESS LIMITED / 141010 reportado por soporte, sin causalidad demostrada.
 
 ## 1. Propósito y alcance
 
@@ -879,3 +879,37 @@ DEC-WEB-018: suspender cambios experimentales y aplicar control previo de riesgo
 ### 30.5 Validación documental
 
 Base `1646276`, rama canónica agent/initial-mvp; sin PR abierto al consultar. Solo Markdown [skip ci]. Revisión de registros de Gmail, comparación de cambios remotos, consistencia, privacidad y enlaces documentales. No acceso directo a Meta, Kapso, banco ni terminal/playbooks globales locales; npm/build/browser/git diff --check local NOT_RUN. Correos enviados según autorización, no confirmación de envío directo a Meta. La evidencia de pruebas y de pantallas procede del usuario y de Kapso, no de una nueva ejecución independiente.
+
+## 31. Pausa operativa y revisión financiera — CP-WEB-039 (2026-12-13)
+
+**Estado actual del plan v2.8:** CP-WEB-039 — pausa operativa acordada; WEB-019 BLOCKED, G1 NO-GO, WA-INC-004/005 OPEN. Asistente automatizado de Meta reporta restricción de antigüedad de administrador desde 2026-12-12, fin estimado 2026-12-19; diagnóstico no corroborado, no garantiza retirada. Revisión manual el 2026-12-20 (Monterrey), previa consulta de soporte, saldo/autorizaciones y estado de restricción. Prioridad WA-INC-005; mantener casos solicitados a Kapso, sin referencias Meta acreditadas al corte. Sin nuevas pruebas de envío, verificación empresarial, cambios de permisos, pagos, reemplazo de método, eliminación de activos ni desconexión. Portal y captación nativa autorizada intactos.
+
+### 31.1 Diagnóstico adicional de autoservicio Meta
+
+Fuente: respuestas del asistente automatizado de Meta compartidas por el responsable el 13/12/2026; no se inspeccionaron registros originales ni se dispone de acceso independiente al sistema interno.
+
+- El asistente consultó inicialmente dos cuentas publicitarias, una de solo lectura y otra administrada por el usuario. Se corrigió el alcance: la tarjeta pertenece a la cuenta de mensajería WABA, no a una cuenta publicitaria. No se autoriza cambiar permisos ni medios de pago de cuentas de anuncios.
+- Tras identificar la WABA correcta, el asistente reportó cuenta activa, saldo 0 MXN y tarjeta única como fuente primaria. No pudo transferir a un especialista humano. La afirmación de cuenta activa no acredita funcionamiento de API ni ausencia de obligaciones pendientes.
+- Inicialmente planteó verificación de negocio, antigüedad del administrador inferior a siete días y reporte técnico como posibles vías. Tras solicitud de consulta de solo lectura, afirmó haber encontrado una restricción de seguridad activa por rol otorgado/confirmado el 12 de diciembre de 2026, de siete días, con finalización estimada el 19 de diciembre; sostuvo que la verificación pendiente acentúa la restricción. No facilitó código de restricción, registro original, hora de expiración, política específica aplicable a retirada de último método WABA ni número de caso.
+- Los enlaces generales de verificación y seguridad proporcionados por el asistente no permitieron corroborar independientemente la regla específica. No elevar estas afirmaciones a causa raíz demostrada, plazo garantizado ni requisito de verificación. La antigüedad exacta del rol no está acreditada independientemente.
+- El asistente indicó que podía facilitar una vía para reporte técnico, pero no abrió un ticket ni entregó una referencia en las respuestas aportadas. No registrar como caso Meta presentado. Se mantiene el escalamiento por Kapso de CP-WEB-038.
+
+### 31.2 Decisión operativa del responsable
+
+El responsable aceptó documentar el plan de pausa y revisión del 20/12/2026. Se suspende la ejecución de la integración automatizada, sin cancelar Plan A ni desconectar la cuenta existente. No se inicia verificación de empresa, no se alteran roles ni activos, no se agrega otro método de pago ni se prueban envíos. Mantener Forms como vía principal y WhatsApp Business nativo como contacto secundario con atención humana, según alcance autorizado. No ampliar gates ni declarar publicación automatizada.
+
+| Momento | Acción y criterio |
+|---|---|
+| 13/12/2026 | Titular puede consultar al banco sobre cargos/autorizaciones y opciones de restricción específica de futuros cargos de Meta. No asumir bloqueo bancario ejecutado ni que sustituye retirar la tarjeta. |
+| Hasta 19/12/2026 | Mantener abiertas solicitudes independientes a Kapso; obtener referencias de ambos casos y cualquier instrucción verificable. No esperar si soporte ofrece una vía segura antes. |
+| 20/12/2026, Monterrey | Revisar respuestas, estado de cuenta, saldo y autorizaciones; consultar si cesó la restricción. Intentar exclusivamente la retirada del método de pago WABA si procede y el titular lo autoriza/ejecuta; no aceptar sustitución ni cambios colaterales. Fecha elegida como margen posterior al fin estimado, no como garantía. |
+| Retirada exitosa | Verificar que ya no está asociado el método en la cuenta correcta y consultar cargos/autorizaciones. Registrar evidencia anonimizada y resultado antes de cerrar WA-INC-005. |
+| Retirada fallida o restricción sin aclarar | Registrar error sin repetir ensayos ni cambiar otros activos; mantener WA-INC-005 OPEN, reclamar solución por caso financiero de Kapso/Meta. |
+
+La revisión fechada es un pendiente documental/manual, no un recordatorio automático ni una tarea ejecutada. Si hay movimientos no reconocidos, el titular debe consultar de inmediato a su banco y soporte, sin esperar al 20. WA-INC-004 permanece independiente: 131031 no resuelto, BUSINESS 141010 reportado por Kapso, causalidad desconocida. El cierre financiero no implica recuperación API.
+
+### 31.3 Seguimiento y persistencia
+
+Consulta de Gmail previa a este checkpoint: el hilo financiero termina con autorización enviada el 13/12 a las 11:44:53 Monterrey; hilo técnico termina con evidencia enviada a las 11:38:02. No se acreditan respuestas posteriores ni referencias Meta en dichos hilos. No nuevos correos en este checkpoint. No se ha comprobado retirada ni efectuado nueva prueba. DEC-WEB-019 registra pausa y próxima revisión; DEC-WEB-018 conserva control de riesgos.
+
+Base `15bb056`, rama agent/initial-mvp, sin PR abierto al consultar. Portal CP-WEB-037, despliegue `37f40d8`, Forms, aviso y canal nativo sin cambios; Sandbox `ec7dc58` preservado. Solo Markdown [skip ci]. Revisión documental remota, comparación y privacidad; sin acceso a terminal/playbooks globales locales, panel Meta o banco. npm/build/browser/git diff --check local NOT_RUN; no nueva publicación. No registrar datos de tarjeta, identificadores privados ni capturas sin anonimizar.
