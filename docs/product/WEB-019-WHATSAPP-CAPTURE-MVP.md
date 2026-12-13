@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 2.0 | 2026-12-12 | **CP-WEB-025 — incorporación empresarial confirmada, validación G1 en curso**
+**Versión del plan:** 2.1 | 2026-12-12 | **CP-WEB-026 — validación parcial, bloqueo de envío y evaluación de viabilidad**
 **Objetivo de producto:** FRACXA Preview v0.4 (no publicada).
 **Baseline:** Preview v0.3 desplegada en 328ad50, Actions 48429461847 SUCCESS; memoria consolidada en 18f7be2, CP-WEB-014.
-**Decisiones vigentes:** DEC-WEB-011/012/014. WEB-019 IN_PROGRESS — incorporación Coexistence PASS a nivel de configuración, G1 no aprobado (mensajería, eco, seguridad, continuidad y facturación pendientes). WA-INC-003 (3441112) RESOLVED operativamente para la incorporación, sin causa raíz confirmada; WA-INC-002 (3441091) MITIGATED, liberación anterior sin confirmar. WEB-019-SB DONE/PASS; WEB-019-YC CLOSED y WA-INC-001 (131031) archivado sin resolución técnica; WEB-020/021 BLOCKED por gates. [§23](#23-incorporación-empresarial-confirmada--cp-web-025-2026-12-12) es la ruta vigente; §20–22 preservan evidencia histórica. Kapso seleccionado, Forms referencia funcional. Sin nuevas altas, pagos ni cambios comerciales sin aprobación.
+**Decisiones vigentes:** DEC-WEB-011/012/014. WEB-019 BLOCKED por WA-INC-004 (fallo de envío empresarial Business Account locked en Kapso; código numérico por confirmar); G1 NO-GO temporal. Incorporación y recepción Inbox PASS; entrega saliente FAIL. WA-INC-003 RESOLVED operativo para incorporación, WA-INC-002 MITIGATED sin revocación anterior acreditada, WA-INC-001 (131031 YCloud) archivado sin resolución causal; WEB-019-SB DONE/PASS, WEB-019-YC CLOSED; WEB-020/021 BLOCKED por gates. [§24](#24-validación-parcial-y-bloqueo-de-envío--cp-web-026-2026-12-12) es la ruta vigente; §20–23 preservan evidencia histórica. Kapso seleccionado, Forms referencia funcional. Alternativas simplificadas en evaluación, no aprobadas. Sin altas, pagos ni cambios comerciales sin aprobación.
 
 ## 1. Propósito y alcance
 
@@ -98,11 +98,11 @@ Proteger celdas contra inyección de fórmulas; escrituras autenticadas, idempot
 
 ## 7. Plan de ejecución y puertas de aceptación
 
-### WEB-019 — Viabilidad empresarial (IN_PROGRESS — CP-WEB-025)
+### WEB-019 — Viabilidad empresarial (BLOCKED — CP-WEB-026)
 
-Ruta vigente Kapso según §23; §20–22 conservan cierre Sandbox y transición histórica. Los pasos YCloud originales siguientes se conservan como historial, no instrucciones.
+Ruta vigente Kapso según §24; §20–23 conservan cierre Sandbox y transición histórica. Los pasos YCloud originales siguientes se conservan como historial, no instrucciones.
 
-**No desarrollar chatbot completo antes de G1.** El fallo YCloud CP-WEB-017 se archiva por DEC-WEB-014. No ejecutar recuperación §15. Validar G1 Kapso con número incorporado sin rebind ni cambios hasta autorización.
+**No desarrollar chatbot completo antes de G1.** El fallo YCloud CP-WEB-017 se archiva por DEC-WEB-014. No ejecutar recuperación §15. G1 Kapso bloqueado por envío; seguir §24, sin rebind ni nuevos envíos hasta diagnóstico y autorización.
 
 1. Verificar eSIM de prepago con número mexicano, llamadas/SMS, compatibilidad/desbloqueo del equipo, titularidad y vigencia. Usuario compra y controla la línea; no comprar ni registrar por él. Mantener su cuenta personal independiente.
 2. Configurar WhatsApp Business con perfil aprobado. Por DEC-WEB-012, probar primero únicamente con el S23+ principal; vinculación y prueba del segundo teléfono se posponen hasta después de las primeras pruebas de API, antes del cierre definitivo G1. WhatsApp Web es opcional para esta prueba inicial. Verificar límites y restricciones de dispositivos; no garantizar compatibilidad de cliente Windows nativo.
@@ -128,7 +128,7 @@ Actualizar aviso integral antes de publicación: canal, proveedores, fines, cate
 
 ## 8. Matriz QA mínima
 
-La columna Estado inicial conserva evidencia histórica YCloud. Para estado Kapso ver §23 (empresarial) y §20 (Sandbox); no convertir PASS aislado en G1 PASS.
+La columna Estado inicial conserva evidencia histórica YCloud. Para estado Kapso ver §24 (empresarial) y §20 (Sandbox); no convertir PASS aislado en G1 PASS.
 
 | ID | Control | Gate | Estado inicial |
 |---|---|---|---|
@@ -625,7 +625,7 @@ Actualización exclusivamente documental remota; no se reejecutaron pruebas Sand
 
 ## 23. Incorporación empresarial confirmada — CP-WEB-025 (2026-12-12)
 
-**Estado vigente.** WEB-019 IN_PROGRESS — incorporación Coexistence PASS a nivel de configuración, G1 no aprobado (mensajería, eco, seguridad, continuidad y facturación pendientes). WA-INC-003 (3441112) RESOLVED operativamente para la incorporación, sin causa raíz confirmada; WA-INC-002 (3441091) MITIGATED, liberación anterior sin confirmar. WEB-019-SB DONE/PASS; WEB-019-YC CLOSED y WA-INC-001 (131031) archivado sin resolución técnica; WEB-020/021 BLOCKED por gates. DEC-WEB-014 permanece. Sustituye las instrucciones operativas de §22.4; mantiene historia, evidencia y restricciones. Etiqueta RESOLVED se refiere al síntoma de incorporación en último intento, no a diagnóstico causal ni cierre G1.
+**Estado histórico al CP-WEB-025 (sustituido por §24).** WEB-019 IN_PROGRESS — incorporación Coexistence PASS a nivel de configuración, G1 no aprobado (mensajería, eco, seguridad, continuidad y facturación pendientes). WA-INC-003 (3441112) RESOLVED operativamente para la incorporación, sin causa raíz confirmada; WA-INC-002 (3441091) MITIGATED, liberación anterior sin confirmar. WEB-019-SB DONE/PASS; WEB-019-YC CLOSED y WA-INC-001 (131031) archivado sin resolución técnica; WEB-020/021 BLOCKED por gates. DEC-WEB-014 permanece. Sustituye las instrucciones operativas de §22.4; mantiene historia, evidencia y restricciones. Etiqueta RESOLVED se refiere al síntoma de incorporación en último intento, no a diagnóstico causal ni cierre G1.
 
 ### 23.1 Respuesta de soporte y autorización
 
@@ -663,3 +663,56 @@ Tras éxito de incorporación, Kapso ofreció Use Kapso credits (intermediación
 Siguiente prueba mínima (pendiente de ejecutar): desde WhatsApp personal/contacto controlado enviar texto sintético único al número empresarial, observar recepción en app FRACXA y Kapso Inbox, luego responder desde Inbox en la conversación iniciada por el contacto y verificar llegada real al teléfono de prueba y reflejo en app FRACXA. No usar plantilla, botón Send a test message para iniciar conversación, ni mensajes a clientes reales; capturar hora/estado/errores sin PII y comprobar que no dispara flujos o webhooks comerciales. Si falla, detener y diagnosticar sin repetir alta ni configurar pagos automáticamente. Después probar respuesta humana desde app, eco y sincronización (incluido equipo vinculado según DEC-WEB-012 antes del cierre definitivo G1), notificaciones y continuidad. Inspeccionar alcance/allowlist de webhook actual antes de habilitar cualquier receptor empresarial; mantener Sandbox aislado, no cambiar Worker ni secretos hasta autorización. Tras aprobación específica, validar API empresarial y webhook firmado, rechazo firma inválida/replay, dedup y no duplicación de efectos, controles TEST/OFF, titularidad/permisos, continuidad y costo observado. WA-Q01 PARCIAL (incorporación PASS, costo/continuidad pendientes); WA-Q02/03/04/11 empresariales NOT_RUN para Kapso, no trasladar PASS Sandbox ni pruebas YCloud. G1 exige todos los controles §7, aprobación expresa; WEB-020 solo después (diseño documental Forms en paralelo permitido); WEB-021 tras G2 y WEB-012/013. No publicar CTA ni captar datos reales.
 
 Checkpoint documental remoto en rama canónica agent/initial-mvp desde 327d5bd; rama experimental ec7dc58 sin cambios. Preview v0.3 permanece última referencia publicada (328ad50), Preview v0.4 objetivo. Sin correos nuevos, código, permisos, cambios de infraestructura, pagos o despliegue por el agente. Evidencias de capturas y declaración del usuario, correo de soporte leído en Gmail; no acceso directo a paneles ni al teléfono. No publicar número completo, IDs, QR, credenciales, emails personales, grabaciones o capturas. Preservar evidencia original en canal privado; grabación no confirmada. npm/build/browser/git diff --check local NOT_RUN; playbooks globales locales inaccesibles; protocolo versionado aplicado. Revisión remota de alcance, privacidad, consistencia y enlaces del nuevo checkpoint.
+
+## 24. Validación parcial y bloqueo de envío — CP-WEB-026 (2026-12-12)
+
+**Estado vigente.** WEB-019 BLOCKED por WA-INC-004 (fallo de envío empresarial Business Account locked en Kapso; código numérico por confirmar); G1 NO-GO temporal. Incorporación y recepción Inbox PASS; entrega saliente FAIL. WA-INC-003 RESOLVED operativo para incorporación, WA-INC-002 MITIGATED sin revocación anterior acreditada, WA-INC-001 (131031 YCloud) archivado sin resolución causal; WEB-019-SB DONE/PASS, WEB-019-YC CLOSED; WEB-020/021 BLOCKED por gates. Se introduce WA-INC-004 para distinguir fallo funcional actual en Kapso de incidente histórico YCloud y de incorporación resuelta. No implica nueva sanción demostrada. Sustituye instrucciones §23.5; preserva DEC-WEB-014.
+
+### 24.1 Prueba funcional y evidencia
+
+Pruebas del 12/12/2026, hora Monterrey UTC−06:00: 14:44 mensaje saliente de prueba visible en conversación empresarial de Inbox con doble marca azul (origen exacto no acreditado por captura); 14:47 mensaje entrante de contacto controlado visible en Inbox, separado del Sandbox. Propiedad de contacto synced_from_business_app=true y synced_at visible: evidencia de sincronización de contacto, no de todos los mensajes ni evento echo. 14:48 respuesta de texto desde Kapso Inbox, dentro de la conversación iniciada por contacto un minuto antes, falla con 'Business Account locked / Business account has been locked'. No consta código numérico, detalle crudo, trace ID ni mensaje entregado al destinatario. Similar al antecedente YCloud 131031, sin afirmar mismo código o causa. No se ejecutó código propio ni receptor Cloudflare en esta prueba; no demuestra envío API directo por nuestro código. No repetir envío hasta diagnóstico. No consta verificación independiente en teléfono del mensaje entrante o eco saliente de esta prueba; la conexión app sí fue confirmada en CP-WEB-025.
+
+### 24.2 Health y auditoría Meta
+
+Kapso Overview (aprox. 14:50): Coexistence, Meta message fees Paid directly to Meta (modalidad confirmada por interfaz, no método válido), Meta business verification Not verified, inbound On, calls Off, username Not set, webhooks propios 0, billing needs attention, un check failing WhatsApp account. Health inicial visto a las 18:00 (Checked 3h ago), actualizado con Run check aprox. 18:02 (Checked just now): connection CONNECTED; access token y scopes public_profile, whatsapp_business_management, whatsapp_business_messaging; phone number access PASS, quality UNKNOWN; verificación y suscripción webhook Kapso PASS (interno Meta–Kapso, no nuestro Worker); Application AVAILABLE; Phone Number LIMITED por nombre visible pendiente de aprobación; WABA LIMITED por facturación. Estado global y BUSINESS del portafolio no visibles en capturas; no afirmar ausencia de nodos BLOCKED. El diagnóstico no cambió en controles visibles tras refrescar. Meta WhatsApp Manager muestra aviso de método válido faltante, 3/7 tareas, 0/250 conversaciones iniciadas, cuenta visible, número/ID coinciden visualmente con Kapso, calidad sin datos. Insights seleccionado hasta 11/12 no cubre pruebas del 12/12; cero métricas no prueban ausencia de recepción. Nombre mostrado 'Fracxa Ingeniera Civil' distinto de marca 'Fracxa Ingeniería Civil'; no modificar hasta diagnóstico. Meta Business Support Home del portafolio correcto, aprox. 18:10–18:11: 0 páginas, sin cuentas publicitarias visibles, un origen de datos sin incidencias mostradas, Cuentas de mensajes (0), mensaje de que no hay cuentas o no se tiene acceso. Contraste con acceso total previo y WABA visible en Manager/Settings; no demuestra sanción ni la descarta, ni permite apelar desde esa vista.
+
+| Control | Resultado |
+|---|---|
+| Incorporación Coexistence | PASS heredado CP-WEB-025 |
+| Entrada empresarial Inbox | PASS visual |
+| Sincronización contacto Business App | PASS visual de propiedad; echo no probado |
+| Respuesta empresarial Inbox | FAIL Business Account locked |
+| Código numérico/trace/causa | Pendientes |
+| Token/acceso/webhook interno Kapso | PASS según Health |
+| Número / WABA / app | LIMITED / LIMITED / AVAILABLE |
+| Estado global / BUSINESS | No visible |
+| Facturación directa Meta | Confirmada modalidad; método válido pendiente |
+| Verificación empresarial | Not verified |
+| Webhook propio empresarial y API propia | NOT_RUN / 0 webhooks configurados |
+| Support Home | 0 cuentas mensajes; no revisión visible |
+| G1 | NO-GO temporal |
+
+### 24.3 Diagnóstico y fuentes
+
+Fuentes revisadas 12/12/2026: [Meta error codes](https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes) exige code y details y distingue errores síncronos/asíncronos; solicitar payload del fallo, estado de entrega y trace ID si disponible. [Meta Health Status](https://developers.facebook.com/documentation/business-messaging/whatsapp/support/health-status) diferencia AVAILABLE, LIMITED y BLOCKED por entidad, incluyendo BUSINESS y estado global; LIMITADO no equivale a prohibición total. Solicitar diagnóstico completo por número/WABA/portafolio/app. [Kapso account restrictions](https://docs.kapso.ai/docs/how-to/whatsapp/account-restrictions) explica que 131031/141008 sin aviso visible puede ser bloqueo técnico; soporte puede abrir caso técnico Meta, no apelar sanciones por titular. Si sanción, revisión del administrador o canal WhatsApp Support para Coexistence según guía; no eludir restricciones mediante otro número/proveedor. Hipótesis: restricción técnica, integridad/eligibilidad, facturación u otra condición Meta; no hay causa acreditada. Nombre no aprobado y facturación son limitaciones reales, no atribuir causalidad. No usar tarjeta, verificación, cambio de nombre o nuevo proveedor como experimento. Si soporte confirma requisito, evaluar documentos reales, costo, permiso financiero y autorización; no declarar formalización legal.
+
+### 24.4 Comunicaciones
+
+Seguimiento enviado en el hilo existente a support@kap.so con autorización del usuario; Gmail SENT verificado el 12/12/2026 a las 18:12:20 Monterrey (13/12 00:12:20 UTC). Comunica incorporación exitosa y recepción, error Business Account locked y antecedente YCloud 131031, Health actualizado y discrepancia Support Home, solicita código subyacente, diagnóstico técnico/facturación/política, escalamiento Meta si procede y confirmación de requisitos de pago/verificación. Sin adjuntos ni identificadores completos. Hilo leído al actualizar: aún sin respuesta al seguimiento, sin ticket/escalamiento Meta acreditado; búsqueda Gmail no halló confirmación YCloud. No enviar duplicados. Evidencia privada disponible si soporte la pide: hora/zona, proyecto, WABA/número/portafolio, sesión y capturas; recuperar logs del mensaje ya fallido en modo lectura si están disponibles, no repetir envío, excluir tokens/PII del repo. Si se recibe respuesta, registrar literal pertinente y acción autorizada.
+
+### 24.5 Viabilidad y alternativas
+
+Evaluación de viabilidad solicitada por usuario: distinguir viabilidad del producto de la automatización. Preview v0.3, Google Forms→Apps Script→Sheets/Gmail funcionales según pruebas previas; WhatsApp Business puede ser canal manual condicionado a prueba manual bidireccional y autorización de publicación/privacidad. La automatización propia de reglas es técnicamente plausible (Sandbox texto/botón/lista y transporte firmado PASS), pero NO-GO operativo con número actual mientras salida falla; sin garantía de desbloqueo ni fecha. No abrir WEB-020 ni construir backend comercial para compensar fallo de plataforma. Opciones PROPOSED, no aprobadas: A) conservar integración y esperar diagnóstico Kapso, resolver requisito confirmado y validar G1 mínimo; B) MVP comercial simplificado Forms + atención manual por WhatsApp, opcional enlace con texto prellenado a aprobar y validar bajo WEB-012/013 y gate específico, no chatbot/API ni promesa de sincronización comercial; C) si WhatsApp manual tampoco es fiable, mantener Forms como única entrada y posponer WhatsApp. No contratar otra API ni comprar SIM para eludir restricción; evaluar nueva arquitectura/número solo si causa resuelta, elegibilidad y autorización explícitas. No es necesario esperar a chatbot para diseñar/validar propuesta comercial, pero no publicar sin gates correspondientes. Costos: [Kapso pricing](https://kapso.com/pricing) muestra 2,000 mensajes gratuitos del plan, tarifas Meta separadas según categoría/país; [guía Kapso](https://kapso.com/guides/whatsapp-pricing/how-pricing-works/what-meta-charges-for) describe franquicia mensual de 1,000 respuestas de servicio desde 01/10/2026. No equivalen a garantía de servicio gratuito ni cuota del proyecto verificada; medir cargos y límites en cuenta real, tiempo humano/mantenimiento, privacidad y beneficio antes de invertir. No plan de pago aprobado.
+
+| Alternativa | Estado | Condición |
+|---|---|---|
+| A. Chatbot Kapso + Cloudflare | BLOCKED | Diagnóstico y G1 PASS, después G2/G3 |
+| B. Forms + WhatsApp manual | PROPOSED | Prueba manual, responsable de atención, privacidad y aprobación específica |
+| C. Forms como única entrada | Base funcional existente | Mantener y validar gates de publicación; no depender de API |
+| Cambiar proveedor/número | No recomendado ahora | No eludir restricción; causa y elegibilidad primero |
+
+### 24.6 Handoff y decisión de continuidad
+
+Ruta propuesta de decisión (no compromiso ni plazo proveedor): revisión única lunes 14/12/2026 y corte de evaluación miércoles 16/12/2026 si usuario lo aprueba; no bloquear lanzamiento del MVP Forms por espera indefinida. Si soporte confirma solución específica y usuario aprueba, aplicar solo esa acción, actualizar Health y hacer una prueba entrante + respuesta de texto con contacto controlado y confirmar entrega; si falla, volver a soporte con evidencia, no bucle de reintentos. Si no hay solución verificable al corte, pausar automatización y valorar opción manual/Forms con usuario; mantener activos y evidencia, no desconectar por defecto. Para G1 GO: salida real entregada, recepción y espejo en app, API/webhook empresarial autenticado con allowlist y TEST/OFF, firma/replay/dedup, eco humano y segundo dispositivo, continuidad, permisos y costos aceptables. WA-Q01 PARCIAL, WA-Q02 FAIL parcial (Inbox entrante PASS, salida FAIL, webhook/nuestro API NOT_RUN), WA-Q03/04/11 empresariales NOT_RUN, G2/G3 NOT_RUN. No duplicar Sandbox ni alterar Worker. G1 no aprobado; no WEB-020/021. Mantener diseño documental únicamente y decisión de alcance pendiente de usuario.
+
+Documentación remota desde 658ab18, rama canónica agent/initial-mvp. No se realizaron nuevos envíos, pagos, cambios de código/configuración ni despliegue durante este checkpoint; el correo fue enviado en turno anterior y verificado. Evidencias de capturas del usuario y Gmail, no acceso directo a paneles ni logs crudos. Playbooks globales locales inaccesibles, npm/build/browser/git diff --check local NOT_RUN; revisión remota documental y privacidad. No publicar números, IDs, capturas, credenciales, correos personales, trace IDs ni logs. Sandbox ec7dc58 y Preview v0.3 (328ad50) preservados.
