@@ -146,3 +146,11 @@ WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por registro Kapso); G1 NO-
 **CP-WEB-031.** El autor autoriza implementar WEB-021-NATIVE en rama independiente para revisión local. La exposición pública del enlace, la fusión y el despliegue requieren autorización expresa.
 
 **APPROVED — DEC-WEB-016 (CP-WEB-034; consolidación CP-WEB-036):** se autorizó y publicó exclusivamente el CTA nativo con aviso v1.1 y atención humana confirmada. PR #27 y ajuste visual PR #28, 381dd0a. WEB-021-NATIVE DONE. Separación de G2/G3 solo para contacto nativo; Plan A y demás gates conservados. No se autoriza automatización, CRM, nuevos pagos o proveedores. [Plan maestro v2.6](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12).
+
+## DEC-WEB-017 — Paleta XAVA aplicada a FRACXA (2026-12-13)
+
+**APPROVED.** El responsable seleccionó la paleta de la Demo v1.0 XAVA (`demo-v1.0-xava`, `eca456e`) para el frontend FRACXA vigente y confirmó la conformidad visual del portal publicado. Sustituye únicamente la elección cromática anterior de WEB-004; mantiene la marca FRACXA, geometría y acentos naranjas del logotipo, tipografías, composición, contenidos, funcionalidades y contraste de CTA.
+
+**Paleta:** Azules `#041426`, `#071D35`, `#0B2A49`; turquesas `#10B9BD`, `#63D5D5`, oscuro accesible `#00676B`; amarillo `#F3C63B` (hover `#FFD44D`); grises `#435465`, `#71808E`, `#AEB9C1`, `#DBE1E5`, `#E9EDEF`; blancos `#F6F8F8`, `#FFFFFF`; WhatsApp `#25D366`.
+
+**Evidencia:** [CP-WEB-037](product/CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa), publicación `37f40d8`, Actions 49132551427 SUCCESS. Sin cambio de alcance comercial, arquitectura o gates.

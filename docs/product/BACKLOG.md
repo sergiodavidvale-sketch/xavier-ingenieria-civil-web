@@ -1,6 +1,6 @@
 # Backlog inicial — producto digital
 
-**Corte:** 2026-12-12. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
+**Corte:** 2026-12-13. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
 
 | ID | Fase | Entregable / criterio de aceptación | Depende de | Estado |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@
 | WEB-020 | P4/P5 piloto WhatsApp | Chatbot propio de reglas homologado con Google Forms y registro Sheets/Gmail; QA E2E, regresión y recuperación (G2) | 019 G1 PASS | BLOCKED |
 | WEB-021 | P5 piloto WhatsApp | CTA y aviso, seguridad, aceptación visual, build/deploy y operación autorizada Preview v0.4 (G3) | 020 G2 PASS, 012/013, aprobación expresa | BLOCKED |
 | WEB-021-NATIVE | P5 incremento independiente | CTA nativo mínimo en Contacto, preserva Forms; QA y aprobación publicación | DEC-WEB-016, alcance nativo autorizado en CP-WEB-034 | DONE — CP-WEB-034/035, PR #27/#28, 381dd0a, Actions 49053271089 SUCCESS; [CP-WEB-036](CHECKPOINTS.md#cp-web-036--2026-12-12--consolidación-del-portal-y-handoff-kapso) |
-| WEB-037 | Identidad visual | Aplicar la paleta XAVA al portal FRACXA | CP-WEB-036 y distribución aprobada | DONE — publicado y verificado en [CP-WEB-037](CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa) |
+| WEB-037 | Identidad visual | Aplicar la paleta XAVA al portal FRACXA | CP-WEB-036 y distribución aprobada | DONE — publicado, verificado y aceptado visualmente por el responsable en [CP-WEB-037](CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa) |
 
 Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/contabilidad, automatizaciones complejas, cobros, adjuntos de clientes sin diseño de seguridad. Registrar nueva decisión si se incorporan.
 
@@ -79,4 +79,4 @@ P1 cerrado; demo v0.2 desplegada (CP-WEB-009/010). Excepción aprobada DEC-WEB-0
 
 **CP-WEB-030 histórico:** Plan A / DEC-WEB-015 vigente. Usuario confirma actualización del mensaje prellenado, apertura de enlace oficial desde WhatsApp Web y recepción/respuesta manual PASS reportado; bienvenida automática, eco Kapso y segundo dispositivo NOT_RUN. WEB-019 sigue BLOCKED / WA-INC-004 OPEN (131031); G1 NO-GO temporal, WEB-020/021 BLOCKED. No nueva consulta de soporte en este checkpoint. Propuesta de CTA nativo independiente en sección Contacto, no aprobado para implementación/publicación; preservar Forms, Sandbox y Preview v0.3. [Plan maestro v2.5](WEB-019-WHATSAPP-CAPTURE-MVP.md#28-validación-nativa-y-propuesta-de-cta-independiente--cp-web-030-2026-12-12).
 
-**CP-WEB-036 vigente:** WEB-021-NATIVE DONE — CTA nativo y aviso integral v1.1 autorizados, publicados y verificados por Codex (CP-WEB-034/035; PR #27/#28). Publicación actual 381dd0a, Actions 49053271089 SUCCESS. Forms sigue principal, WhatsApp secundario con atención humana, bienvenida nativa y enlace oficial. Plan A/DEC-WEB-015 vigente; DEC-WEB-016 APPROVED para CTA nativo exclusivamente. WEB-019 BLOCKED / WA-INC-004 OPEN (131031), G1 NO-GO temporal; WEB-020 y WEB-021 automatizado BLOCKED. WEB-019-SB DONE/PASS y WEB-019-YC CLOSED. No declarar Preview v0.4 automatizada ni Production v1.0; WEB-012/013 generales siguen abiertos. [Plan maestro v2.6](WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12).
+**CP-WEB-036 — cierre nativo histórico, alcance comercial vigente:** WEB-021-NATIVE DONE — CTA nativo y aviso integral v1.1 autorizados, publicados y verificados por Codex (CP-WEB-034/035; PR #27/#28). Publicación de ese checkpoint 381dd0a, Actions 49053271089 SUCCESS; sustituida cromáticamente por CP-WEB-037. Forms sigue principal, WhatsApp secundario con atención humana, bienvenida nativa y enlace oficial. Plan A/DEC-WEB-015 vigente; DEC-WEB-016 APPROVED para CTA nativo exclusivamente. WEB-019 BLOCKED / WA-INC-004 OPEN (131031), G1 NO-GO temporal; WEB-020 y WEB-021 automatizado BLOCKED. WEB-019-SB DONE/PASS y WEB-019-YC CLOSED. No declarar Preview v0.4 automatizada ni Production v1.0; WEB-012/013 generales siguen abiertos. [Plan maestro v2.6](WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12).
