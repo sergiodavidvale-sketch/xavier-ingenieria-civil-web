@@ -428,6 +428,12 @@ function App() {
                   <small>La recepción de solicitudes aún no está disponible.</small>
                 </>
               )}
+              <div>
+                <a className="button button--ghost" href={siteConfig.contact.whatsAppUrl} target="_blank" rel="noopener noreferrer" aria-describedby="whatsapp-atencion">
+                  Contactar por WhatsApp<span className="sr-only"> (abre en otra pestaña)</span>
+                </a>
+                <small id="whatsapp-atencion">Habla con nuestro equipo en WhatsApp Business.</small>
+              </div>
               <a className="privacy-link" href="#aviso-de-privacidad" onClick={openNotice}>Consultar el aviso de privacidad</a>
             </div>
           </div>
@@ -436,7 +442,7 @@ function App() {
           <summary id="aviso-de-privacidad"><h2>Aviso de privacidad integral</h2></summary>
           {__NOTICE_TEXT__ ? (
             <>
-              <p>Versión 1.0 · Aprobada por el responsable</p>
+              {!__NOTICE_TEXT__.startsWith('Versión ') && <p>Versión 1.0 · Aprobada por el responsable</p>}
               {__NOTICE_TEXT__.split(/\n\s*\n/).map((block) => block.startsWith('## ')
                 ? <h3 key={block}>{block.slice(3)}</h3>
                 : <p key={block}>{block}</p>)}

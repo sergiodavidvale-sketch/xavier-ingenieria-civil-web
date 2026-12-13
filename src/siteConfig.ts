@@ -4,6 +4,7 @@ export const siteConfig = {
   contact: {
     captureEnabled: __CAPTURE_ENABLED__,
     respondentUrl: __RESPONDENT_URL__,
+    whatsAppUrl: 'https://wa.me/message/UB4WGRNQTHHYK1',
     email: '',
     phoneDisplay: '',
     phoneHref: '',
