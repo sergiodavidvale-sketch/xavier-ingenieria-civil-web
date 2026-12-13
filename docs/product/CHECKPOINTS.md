@@ -197,3 +197,12 @@ Plan A / DEC-WEB-015 y CP-WEB-028 sin cambio de alcance. Usuario confirma logo, 
 ## CP-WEB-030 — 2026-12-12 — Validación nativa y propuesta de CTA independiente
 
 Plan A / DEC-WEB-015 vigente. Usuario confirma actualización del mensaje prellenado, apertura de enlace oficial desde WhatsApp Web y recepción/respuesta manual PASS reportado; bienvenida automática, eco Kapso y segundo dispositivo NOT_RUN. WEB-019 sigue BLOCKED / WA-INC-004 OPEN (131031); G1 NO-GO temporal, WEB-020/021 BLOCKED. No nueva consulta de soporte en este checkpoint. Propuesta de CTA nativo independiente en sección Contacto, no aprobado para implementación/publicación; preservar Forms, Sandbox y Preview v0.3. Usuario compartió enlace oficial y confirmó prueba WhatsApp Web; URL exacta queda privada hasta aprobación de publicación. DEC-WEB-016/WEB-021-NATIVE PROPOSED, sin código. Base 7464034, Sandbox ec7dc58, Preview v0.3 328ad50 conservados. Revisión remota, npm/build/browser/git diff --check local NOT_RUN. [Plan maestro v2.5](WEB-019-WHATSAPP-CAPTURE-MVP.md#28-validación-nativa-y-propuesta-de-cta-independiente--cp-web-030-2026-12-12).
+
+## CP-WEB-031 — WEB-021-NATIVE en revisión local
+
+Base `agent/initial-mvp` en `17240d4`. La rama local `agent/web-021-native` añade un enlace secundario de atención humana en Contacto bajo el formulario. Reutiliza los estilos corporativos y el enlace oficial aportado por el autor. La navegación externa se inicia por acción del visitante, en otra pestaña y sin enviar el referente.
+
+- `npm run check` y `git diff --check` pasaron.
+- Chrome local, anchos de 320, 390, 768 y 1440 px, con Forms deshabilitado y con destino sintético habilitado. En los ocho casos se verificaron el destino oficial del enlace, el estado o destino de Forms, la separación vertical, el ajuste al ancho, la altura de al menos 44 px, el foco visible con teclado y el acceso al aviso.
+- La carga inicial no solicitó recursos de wa.me. La prueba local no envió formularios ni mensajes. La recepción y la respuesta manual corresponden a la prueba del autor en CP-WEB-030.
+- Antes de publicar quedan pendientes la conformidad del responsable sobre la cobertura del aviso para WhatsApp y la capacidad de atención, además de la autorización expresa para exponer el enlace, fusionar y desplegar. WEB-012/013 conservan sus pendientes y el gate de automatización sigue abierto.

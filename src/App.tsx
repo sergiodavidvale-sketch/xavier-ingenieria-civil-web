@@ -428,6 +428,12 @@ function App() {
                   <small>La recepción de solicitudes aún no está disponible.</small>
                 </>
               )}
+              <div>
+                <a className="button button--ghost" href={siteConfig.contact.whatsAppUrl} target="_blank" rel="noopener noreferrer" aria-describedby="whatsapp-atencion">
+                  Contactar por WhatsApp<span className="sr-only"> (abre en otra pestaña)</span>
+                </a>
+                <small id="whatsapp-atencion">Habla con nuestro equipo en WhatsApp Business.</small>
+              </div>
               <a className="privacy-link" href="#aviso-de-privacidad" onClick={openNotice}>Consultar el aviso de privacidad</a>
             </div>
           </div>

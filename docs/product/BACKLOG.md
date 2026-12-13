@@ -28,7 +28,7 @@
 | WEB-019-SB | Exploración aislada de WEB-019 | [Kapso Sandbox + Cloudflare](WEB-019-WHATSAPP-CAPTURE-MVP.md#20-cierre-de-transporte-y-adopción-de-kapso--cp-web-022-2026-12-12): texto/botón/lista reales y HTTP 200 | No sustituye G1 | DONE — PASS transporte |
 | WEB-020 | P4/P5 piloto WhatsApp | Chatbot propio de reglas homologado con Google Forms y registro Sheets/Gmail; QA E2E, regresión y recuperación (G2) | 019 G1 PASS | BLOCKED |
 | WEB-021 | P5 piloto WhatsApp | CTA y aviso, seguridad, aceptación visual, build/deploy y operación autorizada Preview v0.4 (G3) | 020 G2 PASS, 012/013, aprobación expresa | BLOCKED |
-| WEB-021-NATIVE | P5 propuesta independiente | CTA nativo mínimo en Contacto, preserva Forms; QA y aprobación publicación | DEC-WEB-016, revisión WEB-012/013 aplicable, capacidad de atención, autorización | PROPOSED — enlace y mensajería manual PASS reportado, sin implementación |
+| WEB-021-NATIVE | P5 propuesta independiente | CTA nativo mínimo en Contacto, preserva Forms; QA y aprobación publicación | DEC-WEB-016, revisión WEB-012/013 aplicable, capacidad de atención, autorización | REVIEW — implementación local validada en CP-WEB-031, publicación pendiente |
 
 Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/contabilidad, automatizaciones complejas, cobros, adjuntos de clientes sin diseño de seguridad. Registrar nueva decisión si se incorporan.
 
