@@ -1,6 +1,6 @@
 # FRACXA — producto digital corporativo
 
-Repositorio del producto digital corporativo de **FRACXA**. La landing **FRACXA Preview v0.3** está publicada con contacto habilitado para comprobación y aviso integral; captación general pendiente. V4-B XAVA se conserva como baseline histórica.
+Repositorio del producto digital corporativo de **FRACXA**. El portal FRACXA está publicado con Google Forms y WhatsApp Business nativo como canales de contacto autorizados según su alcance; aviso integral v1.1. Automatización WhatsApp y apertura comercial general completa pendientes. V4-B XAVA se conserva como baseline histórica.
 
 ## Programa de evolución — 2026-12-09
 
@@ -8,7 +8,7 @@ Objetivo: identidad corporativa FRACXA, contenido real, sitio corporativo, capta
 
 ## Estado actual
 
-**FRACXA Preview v0.3** — publicada (CP-WEB-014); Actions 48429461847 build/deploy SUCCESS; CTA y destino verificados por usuario. Lead Capture MVP v0.4: E2E LIVE de control PASS, no apertura comercial general acreditada. XAVA Demo v1.0 sigue recuperable (CP-WEB-005).
+**Portal FRACXA — CP-WEB-035 publicado** (381dd0a; Actions 49053271089 SUCCESS). WEB-021-NATIVE DONE: Forms principal, WhatsApp secundario con icono verde y atención humana; aviso integral v1.1. Lead Capture MVP: E2E LIVE de control PASS histórico, sin cierre general WEB-012/013. Kapso API bloqueada; Preview v0.4 automatizada no publicada. [Estado consolidado](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12). XAVA Demo v1.0 sigue recuperable (CP-WEB-005).
 
 La versión pública está disponible en:
 <https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/>
@@ -31,7 +31,7 @@ La marca definitiva del programa es **FRACXA**. La publicación autorizada utili
 - Nosotros.
 - Principios.
 - Proceso.
-- Contacto con enlace directo a Google Forms y aviso integral colapsable.
+- Contacto con Google Forms como acción principal, enlace WhatsApp Business secundario (SVG verde) y aviso integral v1.1 colapsable.
 - Responsive para desktop, tablet y móvil.
 - Deployment mediante GitHub Pages.
 
@@ -121,7 +121,8 @@ Estos recursos no representan obras, clientes, ubicaciones ni resultados reales 
 - [Product workspace — índice y recuperación](docs/product/README.md)
 - [Flujo de trabajo](docs/product/WORKFLOW.md)
 - [Backlog operativo](docs/product/BACKLOG.md)
-- [Subproyecto WhatsApp — CP-WEB-030 / prueba nativa y propuesta CTA](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#28-validación-nativa-y-propuesta-de-cta-independiente--cp-web-030-2026-12-12) (enlace y mensajería manual PASS reportado; CTA independiente PROPOSED; API bloqueada)
+- [Subproyecto WhatsApp — CP-WEB-036 / cierre nativo y handoff](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12) (WEB-021-NATIVE DONE, publicación 381dd0a; Kapso G1 NO-GO)
+- [Subproyecto WhatsApp — CP-WEB-030 / prueba nativa y propuesta CTA](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#28-validación-nativa-y-propuesta-de-cta-independiente--cp-web-030-2026-12-12) (enlace y mensajería manual PASS reportado; CTA independiente PROPOSED; API bloqueada) (histórico)
 - [Subproyecto WhatsApp — CP-WEB-029 / configuración nativa mínima](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#27-configuración-nativa-mínima--cp-web-029-2026-12-12) (logo, descripción y bienvenida guardados según usuario; G1 NO-GO) (histórico)
 - [Subproyecto WhatsApp — CP-WEB-028 / Plan A mínimo](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#26-alcance-mínimo-del-plan-a--cp-web-028-2026-12-12) (app nativa mínima, Kapso API principal; 131031, G1 NO-GO; sin implementar) (histórico)
 - [Subproyecto WhatsApp — CP-WEB-027 / escalamiento y estrategia comercial](docs/product/WEB-019-WHATSAPP-CAPTURE-MVP.md#25-escalamiento-y-estrategia-de-integración-comercial--cp-web-027-2026-12-12) (131031 confirmado, solicitud técnica abierta; API preferente para futuro CRM, contingencia nativa; G1 NO-GO, Forms intacto) (histórico)

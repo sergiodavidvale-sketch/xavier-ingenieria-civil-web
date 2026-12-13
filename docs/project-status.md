@@ -1,4 +1,4 @@
-# FRACXA — Project Status (Preview v0.3 publicada)
+# FRACXA — Project Status (CP-WEB-035 publicado)
 
 ## P1 cerrado / demo pública autorizada — 2026-12-09
 
@@ -129,7 +129,7 @@ WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por registro Kapso); G1 NO-
 
 Plan A / DEC-WEB-015 y CP-WEB-028 sin cambio de alcance. Usuario confirma logo, descripción y bienvenida guardados en app empresarial; perfil mínimo parcialmente configurado, funcionamiento NOT_RUN. WEB-019 BLOCKED / WA-INC-004 OPEN, 131031 confirmado; G1 NO-GO temporal. Hilo Kapso releído, última respuesta 18:27:21 Monterrey del 12/12: evidencia suficiente, escalamiento interno abierto, caso Meta Direct Support aún no presentado según ese correo. No repetir pruebas/envíos ni alterar vinculación, nombre o facturación mientras se investiga. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED, WEB-020/021 BLOCKED. Segundo dispositivo y CTA diferidos según gates. Forms/Sheets/Gmail y Preview v0.3 intactos. [Plan maestro v2.4](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#27-configuración-nativa-mínima--cp-web-029-2026-12-12).
 
-## Estado vigente — CP-WEB-030
+## Estado histórico — CP-WEB-030
 
 Plan A / DEC-WEB-015 vigente. Usuario confirma actualización del mensaje prellenado, apertura de enlace oficial desde WhatsApp Web y recepción/respuesta manual PASS reportado; bienvenida automática, eco Kapso y segundo dispositivo NOT_RUN. WEB-019 sigue BLOCKED / WA-INC-004 OPEN (131031); G1 NO-GO temporal, WEB-020/021 BLOCKED. No nueva consulta de soporte en este checkpoint. Propuesta de CTA nativo independiente en sección Contacto, no aprobado para implementación/publicación; preservar Forms, Sandbox y Preview v0.3. [Plan maestro v2.5](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#28-validación-nativa-y-propuesta-de-cta-independiente--cp-web-030-2026-12-12).
 
@@ -142,3 +142,9 @@ Plan A / DEC-WEB-015 vigente. Usuario confirma actualización del mensaje prelle
 **CP-WEB-034.** WEB-021-NATIVE y el aviso v1.1 aprobados para publicación por el responsable. [Registro de aprobación](product/CHECKPOINTS.md#cp-web-034--aprobación-de-web-021-native-y-del-aviso-v11).
 
 **CP-WEB-035.** Ajuste visual del botón secundario de WhatsApp. [Medidas y contraste verificados](product/CHECKPOINTS.md#cp-web-035--identidad-visual-del-botón-de-whatsapp).
+
+## Estado vigente — CP-WEB-036 (2026-12-12)
+
+WEB-021-NATIVE DONE — CTA nativo y aviso integral v1.1 autorizados, publicados y verificados por Codex (CP-WEB-034/035; PR #27/#28). Publicación actual 381dd0a, Actions 49053271089 SUCCESS. Forms sigue principal, WhatsApp secundario con atención humana, bienvenida nativa y enlace oficial. Plan A/DEC-WEB-015 vigente; DEC-WEB-016 APPROVED para CTA nativo exclusivamente. WEB-019 BLOCKED / WA-INC-004 OPEN (131031), G1 NO-GO temporal; WEB-020 y WEB-021 automatizado BLOCKED. WEB-019-SB DONE/PASS y WEB-019-YC CLOSED. No declarar Preview v0.4 automatizada ni Production v1.0; WEB-012/013 generales siguen abiertos.
+
+Hilo Kapso releído: última respuesta disponible del 12/12 a las 18:27:21 Monterrey confirma 131031 y evidencia suficiente; solicitud interna abierta, sin confirmación de presentación ni referencia de Meta Direct Support. No se ha confirmado causa o remedio; no repetir envíos API, rebind, cambios de nombre o facturación mientras se investiga. [PR #27 / CP-WEB-034](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/pull/27#issuecomment-7663845132) y [PR #28 / CP-WEB-035](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/pull/28#issuecomment-7663949499). [Plan maestro v2.6](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12). No más desarrollo hasta respuesta de soporte y autorización; caché observada, causa no comprobada, sin cambio técnico.

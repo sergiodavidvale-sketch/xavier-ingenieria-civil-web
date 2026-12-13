@@ -1,6 +1,6 @@
 # FRACXA — Lead Capture MVP v0.4 / Preview web v0.3
 
-**Estado vigente (2026-12-09):** CP-WEB-014 consolidado. Preview v0.3 desplegada, CTA activo y enlace comprobado desde navegador del administrador. E2E LIVE de control PASS; recepción pública por terceros y gates de operación no acreditados. No es Production v1.0.
+**Estado histórico (2026-12-09):** CP-WEB-014 consolidado. Preview v0.3 desplegada, CTA activo y enlace comprobado desde navegador del administrador. E2E LIVE de control PASS; recepción pública por terceros y gates de operación no acreditados. No es Production v1.0.
 
 ## Objetivo y alcance original (piloto histórico)
 
@@ -150,3 +150,7 @@ En el equipo preparado, ejecutar `npm run dev -- --mode candidate --host 127.0.0
 ## Referencia funcional del canal WhatsApp — CP-WEB-022 / DEC-WEB-014
 
 Google Forms aprobado CP-WEB-011/014 es referencia funcional: un proceso comercial, dos entradas, una base Sheets. Conservar nueve preguntas como referencia sin exigir todas por chat. Homologar siete categorías y servicios múltiples; comprobar opciones exactas del formulario vigente antes de implementar. Reutilizar lógica Apps Script/Gmail mediante interfaz privada a definir; escritura directa en Sheets no dispara activador Forms. Mantener 16 columnas A:P y revisar propuesta Q/R antes de cambiar. Datos mínimos, aviso, atención humana, motor propio de reglas sin IA; sin otro formulario ni CRM. [Plan WhatsApp v1.7](WEB-019-WHATSAPP-CAPTURE-MVP.md#20-cierre-de-transporte-y-adopción-de-kapso--cp-web-022-2026-12-12). No se modifican formulario, script, hoja, permisos, web ni publicación. WEB-012/013 siguen abiertos.
+
+## CP-WEB-036 — Estado del circuito Forms (2026-12-12)
+
+Google Forms conserva posición principal, enlace original y circuito Apps Script/Sheets/Gmail; E2E LIVE de control previo PASS, no repetido. CTA WhatsApp nativo independiente y aviso integral v1.1 publicados con autorización CP-WEB-034, ajuste CP-WEB-035; folio/confirmación solo Forms, chat humano sin escritura automática en Sheets. El aviso público integral v1.1 es vigente; no se presume actualización de propiedades del script, etiqueta de versión guardada en Forms ni cierre de WEB-012/013. Revisar coherencia de versiones del circuito Forms cuando corresponda, sin cambiar configuración en este checkpoint. [Plan maestro v2.6](WEB-019-WHATSAPP-CAPTURE-MVP.md#29-cierre-del-cta-nativo-y-handoff--cp-web-036-2026-12-12).
