@@ -140,3 +140,5 @@ Plan A / DEC-WEB-015 vigente. Usuario confirma actualización del mensaje prelle
 **CP-WEB-033.** Aviso integral v1.1 con Meta y Kapso listo para aprobación. [Candidata y condiciones de publicación](product/CHECKPOINTS.md#cp-web-033--aviso-integral-v11-listo-para-aprobación).
 
 **CP-WEB-034.** WEB-021-NATIVE y el aviso v1.1 aprobados para publicación por el responsable. [Registro de aprobación](product/CHECKPOINTS.md#cp-web-034--aprobación-de-web-021-native-y-del-aviso-v11).
+
+**CP-WEB-035.** Ajuste visual del botón secundario de WhatsApp. [Medidas y contraste verificados](product/CHECKPOINTS.md#cp-web-035--identidad-visual-del-botón-de-whatsapp).
