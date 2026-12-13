@@ -78,3 +78,16 @@ Portafolio FRACXA existente → cuenta WhatsApp/número → integración Kapso; 
 ## Validación parcial — CP-WEB-026
 
 Conexión Meta → Kapso y app PASS, Inbox recibe; respuesta desde Inbox FAIL Business Account locked, causa/código pendientes. El webhook interno Kapso tiene verificación/suscripción PASS; 0 webhooks propios empresariales, Worker Sandbox no intervino. WEB-019 BLOCKED por WA-INC-004 (fallo de envío empresarial Business Account locked en Kapso; código numérico por confirmar); G1 NO-GO temporal. Incorporación y recepción Inbox PASS; entrega saliente FAIL. WA-INC-003 RESOLVED operativo para incorporación, WA-INC-002 MITIGATED sin revocación anterior acreditada, WA-INC-001 (131031 YCloud) archivado sin resolución causal; WEB-019-SB DONE/PASS, WEB-019-YC CLOSED; WEB-020/021 BLOCKED por gates. Mantener separación: Forms → Sheets/Gmail funcional, atención manual candidata independiente si se valida y autoriza. Chatbot no desplegado. Facturación directa Meta seleccionada, pago pendiente; no cambios de recursos. [Viabilidad y gates](WEB-019-WHATSAPP-CAPTURE-MVP.md#24-validación-parcial-y-bloqueo-de-envío--cp-web-026-2026-12-12).
+
+## Estrategia de integración comercial — CP-WEB-027 / DEC-WEB-015
+
+WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por registro Kapso); G1 NO-GO temporal. Incorporación y recepción Inbox PASS; entrega saliente FAIL. Solicitud interna de escalamiento abierta; caso Meta Direct Support aún no presentado según última respuesta. Causa y remedio pendientes. WEB-019-SB DONE/PASS, WEB-019-YC CLOSED, WEB-020/021 BLOCKED. DEC-WEB-015: intentar recuperar API Kapso como integración preferente con futuro CRM independiente; contingencia WhatsApp Business nativo y registro manual, condicionada a prueba y autorización. Forms/Sheets/Gmail intactos. No construir CRM ni publicar todavía.
+
+Arquitectura objetivo conceptual, no implementada:
+
+- Base actual: web → Forms → Apps Script → Sheets/Gmail, independiente de Meta.
+- Ruta preferente futura: WhatsApp Business ↔ Kapso Coexistence ↔ adaptador API/webhooks propio ↔ base de clientes y oportunidades/CRM (atención humana y bot de reglas opcional, sujetos a gates).
+- Contingencia: WhatsApp Business nativo → atención humana y registro manual en base existente/futura, si funcionamiento y uso autorizado se validan; si no, Forms/correo. No automatización no oficial ni elusión de restricciones.
+- CRM separado de proveedores/canales; no seleccionar D1, PostgreSQL u otro motor, ni desarrollar portal, migraciones o backend por este checkpoint. Definir modelo, permisos, privacidad, dedup, retención y recuperación en fase propia. Mantener A:P y Forms. La sincronización entrante/eco semiautomática durante bloqueo es solo hipótesis a validar y autorizar más adelante.
+
+[Plan maestro v2.2](WEB-019-WHATSAPP-CAPTURE-MVP.md#25-escalamiento-y-estrategia-de-integración-comercial--cp-web-027-2026-12-12).
