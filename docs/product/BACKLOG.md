@@ -29,6 +29,7 @@
 | WEB-020 | P4/P5 piloto WhatsApp | Chatbot propio de reglas homologado con Google Forms y registro Sheets/Gmail; QA E2E, regresión y recuperación (G2) | 019 G1 PASS | BLOCKED |
 | WEB-021 | P5 piloto WhatsApp | CTA y aviso, seguridad, aceptación visual, build/deploy y operación autorizada Preview v0.4 (G3) | 020 G2 PASS, 012/013, aprobación expresa | BLOCKED |
 | WEB-021-NATIVE | P5 incremento independiente | CTA nativo mínimo en Contacto, preserva Forms; QA y aprobación publicación | DEC-WEB-016, alcance nativo autorizado en CP-WEB-034 | DONE — CP-WEB-034/035, PR #27/#28, 381dd0a, Actions 49053271089 SUCCESS; [CP-WEB-036](CHECKPOINTS.md#cp-web-036--2026-12-12--consolidación-del-portal-y-handoff-kapso) |
+| WEB-037 | Identidad visual | Aplicar la paleta XAVA al portal FRACXA | CP-WEB-036 y distribución aprobada | REVIEW — [CP-WEB-037](CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa) |
 
 Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/contabilidad, automatizaciones complejas, cobros, adjuntos de clientes sin diseño de seguridad. Registrar nueva decisión si se incorporan.
 
