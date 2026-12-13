@@ -206,3 +206,27 @@ Base `agent/initial-mvp` en `17240d4`. La rama local `agent/web-021-native` aña
 - Chrome local, anchos de 320, 390, 768 y 1440 px, con Forms deshabilitado y con destino sintético habilitado. En los ocho casos se verificaron el destino oficial del enlace, el estado o destino de Forms, la separación vertical, el ajuste al ancho, la altura de al menos 44 px, el foco visible con teclado y el acceso al aviso.
 - La carga inicial no solicitó recursos de wa.me. La prueba local no envió formularios ni mensajes. La recepción y la respuesta manual corresponden a la prueba del autor en CP-WEB-030.
 - Antes de publicar quedan pendientes la conformidad del responsable sobre la cobertura del aviso para WhatsApp y la capacidad de atención, además de la autorización expresa para exponer el enlace, fusionar y desplegar. WEB-012/013 conservan sus pendientes y el gate de automatización sigue abierto.
+
+## CP-WEB-032 — Cobertura del aviso y validaciones del canal nativo
+
+Revisión documental sobre CP-WEB-031 (`b0a6907`). Se recuperó el aviso integral v1.0 de la fuente local de la candidata cotejada en CP-WEB-013. El apartado del responsable delimita la recepción al formulario. Las finalidades ya incluyen contacto y seguimiento, pero el teléfono se describe como opcional, el texto presupone un folio y la lista de proveedores solo describe el circuito Google. La cobertura expresa del chat es insuficiente. El aviso vigente sigue en v1.0.
+
+**Texto propuesto para aprobación del responsable**
+
+1. En el apartado del responsable, sustituir «a través del formulario de contacto» por «a través del formulario de contacto o, si usted inicia una conversación, por WhatsApp Business».
+2. En «Datos personales y finalidades», introducir la descripción actual de datos y folio con «En el formulario de contacto,». Añadir un párrafo separado: «Si nos escribe por WhatsApp Business, utilizamos su número de teléfono, el nombre de perfil que esté visible y el contenido de sus mensajes para atender su consulta y darle seguimiento. Por favor, tampoco envíe por chat datos sensibles, identificaciones, información financiera o bancaria ni archivos adjuntos». En el párrafo de finalidades, precisar que la asignación de folio y la confirmación de recepción corresponden al formulario. Extender «en este canal» a «en ambos canales».
+3. En «Uso de proveedores y acceso a los datos», cambiar «El canal utiliza» por «El formulario de contacto utiliza». Antes de la frase sobre procesamiento o almacenamiento fuera de México, añadir: «Para la atención humana por chat utilizamos WhatsApp Business, un servicio de Meta por el que se transmiten los mensajes».
+
+El plazo general de conservación y el procedimiento ARCO están redactados para las solicitudes. Antes de adoptar el texto, corresponde al responsable confirmar que puede aplicar esos controles a los chats, que la descripción de proveedores coincide con quienes pueden recibir los mensajes en la configuración vigente y que hay capacidad de atención. La revisión se limita al texto del aviso y al canal nativo.
+
+**Validación funcional reportada por el usuario**
+
+| Comprobación | Evidencia |
+|---|---|
+| Enlace oficial | Abrió la conversación con FRACXA en WhatsApp Web. |
+| Mensaje prellenado | El usuario confirmó el mensaje sugerido. CP-WEB-030 registra «¡Hola! Me gustaría recibir información sobre los servicios de FRACXA Ingeniería Civil.». |
+| Recepción | La cuenta empresarial recibió el mensaje de prueba. |
+| Respuesta manual | El usuario confirmó la respuesta desde la cuenta empresarial. |
+| Bienvenida automática | El usuario confirmó la bienvenida al primer contacto en esta revisión, posterior a CP-WEB-030. |
+
+Las cinco comprobaciones son confirmaciones del usuario. La prueba local de interfaz está registrada en CP-WEB-031. No se repitieron envíos ni se verificó el funcionamiento de la API. Google Forms conserva la captación principal y WhatsApp la atención secundaria. Cambios exclusivamente documentales, pendientes de aprobación.
