@@ -151,3 +151,5 @@ P0 cerrado. Referencia funcional verificada: `eca456e658e3e27e987fe1c4c1eb6edd5a
 Seguir la ruta detallada en [`docs/product-roadmap.md`](docs/product-roadmap.md): identidad final, material real, casos verificados, dominio/correo, formulario funcional, base de solicitudes y clientes, folios, confirmación automática por correo, seguridad, SEO, analytics, QA y **Production v1.0**.
 
 No debe iniciarse una nueva versión automáticamente después de la auditoría.
+
+**CP-WEB-040 — siguiente ajuste visual:** WEB-040 / DEC-WEB-020 — ajuste cromático del logotipo web FRACXA: azul marino #041426, turquesa #10B9BD y turquesa claro #63D5D5; blanco #FFFFFF para texto/isotipo exterior sobre oscuro. Dirección cromática aceptada por el responsable; asignación HEX propuesta para implementación y revisión visual. Eliminar naranja/amarillo del logo exclusivamente; preservar geometría, composición horizontal, tipografía, fondos, CTA amarillo y WhatsApp verde. READY para Codex, no implementado ni publicado. CP-WEB-039 comercial intacto. [Especificación WEB-040](docs/product/WEB-040-LOGOTIPO-TURQUESA.md).

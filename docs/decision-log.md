@@ -162,3 +162,7 @@ WEB-019 BLOCKED / WA-INC-004 OPEN (131031 confirmado por registro Kapso); G1 NO-
 ## DEC-WEB-019 — Pausa operativa y revisión financiera (2026-12-13)
 
 **Acuerdo operativo:** suspender temporalmente trabajo de integración Kapso, preservar Coexistence y activos, mantener Forms y WhatsApp nativo en alcance autorizado. Priorizar WA-INC-005 y continuar escalamiento por soporte de ambas incidencias. Revisión manual prevista para 20/12/2026 tras fecha de expiración estimada 19/12 reportada por asistente Meta; plazo no corroborado ni garantía. No verificar empresa, alterar permisos, sustituir tarjeta, eliminar activos, realizar nuevos envíos ni cambios experimentales. Consultar al banco por cargos/posibles restricciones, sin afirmar acción realizada. Cierre WA-INC-005 solo tras comprobar retirada y estado de cargos/autorizaciones; G1 sigue NO-GO. No se cancela Plan A. [Plan maestro v2.8](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#31-pausa-operativa-y-revisión-financiera--cp-web-039-2026-12-13).
+
+## DEC-WEB-020 — Logotipo FRACXA en azul marino y turquesa (2026-12-14)
+
+**APPROVED — dirección cromática y preparación de handoff:** eliminar naranja y amarillo del logo y reutilizar los turquesas XAVA. Mantener geometría y marca FRACXA. Mapeo HEX propuesto en [Especificación WEB-040](product/WEB-040-LOGOTIPO-TURQUESA.md) para revisión visual, no aprobación de implementación ni despliegue. Complementa DEC-WEB-017 y sustituye su conservación de naranja exclusivamente para WEB-040. No cambia colores de la web fuera de logo ni gates comerciales.

@@ -1,6 +1,6 @@
 # Backlog inicial — producto digital
 
-**Corte:** 2026-12-13. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
+**Corte:** 2026-12-14. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
 
 | ID | Fase | Entregable / criterio de aceptación | Depende de | Estado |
 |---|---|---|---|---|
@@ -30,6 +30,7 @@
 | WEB-021 | P5 piloto WhatsApp | CTA y aviso, seguridad, aceptación visual, build/deploy y operación autorizada Preview v0.4 (G3) | 020 G2 PASS, 012/013, aprobación expresa | BLOCKED |
 | WEB-021-NATIVE | P5 incremento independiente | CTA nativo mínimo en Contacto, preserva Forms; QA y aprobación publicación | DEC-WEB-016, alcance nativo autorizado en CP-WEB-034 | DONE — CP-WEB-034/035, PR #27/#28, 381dd0a, Actions 49053271089 SUCCESS; [CP-WEB-036](CHECKPOINTS.md#cp-web-036--2026-12-12--consolidación-del-portal-y-handoff-kapso) |
 | WEB-037 | Identidad visual | Aplicar la paleta XAVA al portal FRACXA | CP-WEB-036 y distribución aprobada | DONE — publicado, verificado y aceptado visualmente por el responsable en [CP-WEB-037](CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa) |
+| WEB-040 | Identidad visual | [Especificación WEB-040](WEB-040-LOGOTIPO-TURQUESA.md) — recolor del SVG horizontal, QA visual y aceptación | WEB-037 / DEC-WEB-020 | READY — handoff Codex, sin implementación ni publicación |
 
 Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/contabilidad, automatizaciones complejas, cobros, adjuntos de clientes sin diseño de seguridad. Registrar nueva decisión si se incorporan.
 
@@ -84,3 +85,6 @@ P1 cerrado; demo v0.2 desplegada (CP-WEB-009/010). Excepción aprobada DEC-WEB-0
 **CP-WEB-038:** CP-WEB-038 — WEB-019 BLOCKED / WA-INC-004 OPEN (131031 reproducido con WABA AVAILABLE); G1 NO-GO. WA-INC-005 OPEN: método de pago añadido en prueba autorizada, Meta rechazó retirarlo; saldo visible 0 MXN, cargos/autorizaciones pendientes no descartados. BUSINESS LIMITED / 141010 según correo Kapso; causalidad del 131031 no demostrada. Solicitudes técnica y financiera separadas, autorización de escalamiento enviada; no hay casos Meta acreditados. Prioridad: retirada segura del método de pago, preservar activos y no repetir pruebas ni cambios financieros. Portal CP-WEB-037 (`37f40d8`), Forms y canal nativo conservados; WEB-020/021 automatizado BLOCKED. [Plan maestro v2.7](WEB-019-WHATSAPP-CAPTURE-MVP.md#30-auditoría-y-reclamación-financiera--cp-web-038-2026-12-13).
 
 **CP-WEB-039:** CP-WEB-039 — pausa operativa acordada; WEB-019 BLOCKED, G1 NO-GO, WA-INC-004/005 OPEN. Asistente automatizado de Meta reporta restricción de antigüedad de administrador desde 2026-12-12, fin estimado 2026-12-19; diagnóstico no corroborado, no garantiza retirada. Revisión manual el 2026-12-20 (Monterrey), previa consulta de soporte, saldo/autorizaciones y estado de restricción. Prioridad WA-INC-005; mantener casos solicitados a Kapso, sin referencias Meta acreditadas al corte. Sin nuevas pruebas de envío, verificación empresarial, cambios de permisos, pagos, reemplazo de método, eliminación de activos ni desconexión. Portal y captación nativa autorizada intactos. [Plan maestro v2.8](WEB-019-WHATSAPP-CAPTURE-MVP.md#31-pausa-operativa-y-revisión-financiera--cp-web-039-2026-12-13).
+
+
+**CP-WEB-040:** WEB-040 / DEC-WEB-020 — ajuste cromático del logotipo web FRACXA: azul marino #041426, turquesa #10B9BD y turquesa claro #63D5D5; blanco #FFFFFF para texto/isotipo exterior sobre oscuro. Dirección cromática aceptada por el responsable; asignación HEX propuesta para implementación y revisión visual. Eliminar naranja/amarillo del logo exclusivamente; preservar geometría, composición horizontal, tipografía, fondos, CTA amarillo y WhatsApp verde. READY para Codex, no implementado ni publicado. CP-WEB-039 comercial intacto.
