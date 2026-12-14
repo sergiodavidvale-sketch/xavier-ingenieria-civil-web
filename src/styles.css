@@ -132,7 +132,7 @@ a {
 .brand-mark {
   width: 34px;
   height: 34px;
-  fill: var(--white);
+  fill: currentColor;
 }
 
 .brand-mark__accent {
@@ -1462,7 +1462,7 @@ a {
 .site-header { border-color: var(--steel-150); }
 .site-header--scrolled { height: 76px; }
 @media (max-width: 760px) { .site-header--scrolled { height: 66px; } }
-.brand-mark, .brand--footer .brand-mark { width: clamp(164px, 17vw, 190px); height: auto; flex: none; }
+.brand-mark, .brand--footer .brand-mark { width: clamp(238px, 20vw, 260px); height: auto; flex: none; }
 .nav a, .nav a:hover, .nav a:focus-visible, .menu-toggle { color: var(--navy-950); }
 .nav a:last-child { border: 1px solid var(--steel-500); padding: 8px 18px; }
 .hero { margin-top: 76px; min-height: 480px; height: clamp(480px,41vw,640px); background: var(--navy-950); color: var(--white); }
@@ -1489,7 +1489,8 @@ a {
 .projects .section-heading > p, .process__heading > p,
 .process .eyebrow, .process__flow span, .process__flow li > p { color: var(--steel-100); }
 .process .eyebrow span { background: var(--cyan-300); }
-.site-header .brand { color: #2B2E34; }
+.site-header .brand { color: var(--navy-950); }
+.brand--footer { color: var(--white); }
 .hero__actions { gap: 10px; }
 :focus-visible { outline: 3px solid var(--cyan-500); outline-offset: 3px; }
 @media (max-width: 900px) and (min-width: 761px) {
