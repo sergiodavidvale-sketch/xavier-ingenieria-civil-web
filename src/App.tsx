@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import brandLogo from '../docs/product/references/FRACXA_logo_referencia_WEB040.png'
 import survey from './assets/fracxa/topografia.webp'
 import planning from './assets/fracxa/planeacion.webp'
 import hall from './assets/fracxa/nave.webp'
@@ -471,14 +472,7 @@ function SectionHeading({ kicker, title, copy }: { kicker: string; title: ReactN
 }
 
 function BrandMark() {
-  return <svg className="brand-mark" viewBox="0 0 194 50" aria-hidden="true">
-    <path fill="currentColor" d="M2 15 34 1v9L11 20v25l-9 4Z" />
-    <path fill="#D7651F" d="m11 25 23-10v9l-14 6v9l-9 5Z" /><path fill="#9c4317" d="m11 25 9 5v9l-9 5Z" />
-    <g fill="currentColor" transform="translate(45 9)">
-      <path d="M0 0h19v5H6v5h11v5H6v7H0zm22 0h12q9 0 9 8 0 5-5 7l7 7h-8l-7-7h-2v7h-6zm6 5v5h6q3 0 3-2.5T34 5zM46 22 56 0h7l10 22h-7l-2-5h-10l-2 5zm10-10h6l-3-7zM95 1v6q-4-2-8-2-7 0-7 6t7 6q4 0 8-2v6q-4 2-9 2-13 0-13-12T86-1q5 0 9 2zM98 0h7l18 22h-8zM123 22l10-22h7l10 22h-7l-2-5h-10l-2 5zm10-10h6l-3-7z" />
-      <path fill="#D7651F" d="M115 0h8l-18 22h-8Z" />
-    </g><text x="45" y="44" fill="currentColor" fontSize="9" letterSpacing="3.5" fontFamily="Arial,sans-serif">INGENIERÍA CIVIL</text>
-  </svg>
+  return <img className="brand-mark" src={brandLogo} width="2172" height="724" alt="" />
 }
 
 function ArrowIcon() {
