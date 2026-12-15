@@ -82,3 +82,14 @@ Fuentes DOM-E29: [facturación estática](https://developers.cloudflare.com/work
 | DOM-E34 | Aprobación expresa del responsable | DEC-WEB-023: fixture público sin captación Forms/WhatsApp; adecuación local y persistencia autorizadas | Nuevo paquete/custodia/QA pendientes; no infraestructura |
 
 [Informe](WEB-009-D-LOCAL-VALIDATION.md) y [handoff](WEB-009-D-FIXTURE-CODEX.md). No guardar aprobaciones de comandos, secretos o rutas privadas.
+
+## CP-WEB-052 — fixture y aceptación (2026-12-15)
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E35 | Informe Codex CP051 definitivo | 6 grupos de pruebas PASS reportados; Forms/WhatsApp inactivos y cero solicitudes externas/ventanas nuevas | No reproducción independiente; no QA remoto |
+| DOM-E36 | Inventario/hash reportados | TAR 4,096,000 bytes, 15 entradas, 4,079,131 bytes; SHA-256 06722e03e0c7bb228df990c389220bec83db68046eead6352a8af751ee81d052 | TAR no recibido por agente documental, custodia temporal |
+| DOM-E37 | Confirmación del responsable | Diseño conservado y botones inactivos aceptados visualmente | Aceptación local, no remota ni productiva |
+| DOM-E38 | Confirmación del responsable | Estrategia de custodia en carpeta privada del servidor personal fuera de Git público aprobada | Ruta concreta, copia y verificación persistente pendientes; no autoriza infraestructura |
+
+[Informe](WEB-009-D-FIXTURE-VALIDATION.md) y [handoff de custodia](WEB-009-D-CUSTODY-CODEX.md).
