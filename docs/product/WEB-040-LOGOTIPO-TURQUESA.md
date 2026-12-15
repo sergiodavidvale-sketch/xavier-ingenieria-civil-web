@@ -16,6 +16,14 @@ Chrome local mostró la imagen con proporción 3:1 en los tres anchos, en el enc
 
 Pasaron `npm run check` y `git diff --check`. La aprobación visual y la publicación son decisiones pendientes.
 
+## Refinamiento de navegación · REVIEW
+
+Comparación con la candidata bbc6929. Tras probar 16, 17 y 18 px, la fila horizontal usa Source Sans 3 semibold (600) de 16 a 18 px. A 761 px, la prueba de 18 px dejaba solo 7 px entre marca y navegación. La combinación final deja 45 px a ese ancho y amplía la separación entre enlaces hasta 32 px en escritorio. El botón Contacto comparte el eje vertical del logotipo, tiene borde acero y responde al puntero con fondo azul y borde turquesa. El foco de teclado añade un contorno turquesa de 3 px.
+
+[Escritorio, incluye foco](references/web-040/navegacion-1440.png) · [Tablet](references/web-040/navegacion-820.png) · [Móvil, incluye menú abierto](references/web-040/navegacion-390.png).
+
+Validado en Chrome a 390, 761, 820, 901, 1025 y 1440 px, con apertura del menú móvil y recorrido de teclado hasta Contacto en escritorio. Pasaron `npm run check` y `git diff --check`. Pendiente de aprobación visual.
+
 ## Historial de la candidata anterior
 
 La instrucción del responsable sustituye el recoloreado previsto en CP-WEB-040. La [referencia visual aportada](references/FRACXA_logo_referencia_WEB040.png) fija el isotipo, el divisor, el dibujo de las letras, la X completa en turquesa y el descriptor con sus dos líneas. DEC-WEB-020 aporta la dirección cromática de XAVA. La referencia se conserva a su resolución original de 2172 × 724 px.
