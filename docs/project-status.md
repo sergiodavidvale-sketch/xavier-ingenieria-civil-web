@@ -1,4 +1,4 @@
-# FRACXA — Project Status (CP-WEB-037 publicado y aceptado)
+# FRACXA — Project Status (CP-WEB-042 visual / CP-WEB-043 documental)
 
 ## P1 cerrado / demo pública autorizada — 2026-12-09
 
@@ -10,7 +10,7 @@
 
 ## Current version
 
-FRACXA Preview v0.3 — publicada, identidad cromática CP-WEB-037 aceptada, CTA habilitado y aviso colapsable. Lead Capture MVP v0.4 en LIVE para pruebas de control: E2E funcional desde web PASS. Publicación de captación general no acreditada; no Production v1.0. V4-B recuperable como Demo v1.0.
+FRACXA Preview v0.3 — publicada, identidad y encabezado CP-WEB-042 aceptados, CTA habilitado y aviso colapsable. Lead Capture MVP v0.4 en LIVE para pruebas de control: E2E funcional desde web PASS. Publicación de captación general no acreditada; no Production v1.0. V4-B recuperable como Demo v1.0.
 
 ## Current deployment
 
@@ -32,7 +32,7 @@ P0 y P1 cerrados. WEB-004 DONE. WEB-010 REVIEW (MVP funcional, requisitos restan
 - Proyectos destacados demostrativos.
 - Storytelling de concepto, visualización y ejecución.
 - Visualización y planeación técnica.
-- Secciones corporativas, proceso y contacto mediante Google Forms; aviso integral v1.0 colapsable.
+- Secciones corporativas, proceso y contacto mediante Google Forms; aviso integral v1.1 colapsable.
 - Navegación y layout responsive en desktop, tablet y móvil.
 - Build y publicación estática mediante GitHub Pages.
 - Registro de solicitudes, folio, confirmación al solicitante y aviso al responsable comercial, validados en pruebas de control LIVE.
@@ -166,3 +166,5 @@ CP-WEB-039 — pausa operativa acordada; WEB-019 BLOCKED, G1 NO-GO, WA-INC-004/0
 **WEB-040 — DONE (CP-WEB-042).** Encabezado aprobado, publicado en Pages y comprobado en móvil, tablet y escritorio. [Especificación WEB-040](product/WEB-040-LOGOTIPO-TURQUESA.md).
 
 **CP-WEB-041 — estado comercial vigente:** CP-WEB-041 — Kapso confirma por correo del 14/12/2026, 12:34:03 Monterrey, que Meta Direct Support recibió un caso combinado para WA-INC-004 (131031) y WA-INC-005 (retirada del último método de pago). Referencia única custodiada en Gmail privado; no hay casos separados. Pendiente respuesta de Meta, causa de bloqueo, restricción de siete días, cargos/autorizaciones y procedimiento de retirada. WEB-019 BLOCKED, G1 NO-GO; ambas incidencias OPEN; WA-INC-005 prioritaria. Pausa y revisión manual 20/12 vigentes salvo solución segura anterior. Sin nuevas pruebas ni cambios de activos/pagos. Recepción y envío nativo operativos según Kapso; envío Inbox no revalidado. [Plan maestro v2.9](product/WEB-019-WHATSAPP-CAPTURE-MVP.md#32-caso-combinado-ante-meta--cp-web-041-2026-12-14).
+
+**CP-WEB-043 — dominio corporativo:** WEB-009 IN_PROGRESS (solo planificación documental), CP-WEB-043 / DEC-WEB-021. Dominio fracxa.com adquirido en Spaceship el 2026-12-15 según confirmación del responsable y visto bueno de su hermano; USD 3.80 cotizados con ICANN, renovación anunciada USD 10.68 más posibles cuotas/impuestos. Compra final, titularidad efectiva y fecha de vencimiento pendientes de evidencia privada. Cloudflare es candidato, no proveedor definitivo aprobado. Próxima acción WEB-009-A: corroborar registro y gobernanza por lectura; B: evaluar alternativas y aprobar arquitectura antes de configurar. DNS, hosting y activación NO-GO; sin nuevo gasto ni cambio de publicación. WEB-008, WEB-012/013, WEB-016/017 y gates originales conservados; correo corporativo diferido de la intervención inmediata, cierre WEB-009 condicionado a resolución o aplazamiento formal. WEB-019 sigue BLOCKED; no se modifica su alcance. [Plan maestro WEB-009 v1.0](product/WEB-009-DOMAIN-HOSTING.md).
