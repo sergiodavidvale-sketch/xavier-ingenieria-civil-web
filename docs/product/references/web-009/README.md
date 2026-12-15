@@ -71,3 +71,14 @@ DOM-E23–E26 resuelven los controles administrativos acordados de A y actualiza
 | DOM-E30 | Handoff preparatorio Codex y propuesta de autorización | Creación inicial por responsable previa autorización, Editor individual posterior; nombre propuesto fracxa-preview | No se ha creado ni probado recurso/token; no autorización de D |
 
 Fuentes DOM-E29: [facturación estática](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [límites](https://developers.cloudflare.com/workers/platform/limits/), [roles Workers](https://developers.cloudflare.com/workers/authorization/workers/), [autorización](https://developers.cloudflare.com/workers/authorization/). [Handoff](WEB-009-D-CODEX-HANDOFF.md). No anexar capturas ni identificadores privados.
+
+## CP-WEB-051 — validación local y modalidad de ensayo (2026-12-15)
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E31 | Informe Codex B/D | Wrangler 4.173.1/Node 22.23.5; build/check, HTTP/integridad, noindex/404, Chrome y recuperación local PASS reportados | No repetidos por agente; loopback |
+| DOM-E32 | Inventario/hash reportados | 15 archivos, 4,079,809 bytes; TAR 4,096,000; SHA-256 dd2bf98839548d431fa01ae3be8c9e181cb9f3961a2783d16e6e001f33f6dd03; Forms ficticio, WhatsApp real | Solo loopback; TAR/manifiesto no recibidos; custodia temporal |
+| DOM-E33 | Diagnóstico permisos Codex | Sin credencial disponible; creación neutra, permiso individual y rollback propuestos | Permiso efectivo, creación, token, TLS y rollback remoto NOT_RUN |
+| DOM-E34 | Aprobación expresa del responsable | DEC-WEB-023: fixture público sin captación Forms/WhatsApp; adecuación local y persistencia autorizadas | Nuevo paquete/custodia/QA pendientes; no infraestructura |
+
+[Informe](WEB-009-D-LOCAL-VALIDATION.md) y [handoff](WEB-009-D-FIXTURE-CODEX.md). No guardar aprobaciones de comandos, secretos o rutas privadas.
