@@ -19,6 +19,12 @@ For any product, brand, content, website or commercial-function task:
 5. Keep all real leads, credentials and private customer records out of this public repository. Do not activate paid services or real data collection without approval.
 6. Documentation-only checkpoints require link, consistency, privacy and diff checks; record build/browser tests as NOT_RUN if not performed.
 
+## Continuidad de producto: mínimo control útil (2026-12-15)
+
+- Preferir Codex para ejecución técnica y ChatGPT para estrategia, revisión y persistencia documental; responsable autoriza operaciones críticas y acepta resultados.
+- Recuperar última fuente rectora y evidencias pertinentes, no todo el historial ni repetir pruebas PASS sin cambio de artefacto, entorno o evidencia de fallo. Agrupar controles compatibles; registrar checkpoints por resultados reales o decisiones sustantivas, no por microacciones. Mantener estado y backlog alineados; no generar nuevos planes/protocolos por defecto.
+- No ejecutar cambios críticos sin autorización, acceso, alcance, costo y reversión aplicables. Si cuota/acceso insuficiente, parar en estado recuperable. Para WEB-009 consultar la sección de continuidad vigente del [plan maestro](docs/product/WEB-009-DOMAIN-HOSTING.md); sus hitos históricos no son instrucciones actuales.
+
 ## Corporate memory recovery
 
 For any task related to corporate formation, shareholders, capital, notary work, SAT, banking, IMSS, SIROC, public procurement, legal identity, corporate contact data, or formalization status:
