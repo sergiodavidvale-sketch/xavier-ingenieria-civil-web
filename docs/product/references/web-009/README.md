@@ -49,3 +49,14 @@ DOM-E15: [informe de Codex y revisión](WEB-009-B-PREFLIGHT-CODEX.md), versión 
 | DOM-E22 | Account home FRACXA | Pantalla inicial sin recursos visibles | Inventario preliminar; listas específicas pendientes |
 
 No anexar capturas originales ni datos privados. Evidencia de cuenta aportada por responsable, no acceso directo del agente. No confundir verificación del usuario Cloudflare con verificación del registrante Spaceship. No se crea Worker ni zona por este checkpoint.
+
+## CP-WEB-049 — RDAP, contacto y gobernanza (2026-12-15)
+
+| ID | Fuente aportada | Resultado | Límite |
+|---|---|---|---|
+| DOM-E23 | Captura ICANN Lookup/RDAP | fracxa.com, clientTransferProhibited, launch1.spaceship.net y launch2.spaceship.net; creación 2026-12-15, vencimiento 2027-12-15; datos registrante redactados, servicio de privacidad visible | Consulta por responsable, no consulta directa del agente; no acredita verificación de correo ni DNSSEC por sí sola |
+| DOM-E24 | Captura Spaceship Contactos de Dominio | Privado seleccionado; cuatro roles configurados; renovación activa; concordancia con RDAP | No publicar datos de contacto ni inferir titularidad societaria |
+| DOM-E25 | Capturas Alf y chat humano de soporte Spaceship, 15/12/2026 | Alf no mostró Pending Verification; agente humano confirmó información de contacto ya verificada y ninguna acción adicional necesaria | Confirmación de soporte en respuesta a consulta específica; no acceso directo ni modificación solicitada |
+| DOM-E26 | Confirmación expresa del responsable en conversación | Custodia privada del recibo original, responsabilidad administrativa/renovación/accesos y acceso privado al material de recuperación | Declaración, sin inspección del almacén ni ensayo completo de recuperación; segundo responsable no designado |
+
+DOM-E23–E26 resuelven los controles administrativos acordados de A y actualizan DOM-E01/E05/E06/E10/E12. Conservar evidencia sensible fuera de Git; no anexar capturas, datos personales, códigos, identificadores ni ubicaciones de respaldo.
