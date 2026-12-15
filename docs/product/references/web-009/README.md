@@ -60,3 +60,14 @@ No anexar capturas originales ni datos privados. Evidencia de cuenta aportada po
 | DOM-E26 | Confirmación expresa del responsable en conversación | Custodia privada del recibo original, responsabilidad administrativa/renovación/accesos y acceso privado al material de recuperación | Declaración, sin inspección del almacén ni ensayo completo de recuperación; segundo responsable no designado |
 
 DOM-E23–E26 resuelven los controles administrativos acordados de A y actualizan DOM-E01/E05/E06/E10/E12. Conservar evidencia sensible fuera de Git; no anexar capturas, datos personales, códigos, identificadores ni ubicaciones de respaldo.
+
+## CP-WEB-050 — inventarios y estrategia de permisos (2026-12-15)
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E27 | Captura Domains Overview cuenta FRACXA | No data available, sin zonas visibles | No acceso directo del agente; no agregar dominio |
+| DOM-E28 | Captura Workers & Pages, Show all, cuenta FRACXA | No projects found; fracxa.workers.dev asignado; consumo diario 0/100000 solicitudes y 0/200000 eventos; Access requiere Zero Trust | No implica URL de preview existente; no activar Zero Trust; IDs omitidos |
+| DOM-E29 | Documentación oficial consultada 15/12/2026 | Assets estáticos gratuitos e ilimitados, Free 20000 archivos/versión, 25 MiB por archivo; 100000 invocaciones dinámicas/día; roles Admin producto para creación, Editor individual existente para despliegue | No garantiza condiciones futuras ni permisos efectivos; no confundir invocaciones con visitas estáticas |
+| DOM-E30 | Handoff preparatorio Codex y propuesta de autorización | Creación inicial por responsable previa autorización, Editor individual posterior; nombre propuesto fracxa-preview | No se ha creado ni probado recurso/token; no autorización de D |
+
+Fuentes DOM-E29: [facturación estática](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [límites](https://developers.cloudflare.com/workers/platform/limits/), [roles Workers](https://developers.cloudflare.com/workers/authorization/workers/), [autorización](https://developers.cloudflare.com/workers/authorization/). [Handoff](WEB-009-D-CODEX-HANDOFF.md). No anexar capturas ni identificadores privados.
