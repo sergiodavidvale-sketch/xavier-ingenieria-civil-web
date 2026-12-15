@@ -39,3 +39,7 @@ Antes de proponer cambios de facturación, identidades, activos, vinculación de
 ## Plantilla de checkpoint
 
 Fecha | fase/tarea | rama/PR/commit | objetivo | decisiones | qué se hizo | qué se comprobó (con evidencia) | qué no se comprobó | pendientes/bloqueos | próxima acción | estado de publicación. No copiar todo el chat: conservar decisiones, requisitos y resultados.
+
+## Regla de mínima intervención y persistencia (2026-12-15)
+
+Aplicar el mínimo control útil: reutilizar evidencias vigentes, ejecutar solo verificaciones afectadas o necesarias para el gate siguiente y agrupar operaciones compatibles sin fusionar autorizaciones distintas. No repetir auditorías, recompilar artefactos aceptados, investigar proveedores ya elegidos, crear servicios o abrir checkpoints por lectura, instrucciones o microacciones. Una sola evidencia por hito real, con referencia al commit/PR y límites; mantener estados y backlog coherentes. Codex ejecuta preferentemente las operaciones técnicas; ChatGPT consolida documentación a partir de salidas reales; el responsable conserva autorización y aceptación. Si falta cuota, acceso o reversibilidad aplicable, detenerse en estado seguro; no improvisar cambios manuales ni conceder privilegios amplios. Esta regla no suprime controles de seguridad, gates ni autorización explícita. Para merges exclusivamente documentales que no deban publicar Pages, usar [skip ci] y comprobar ausencia de ejecución del workflow de despliegue.
