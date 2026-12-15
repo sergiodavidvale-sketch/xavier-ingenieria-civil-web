@@ -304,3 +304,5 @@ Fuente: correo Kapso 14/12 a las 12:34:03 Monterrey; contraste con respuesta 13/
 ## WEB-040 — Candidata local para revisión visual
 
 El responsable aportó una nueva referencia arquitectónica y sustituyó el alcance de CP-WEB-040. Se implementó un SVG compartido para encabezado, footer y menú móvil. La [especificación actualizada](WEB-040-LOGOTIPO-TURQUESA.md) conserva la referencia, las tres comparativas y la validación local. Pendientes aprobación visual y autorización de publicación.
+
+**WEB-040 · REVIEW.** El responsable solicitó el archivo original con fondo azul y mayor presencia. La [revisión local](WEB-040-LOGOTIPO-TURQUESA.md) registra las medidas, el contraste y las comparativas frente a la candidata SVG. Pendiente de aprobación visual.

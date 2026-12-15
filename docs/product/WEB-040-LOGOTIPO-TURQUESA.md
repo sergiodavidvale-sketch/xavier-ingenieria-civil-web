@@ -1,10 +1,26 @@
-# WEB-040 — Nuevo logotipo arquitectónico de FRACXA Ingeniería Civil
+# WEB-040 — Logotipo original de FRACXA sobre azul
 
-**Estado** · Candidata local para aprobación visual. La publicación requiere autorización independiente.
+**REVIEW · Pendiente de aprobación visual.**
+
+El encabezado, el menú móvil y el footer muestran directamente el [PNG original](references/FRACXA_logo_referencia_WEB040.png) de 2172 × 724 px. El archivo conserva su fondo azul y sus colores originales. El nombre accesible permanece en el enlace de inicio.
+
+El encabezado fijo usa el azul representativo del fondo del PNG (#012139). El espacio reservado al inicio de la página y al navegar a una sección acompaña la altura del encabezado. El menú abierto y el footer conservan sus fondos.
+
+| Ventana | Ancho visible de la imagen | Comparación con la candidata SVG 310df39 |
+|---|---:|---|
+| Móvil, 390 px | 300 px | [Encabezado, footer y menú](references/web-040/original-390.png) |
+| Tablet, 820 px | 312 px | [Encabezado y footer](references/web-040/original-820.png) |
+| Escritorio, 1440 px | 372 px | [Encabezado y footer](references/web-040/original-1440.png) |
+
+Chrome local mostró la imagen con proporción 3:1 en los tres anchos, en el encabezado inicial, al desplazarse y en el footer. Hubo separación entre marca y navegación en los tres casos. Sobre #012139 los enlaces blancos tienen contraste 16.43:1 y el subrayado turquesa 6.81:1. Las muestras interiores del PNG dan aproximadamente 16.18:1 en las letras blancas y 11.14:1 en la X respecto al azul del encabezado. El PNG tiene variación tonal, por lo que estos dos últimos valores son representativos.
+
+Pasaron `npm run check` y `git diff --check`. La aprobación visual y la publicación son decisiones pendientes.
+
+## Historial de la candidata anterior
 
 La instrucción del responsable sustituye el recoloreado previsto en CP-WEB-040. La [referencia visual aportada](references/FRACXA_logo_referencia_WEB040.png) fija el isotipo, el divisor, el dibujo de las letras, la X completa en turquesa y el descriptor con sus dos líneas. DEC-WEB-020 aporta la dirección cromática de XAVA. La referencia se conserva a su resolución original de 2172 × 724 px.
 
-## Aplicación
+### Aplicación anterior
 
 El SVG de `BrandMark()` reproduce el área dibujada de la referencia sobre fondo transparente. El nombre y el descriptor están trazados para conservar su forma y espaciado. El enlace mantiene su nombre accesible «FRACXA Ingeniería Civil, inicio».
 
@@ -17,7 +33,7 @@ El SVG de `BrandMark()` reproduce el área dibujada de la referencia sobre fondo
 
 Ambas variantes comparten trazados y proporciones. El ancho varía entre 238 y 260 px para dar espacio al descriptor en los encabezados existentes.
 
-## Revisión local
+### Validación anterior
 
 Base canónica `agent/initial-mvp`, commit `6529435`. Chrome local, con capturas antes y después a la misma escala. Las comparativas muestran recortes a tamaño real.
 

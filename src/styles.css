@@ -11,6 +11,9 @@
   font-display: swap;
 }
 :root {
+  --header-blue: #012139;
+  --header-logo-width: clamp(286px, 38vw, 372px);
+  --header-height: calc(var(--header-logo-width) / 3 + 6px);
   --navy-950: #041426;
   --navy-900: #071D35;
   --navy-800: #0B2A49;
@@ -37,7 +40,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: calc(var(--header-height) + 8px);
 }
 
 body {
@@ -1458,14 +1461,12 @@ a {
 }
 
 /* FRACXA con la paleta de XAVA Demo v1.0. */
-.site-header, .site-header--scrolled::before { background: var(--off-white); color: var(--navy-950); }
-.site-header { border-color: var(--steel-150); }
-.site-header--scrolled { height: 76px; }
-@media (max-width: 760px) { .site-header--scrolled { height: 66px; } }
-.brand-mark, .brand--footer .brand-mark { width: clamp(238px, 20vw, 260px); height: auto; flex: none; }
-.nav a, .nav a:hover, .nav a:focus-visible, .menu-toggle { color: var(--navy-950); }
+.site-header, .site-header--scrolled::before { background: var(--header-blue); color: var(--white); }
+.site-header, .site-header--scrolled { height: var(--header-height); border-color: rgb(255 255 255 / 18%); }
+.brand-mark, .brand--footer .brand-mark { width: var(--header-logo-width); height: auto; display: block; border-radius: 3% / 9%; }
+.nav a, .nav a:hover, .nav a:focus-visible, .menu-toggle { color: var(--white); }
 .nav a:last-child { border: 1px solid var(--steel-500); padding: 8px 18px; }
-.hero { margin-top: 76px; min-height: 480px; height: clamp(480px,41vw,640px); background: var(--navy-950); color: var(--white); }
+.hero { margin-top: var(--header-height); min-height: 480px; height: clamp(480px,41vw,640px); background: var(--navy-950); color: var(--white); }
 .hero__media { left: 52%; clip-path: polygon(9% 0,100% 0,100% 100%,0 100%); background: var(--navy-950); }
 .hero__scene--active { animation: none; }
 .hero__veil, .hero::after { display: none; }
@@ -1489,8 +1490,6 @@ a {
 .projects .section-heading > p, .process__heading > p,
 .process .eyebrow, .process__flow span, .process__flow li > p { color: var(--steel-100); }
 .process .eyebrow span { background: var(--cyan-300); }
-.site-header .brand { color: var(--navy-950); }
-.brand--footer { color: var(--white); }
 .hero__actions { gap: 10px; }
 :focus-visible { outline: 3px solid var(--cyan-500); outline-offset: 3px; }
 @media (max-width: 900px) and (min-width: 761px) {
@@ -1525,7 +1524,9 @@ a {
   .technical-capabilities article { min-height: 0; }
 }
 @media (max-width: 760px) {
-  .hero { margin-top: 66px; display: flex; flex-direction: column; align-items: stretch; min-height: 0; height: auto; max-height: none; }
+  :root { --header-logo-width: min(306px, calc(100vw - 90px)); }
+  .site-header, .site-header--scrolled { padding-inline: 12px; }
+  .hero { margin-top: var(--header-height); display: flex; flex-direction: column; align-items: stretch; min-height: 0; height: auto; max-height: none; }
   .hero__content { order: -1; padding: 40px 0 30px; }
   .hero h1 { font-size: clamp(40px,10vw,56px); }
   .hero__descriptor { max-width: 36ch; font-size: 17px; }

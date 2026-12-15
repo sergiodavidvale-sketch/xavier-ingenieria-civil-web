@@ -30,7 +30,7 @@
 | WEB-021 | P5 piloto WhatsApp | CTA y aviso, seguridad, aceptación visual, build/deploy y operación autorizada Preview v0.4 (G3) | 020 G2 PASS, 012/013, aprobación expresa | BLOCKED |
 | WEB-021-NATIVE | P5 incremento independiente | CTA nativo mínimo en Contacto, preserva Forms; QA y aprobación publicación | DEC-WEB-016, alcance nativo autorizado en CP-WEB-034 | DONE — CP-WEB-034/035, PR #27/#28, 381dd0a, Actions 49053271089 SUCCESS; [CP-WEB-036](CHECKPOINTS.md#cp-web-036--2026-12-12--consolidación-del-portal-y-handoff-kapso) |
 | WEB-037 | Identidad visual | Aplicar la paleta XAVA al portal FRACXA | CP-WEB-036 y distribución aprobada | DONE — publicado, verificado y aceptado visualmente por el responsable en [CP-WEB-037](CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa) |
-| WEB-040 | Identidad visual | [Especificación WEB-040](WEB-040-LOGOTIPO-TURQUESA.md) — nuevo logotipo arquitectónico según referencia | WEB-037 / DEC-WEB-020 | Candidata local — pendiente de aprobación visual |
+| WEB-040 | Identidad visual | [Especificación WEB-040](WEB-040-LOGOTIPO-TURQUESA.md) — nuevo logotipo arquitectónico según referencia | WEB-037 / DEC-WEB-020 | REVIEW — PNG original sobre azul, pendiente de aprobación visual |
 
 Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/contabilidad, automatizaciones complejas, cobros, adjuntos de clientes sin diseño de seguridad. Registrar nueva decisión si se incorporan.
 
