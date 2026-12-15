@@ -102,3 +102,12 @@ Fuentes DOM-E29: [facturación estática](https://developers.cloudflare.com/work
 | DOM-E40 | Revisión GitHub y PR documental privado | Privacidad corroborada, excepción técnica y ficha de destino preparadas | No acredita carga/recuperación de binarios ni permisos efectivos de Cloudflare |
 
 [Handoff actualizado](WEB-009-D-CUSTODY-CODEX.md). No exponer evidencia privada en Git público.
+
+## CP-WEB-054 — custodia remota (2026-12-15)
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E41 | Informe Codex compartido por responsable; PR privado #2 | TAR 4,096,000 bytes y SHA-256 06722e03e0c7bb228df990c389220bec83db68046eead6352a8af751ee81d052; recuperación 15/15, kit 20/20; privacidad y revisión de contenido PASS reportados | Agente documental no reprodujo hash, extracción o revisión del contenido; original /tmp, copia local persistente pendiente |
+| DOM-E42 | GitHub conectado: metadatos, main, PR #2, diff y ficha técnica | Visibilidad private y commit fae8b11f7203ba54df9c372eed167d6329ec939f; cuatro cambios limitados al subárbol autorizado; PR integrado | No acredita permisos Cloudflare, recuperación remota de Worker ni publicación |
+
+No incorporar binarios ni evidencia privada a Git público. Próximo gate: autorización específica de creación neutra. D remoto NO-GO.
