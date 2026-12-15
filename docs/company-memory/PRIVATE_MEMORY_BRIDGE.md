@@ -48,3 +48,7 @@ The private repo **is active** and contains 13 imported Markdown/config files, i
 ## Excepción acotada de archivo técnico (CP-WEB-053, 2026-12-15)
 
 El responsable autoriza el subárbol técnico separado `technical-archive/` del repositorio privado existente, inicialmente solo WEB-009/CP-WEB-052 y kit sanitizado. No cambia la división de autoridad jurídica, ni el carácter canónico del código web público. No habilitar acceso adicional por carpeta, no copiar datos personales ni binarios jurídicos, no sincronizar repositorios. Verificar privacidad, revisar contenido y recuperar desde commit remoto con hash. La ficha está preparada; carga pendiente. [Procedimiento](../product/references/web-009/WEB-009-D-CUSTODY-CODEX.md).
+
+## Custodia remota acreditada CP-WEB-054 (2026-12-15)
+
+El kit técnico autorizado quedó integrado en el repo privado; PR #2 y privacidad contrastados, hash y recuperación 15/15 y 20/20 reportados por Codex. No cambia el alcance de la excepción ni la custodia de fuentes jurídicas. No replicar binarios al repositorio público. Copia local persistente pendiente. [Evidencias](../product/references/web-009/README.md#cp-web-054--custodia-remota-2026-12-15).
