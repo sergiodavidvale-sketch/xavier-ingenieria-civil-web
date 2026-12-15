@@ -27,3 +27,7 @@ No se anexan originales, capturas ni números de factura/pedido. Las evidencias 
 | DOM-E12 | Confirmación del responsable | Material de recuperación guardado bajo custodia privada | No se accedió al almacén; revisión privada de recuperación pendiente; no publicar ubicación ni secretos |
 
 DOM-E08/E09 actualizan los pendientes de DOM-E07, sin modificar evidencia histórica. DOM-E10 corrobora DOM-E01/E02, no sustituye verificación del registrante. No se anexan capturas, códigos, contraseñas, datos de contacto o documentos privados. El recibo original aún no tiene custodia persistente corroborada.
+
+## CP-WEB-046 — evaluación y decisión (2026-12-15)
+
+DOM-E13: [evaluación WEB-009-B y estrategia de publicación](WEB-009-B-HOSTING-PUBLICATION.md), versión 1.0; revisión de documentación oficial y configuración versionada, no prueba de alojamiento. DOM-E14: aprobación del responsable de arquitectura y estrategia de publicación con Codex, incluida capacidad futura de herramientas interactivas en navegador; no autoriza implementación ni publicación. Sin credenciales o capturas privadas. Preflight pendiente.

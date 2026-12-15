@@ -1,13 +1,13 @@
 # WEB-009 — Dominio corporativo e infraestructura web
 
-**Plan maestro:** v1.2 | 2026-12-15 | CP-WEB-045 | DEC-WEB-021
-**Estado:** IN_PROGRESS — A: inventario DNS contrastado y seguridad reforzada por responsable; gobernanza pendiente; B–G PROPOSED. Configuración y publicación NO-GO hasta gates específicos.
-**Rama canónica:** agent/initial-mvp. **Baseline de revisión:** 1cbad92948da7fdf8c29fdccf0cdcbac0ace8bab. Último despliegue acreditado: 4c4bf2a, Actions 49428986501, CP-WEB-042.
-**Fuentes de control:** [workflow](WORKFLOW.md), [backlog](BACKLOG.md), [checkpoint](CHECKPOINTS.md#cp-web-045--validación-dnssec-y-fortalecimiento-de-seguridad-2026-12-15), [decisiones](../decision-log.md#dec-web-021--dominio-corporativo-y-organización-web-009-2026-12-15).
+**Plan maestro:** v1.3 | 2026-12-15 | CP-WEB-046 | DEC-WEB-021 / DEC-WEB-022
+**Estado:** IN_PROGRESS — A: gobernanza pendiente; B: arquitectura aprobada, preflight pendiente; C–G PROPOSED. Configuración y publicación NO-GO hasta gates específicos.
+**Rama canónica:** agent/initial-mvp. **Baseline de revisión:** 1ab0bb4f484273d73fe9187fba29ec51740317fd. Último despliegue acreditado: 4c4bf2a, Actions 49428986501, CP-WEB-042.
+**Fuentes de control:** [workflow](WORKFLOW.md), [backlog](BACKLOG.md), [checkpoint](CHECKPOINTS.md#cp-web-046--selección-de-infraestructura-y-publicación-controlada-2026-12-15), [decisiones](../decision-log.md#dec-web-021--dominio-corporativo-y-organización-web-009-2026-12-15).
 
 ## 01. Contexto y alcance
 
-El responsable confirmó el 15/12/2026 la aprobación familiar del nombre FRACXA y la adquisición de fracxa.com en Spaceship. Aprobó la estructura WEB-009 y pidió iniciar exclusivamente documentación para persistencia y continuidad. No equivale a aprobar Cloudflare como proveedor definitivo ni autoriza nuevos cargos, DNS, permisos, despliegue o captación adicional.
+El responsable confirmó el 15/12/2026 la aprobación familiar del nombre FRACXA y la adquisición de fracxa.com en Spaceship. Aprobó la estructura WEB-009 y pidió iniciar exclusivamente documentación para persistencia y continuidad. La autorización inicial era documental; DEC-WEB-022 aprueba posteriormente Cloudflare como arquitectura objetivo, no autoriza nuevos cargos, DNS, permisos, despliegue o captación adicional.
 
 Objetivo: dirección corporativa propia, independiente del equipo local, conservar GitHub/Codex como fuente de código, preparar infraestructura estática segura y recuperable y entregar la base a WEB-016 (SEO). Mantener el portal público actual mientras se valida un destino alternativo. Separar la identidad digital de la constitución legal y del laboratorio personal. No crear un repositorio nuevo ni renombrar el existente.
 
@@ -52,19 +52,13 @@ Definir responsable de registro y renovación, contacto de recuperación, segund
 - Google Forms principal; Google Sheets/Apps Script/Gmail externos, aviso integral v1.1 y WhatsApp Business nativo secundario. No backend propio ni CRM. WEB-012/013 generales no cerrados.
 - Kapso WEB-019 BLOCKED y G1 NO-GO; preservar incidentes y soporte sin mezclar con dominio. Worker sandbox aislado, no reutilizar como hosting.
 
-## 05. TO-BE — propuesta, no selección definitiva
+## 05. TO-BE — arquitectura objetivo aprobada (DEC-WEB-022)
 
-Visitante -> fracxa.com o www.fracxa.com -> DNS/HTTPS -> hosting estático -> portal. GitHub/Codex producen artefacto aprobado; Spaceship conserva registro y renovación. Cloudflare candidato para DNS, TLS y hosting administrado; no depende de Lenovo. Elegir un hostname canónico (propuesta www.fracxa.com, alternativa apex), redirección 301 del otro tras aceptación. No publicar antes de comprobar certificado y ambos hostnames. GitHub Pages permanece disponible como contingencia durante transición. No crear API, DB, correo, CRM, túnel, chatbot ni nuevos datos reales en WEB-009.
+Spaceship conserva registro y renovación. Cloudflare DNS Free y Workers Static Assets Free seleccionados para destino, sujetos a preflight y gates. GitHub Actions compila artefacto dist; Codex ejecutará preparación, validación y publicación controlada bajo aprobación explícita del responsable. Workers Builds diferido. Propuesta www.fracxa.com canónico y apex redirigido, confirmar en F. Sin dependencia de Lenovo en producción. Sin backend, DB, correo, CRM, túnel, chatbot ni nuevos datos reales en WEB-009. GitHub Pages se conserva durante transición sujeto a política de uso, no destino comercial definitivo.
 
 ## 06. Evaluación de proveedores y presupuesto
 
-| Alternativa | Evaluar en WEB-009-B |
-|---|---|
-| Cloudflare Pages / Workers Static Assets | Condiciones vigentes para uso comercial, límites gratuitos, previews, GitHub o artefacto, TLS, configuración y recuperación |
-| Vercel u otro hosting estático | Plan compatible con uso comercial, precio total, privacidad, restricciones, rollback y portabilidad |
-| GitHub Pages con dominio propio | Reglas vigentes de uso y límites, compatibilidad comercial, TLS, continuidad; no asumir idoneidad para operación empresarial |
-
-Referencias preliminares oficiales consultadas el 15/12/2026 (ver sección 16); comparación completa de planes, costos, condiciones y permisos pendiente en B. Cloudflare recomienda Workers Builds para nuevas aplicaciones conectadas a Git; evaluar Workers Static Assets y Pages (incluida opción de artefacto directo), no decidir por familiaridad. No atribuir gratuidad garantizada. DNS/hosting/TLS objetivo USD 0; correo corporativo diferido, no suscripción. Cualquier costo, cambio de plan o tarjeta adicional requiere autorización específica. Revisar permisos solicitados por integración GitHub: limitar a repo FRACXA, no a toda la cuenta. Preferir artefacto inmutable y automatización con gate, no despliegue automático sin revisión. Registrar resultado y decisión separada antes de ejecutar.
+[Evaluación WEB-009-B y estrategia Codex](references/web-009/WEB-009-B-HOSTING-PUBLICATION.md): matriz comparativa Workers Static Assets, Pages, Netlify, Vercel y GitHub Pages; fuentes oficiales, condiciones, controles de publicación, permisos, retención y requisitos de interactividad futura. Workers Static Assets elegido por distribución de assets, compatibilidad con React/Vite y reutilización del build actual. Objetivo USD 0/mes adicionales para DNS/hosting/TLS; USD 10.88 renovación anunciada del dominio, sin garantía de tarifa. Condiciones de cuenta, segregación, límites del artefacto y mecanismo exacto de recuperación pendientes de verificar. B selección documental aprobada, preflight pendiente; no confundir con DONE ni con autorización de ejecución.
 
 ## 07. Estrategia DNS — inventario inicial y contraste externo
 
@@ -115,6 +109,8 @@ Inspección de vite.config.ts y .github/workflows/deploy.yml en baseline: build 
 
 ## 09. Entornos y entrega
 
+Aplicar la estrategia de publicación controlada aprobada en DEC-WEB-022 y detallada en [evaluación WEB-009-B](references/web-009/WEB-009-B-HOSTING-PUBLICATION.md). Codex prepara plan y rama, build verificable, manifest/hash, preview aislada, QA y liga accesible; aprobación explícita de candidato antes de producción. Mantener separados preview sintética y artefacto final aprobado; no ejecutar deploy productivo para obtener preview. Automatización posterior mediante workflow separado y gate de aprobación comprobado, no push automático. No modificar workflow actual en este checkpoint.
+
 Local: Codex, rama agent/web-009-<tema>, dev/preview con URL accesible desde equipo del responsable y comando de reinicio; datos sintéticos. Preview remoto: separado, acceso restringido si contiene datos no públicos, sin indexación, sin flujos reales nuevos. Producción: solo artefacto aprobado y commit identificable. Entregar capturas escritorio/tablet/móvil y liga real validada; no dar por completado si usuario no puede abrir preview. No mover rama canónica ni desactivar Pages sin decisión. Mantener frontend y canales aprobados idénticos durante migración.
 
 ## 10. Seguridad y privacidad
@@ -130,14 +126,14 @@ Tras hostname definitivo aprobado: canonical, title/description, Open Graph, fav
 | Paquete | Estado al corte | Entregable y gate |
 |---|---|---|
 | WEB-009-A Adquisición/gobernanza | IN_PROGRESS | Compra, inventario inicial, NS/DS contrastados, 2FA activo y custodia privada de respaldo reportada; completar contacto verificado, bloqueo, revisión privada de recuperación, responsables y custodia del recibo |
-| WEB-009-B Evaluación | PROPOSED | Matriz vigente de opciones, costo, límites, permisos, seguridad y reversibilidad; decisión de arquitectura aprobada |
+| WEB-009-B Evaluación | IN_PROGRESS — selección documental APPROVED | DEC-WEB-022; matriz y estrategia Codex aprobadas; completar preflight de cuenta, permisos, artefacto y recuperación antes de D/C |
 | WEB-009-C DNS | PROPOSED | Snapshot y plan aprobado; cambios únicamente autorizados; resolución/HTTPS según secuencia acordada |
 | WEB-009-D Hosting/preview | PROPOSED | Build equivalente y preview accesible; preservar Pages; sin captación adicional; aprobación visual |
 | WEB-009-E Validación | PROPOSED | npm run check, git diff --check, QA 390/820/1440, navegación, imágenes, menú, contraste, aviso v1.1, enlaces Forms y WhatsApp, errores 404, assets, TLS y recuperación; no enviar formularios/mensajes reales sin autorización |
 | WEB-009-F Activación | PROPOSED | Gate explícito: WEB-008 o excepción autorizada, B-E PASS, privacidad/alcance comercial sin ampliación, rollback probado, autorización de hostname y publicación; smoke test externo y evidencia |
 | WEB-009-G Operación | PROPOSED | Renovación, responsables, controles y manual de recuperación; handoff WEB-016, decisiones de correo pendientes |
 
-Orden operativo propuesto al corte: A (completar lectura) → B (evaluación y decisión expresa) → D (preview aislada con build equivalente) + E (QA previo en preview) → C (preparar zona, comprobar DNSSEC/DS, aprobar y ejecutar delegación si procede) → F (asociación del dominio, TLS, QA final y autorización de publicación) → G (operación y entrega SEO). Se permite preparar B por investigación y comparación documental en paralelo con pendientes de A, sin cerrar A ni aprobar proveedor; C puede planearse en paralelo sin cambios efectivos; E se completa también tras vincular el dominio. Si el proveedor exige otra secuencia técnica, documentarla y obtener autorización antes de ejecutarla; no cortar servicio por seguir el orden literal. P3 no se cierra automáticamente. WEB-009 DONE únicamente tras evidencia de sus criterios originales (incluido correo/datos comerciales o aplazamiento explícito), no por haber comprado dominio. Si se autoriza publicación intermedia, mantener etiqueta Preview/alcance vigente y gates de Production v1.0.
+Orden operativo propuesto al corte: A (completar controles) + B (preflight tras decisión expresa) → D (preview aislada con build equivalente) + E (QA previo en preview) → C (preparar zona, comprobar DNSSEC/DS, aprobar y ejecutar delegación si procede) → F (asociación del dominio, TLS, QA final y autorización de publicación) → G (operación y entrega SEO). La selección documental B está aprobada; completar preflight en paralelo con pendientes de A sin cerrar A ni autorizar ejecución; C puede planearse en paralelo sin cambios efectivos; E se completa también tras vincular el dominio. Si el proveedor exige otra secuencia técnica, documentarla y obtener autorización antes de ejecutarla; no cortar servicio por seguir el orden literal. P3 no se cierra automáticamente. WEB-009 DONE únicamente tras evidencia de sus criterios originales (incluido correo/datos comerciales o aplazamiento explícito), no por haber comprado dominio. Si se autoriza publicación intermedia, mantener etiqueta Preview/alcance vigente y gates de Production v1.0.
 
 ## 13. Rollback y criterios de parada
 
@@ -155,10 +151,11 @@ Calendario de renovación basado en vencimiento real, aviso previo a responsable
 | 2026-12-15 | CP-WEB-043 / DEC-WEB-021 | Organización aprobada, dominio adquirido según responsable, plan maestro v1.0; solo Markdown |
 | 2026-12-15 | CP-WEB-044 | Compra acreditada, inventario parcial Spaceship y ruta segura; plan maestro v1.1 |
 | 2026-12-15 | CP-WEB-045 | DNSSEC/DS y NS contrastados, seguridad reforzada por responsable, custodia de respaldo reportada; plan maestro v1.2 |
+| 2026-12-15 | CP-WEB-046 / DEC-WEB-022 | Arquitectura y estrategia de publicación aprobadas; requisito futuro de herramientas interactivas; plan maestro v1.3 |
 
-Registro sanitizado en [references/web-009/](references/web-009/README.md). Recibo final y capturas revisados; no anexar originales ni identificadores privados. Custodia persistente del comprobante original no confirmada; material de recuperación bajo custodia privada según declaración del responsable. Referencias preliminares oficiales verificadas; evaluación B no cerrada.
+Registro sanitizado en [references/web-009/](references/web-009/README.md). Recibo final y capturas revisados; no anexar originales ni identificadores privados. Custodia persistente del comprobante original no confirmada; material de recuperación bajo custodia privada según declaración del responsable. Referencias preliminares oficiales verificadas; selección B aprobada; preflight pendiente.
 
-**Reanudación:** leer AGENTS.md, README, project-status, roadmap, índice product, WORKFLOW, BACKLOG, CHECKPOINTS, decision-log y ARCHITECTURE; recuperar este plan y verificar rama/PR. Reanudar con la evaluación documental B (Cloudflare Pages, Workers Static Assets/Builds y alternativas comerciales compatibles), mientras se mantienen abiertos los pendientes de A: verificación del registrante, bloqueo, revisión de recuperación, responsables y custodia del recibo. No repetir consultas acreditadas salvo cambio o necesidad de refrescar evidencia. Completar A y obtener decisión expresa de arquitectura antes de vincular cuentas, crear hosting, modificar DNS o publicar. No ejecutar C–G por inferencia ni modificar portal.
+**Reanudación:** leer AGENTS.md, README, project-status, roadmap, índice product, WORKFLOW, BACKLOG, CHECKPOINTS, decision-log y ARCHITECTURE; recuperar este plan y verificar rama/PR. Reanudar con preflight B y pendientes A; solicitar a Codex preparar plan técnico de implementación D por lectura, sin crear recursos ni desplegar, tras autorización de esa actividad. Revisar cuenta, roles, costo, artefacto, rollback, titularidad/recuperación y gates; presentar resultados para aprobación antes de ejecutar D/C/F. No repetir consultas acreditadas salvo cambio. No implementar herramientas interactivas ni ejecutar C–G por inferencia.
 
 **Límites históricos de CP-WEB-043 (superados parcialmente por CP-WEB-044):** playbooks globales locales y terminal Lenovo no accesibles; no se afirma lectura. npm/build/browser y git diff --check local NOT_RUN por alcance documental. No se consultaron paneles Spaceship/Cloudflare, DNS, banco o soporte, ni se verificó comprobante. Las validaciones remotas del diff y persistencia se registran en PR/commit; no afirmar aprobación técnica. No cambia WEB-019 ni actualiza sus incidencias.
 
@@ -182,3 +179,11 @@ Fuentes: capturas de DNSSEC/DS, resultados de terminal aportados por responsable
 **Puerta siguiente:** B por lectura, con matriz de alternativas y recomendación a aprobar. A continúa IN_PROGRESS; no cerrar por inferencia. No se autoriza integrar cuentas, desplegar nuevo servicio ni alterar DNS. Mantener GitHub Pages y canales aprobados. No realizar nuevas pruebas administrativas de riesgo para obtener evidencia.
 
 **Límites CP-WEB-045:** sin acceso directo al registrador ni ejecución propia en Lenovo; resultados externos corresponden a salida aportada por el responsable. Sin consulta autoritativa de .com, RDAP, prueba local de DNSSEC, login nuevo ni recuperación. Custodia de respaldo reportada, no auditada; custodia de recibo aún pendiente. Playbooks globales locales no disponibles. npm/build/browser/git diff --check local NOT_RUN por alcance exclusivamente documental. QA remoto de rutas, consistencia, privacidad y diff previo a integración. Sin cambios externos por el agente salvo lectura de correo autorizada y acciones GitHub documentales.
+
+## 18. CP-WEB-046 — decisión de arquitectura y publicación con Codex
+
+CP-WEB-046 / DEC-WEB-022: arquitectura objetivo aprobada por responsable el 15/12/2026: Spaceship registrador, Cloudflare DNS Free y Workers Static Assets Free, GitHub Actions como compilador y Codex como ejecutor de implementación/publicación controlada; www.fracxa.com canónico propuesto y apex redirigido tras validación. Workers Builds diferido. Herramientas interactivas en navegador como requisito futuro, sin autorizar desarrollo ni tarifas reales. B: selección documental aprobada; preflight de cuenta, permisos, condiciones, artefacto y recuperación pendiente. A IN_PROGRESS; C–G PROPOSED y NO-GO hasta gates. Sin cambios externos, frontend, DNS, gastos o publicación. Mantener último despliegue CP-WEB-042 y alcance comercial existente; WEB-019 fuera de alcance.
+
+Detalle: [evaluación WEB-009-B](references/web-009/WEB-009-B-HOSTING-PUBLICATION.md). Se incorpora capacidad de simulaciones, presupuestos preliminares, calculadoras, visualizaciones y PDF local como requisito futuro. La aprobación de infraestructura no aprueba fórmulas, precios, marca de herramientas ni fecha de lanzamiento; abrir tarea específica y validación técnica/comercial antes de implementar. Mantener lógica confidencial fuera de assets públicos. No incorporar APIs o almacenamiento sin nueva decisión.
+
+**Límites:** revisión documental de repo y fuentes oficiales. Sin acceso a cuenta Cloudflare, playbooks globales ni terminal; tamaño de dist y pruebas build/browser/rollback NOT_RUN. No se crean recursos, permisos, workflows ni cambios DNS. No se cierra A/B operativamente. Próximo paso: preflight y propuesta técnica de Codex sin ejecución crítica hasta autorización expresa.
