@@ -93,3 +93,12 @@ Fuentes DOM-E29: [facturación estática](https://developers.cloudflare.com/work
 | DOM-E38 | Confirmación del responsable | Estrategia de custodia en carpeta privada del servidor personal fuera de Git público aprobada | Ruta concreta, copia y verificación persistente pendientes; no autoriza infraestructura |
 
 [Informe](WEB-009-D-FIXTURE-VALIDATION.md) y [handoff de custodia](WEB-009-D-CUSTODY-CODEX.md).
+
+## CP-WEB-053 — destino de custodia actualizado (2026-12-15)
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E39 | Autorización expresa del responsable | Reutilizar repositorio corporativo privado para kit sanitizado, separado del expediente jurídico | No autoriza nuevos accesos ni infraestructura |
+| DOM-E40 | Revisión GitHub y PR documental privado | Privacidad corroborada, excepción técnica y ficha de destino preparadas | No acredita carga/recuperación de binarios ni permisos efectivos de Cloudflare |
+
+[Handoff actualizado](WEB-009-D-CUSTODY-CODEX.md). No exponer evidencia privada en Git público.
