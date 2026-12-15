@@ -65,3 +65,7 @@ Cada herramienta futura: tarea específica con caso de uso, alcance y validació
 ## 7. Actualización CP-WEB-047
 
 [Preflight Codex y revisión](WEB-009-B-PREFLIGHT-CODEX.md): compatibilidad técnica favorable condicionada, build sintético reportado con 14 archivos/4,079,623 bytes. Selección sin cambios. B pendiente de comprobar cuenta, plan y segregación/permisos; A abierto, D NO-GO operativo hasta autorización. No ampliar alcance de herramientas interactivas.
+
+## Actualización CP-WEB-048 (2026-12-15)
+
+Cuenta FRACXA separada del laboratorio, Workers/Observability Free vigentes, facturación sin suscripción pagada ni método de pago visible, administrador y 2FA confirmados por capturas; recuperación bajo custodia privada declarada. [Evidencias](README.md#cp-web-048--inspección-cloudflare-2026-12-15). Account home sin recursos visibles; comprobar listas específicas y permisos efectivos antes de D. Pendientes de A permanecen. No habilitar tokens, apps, dominio ni planes de pago hasta autorización específica; D conserva GO técnico condicionado y NO-GO operativo. No se amplía alcance de herramientas interactivas.

@@ -35,3 +35,17 @@ DOM-E13: [evaluación WEB-009-B y estrategia de publicación](WEB-009-B-HOSTING-
 ## CP-WEB-047 — preflight técnico (2026-12-15)
 
 DOM-E15: [informe de Codex y revisión](WEB-009-B-PREFLIGHT-CODEX.md), versión 1.0. Build sintético PASS reportado; código/lockfile/workflow contrastados en remoto. Hash reportado, sin TAR ni logs brutos en custodia verificada. Dictamen técnico condicionado para D; no autorización de ejecución. No publicar credenciales o datos de contacto.
+
+## CP-WEB-048 — inspección Cloudflare (2026-12-15)
+
+| ID | Fuente aportada | Resultado | Límite |
+|---|---|---|---|
+| DOM-E16 | Panel inicial cuenta existente y FRACXA | IDs de cuenta distintos, segregación de cuenta | Mismo perfil; IDs y capturas omitidos |
+| DOM-E17 | Observability Plans y Workers plans | Free vigente en ambos, USD 0 base | Condiciones futuras y consumo no garantizados |
+| DOM-E18 | User settings General y Account members | Correo verificado; un Super admin activo visible | No acredita credencial específica de despliegue |
+| DOM-E19 | Authentication | 2FA Active, TOTP configurado, recordatorios activos | Recuperación/login no ensayados |
+| DOM-E20 | Declaración responsable | Custodia privada redundante de códigos de Cloudflare | No auditada, no publicar ubicaciones |
+| DOM-E21 | Billing Subscriptions | Workers Free activo, sin método de pago ni suscripciones pagadas visibles | Billable usage e Invoices no inspeccionados |
+| DOM-E22 | Account home FRACXA | Pantalla inicial sin recursos visibles | Inventario preliminar; listas específicas pendientes |
+
+No anexar capturas originales ni datos privados. Evidencia de cuenta aportada por responsable, no acceso directo del agente. No confundir verificación del usuario Cloudflare con verificación del registrante Spaceship. No se crea Worker ni zona por este checkpoint.
