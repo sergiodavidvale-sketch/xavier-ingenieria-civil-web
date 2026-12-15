@@ -20,3 +20,7 @@ Entregar informe GO/NO-GO con alcance, estado Git, herramientas/versiones, permi
 
 ## Exclusiones
 No DNS, DNSSEC, nameservers, custom domains, publicación productiva, nuevo workflow CI/CD, GitHub Pages deploy, planes de pago, Zero Trust, cambios de identidad, herramientas interactivas, backend, correo, CRM, Kapso/Meta, laboratorio o captación real. No datos sensibles en Git. C/F requieren autorizaciones independientes y gate WEB-008 o excepción expresa. No declarar Production v1.0.
+
+## Actualización CP-WEB-051 / DEC-WEB-023 (2026-12-15)
+
+Preparación local entregada; responsable aprobó fixture público sin destinos activos Forms/WhatsApp. Para la próxima tarea usar [handoff definitivo](WEB-009-D-FIXTURE-CODEX.md) y [resultados reportados](WEB-009-D-LOCAL-VALIDATION.md). No autorización de recurso/token ni despliegue.
