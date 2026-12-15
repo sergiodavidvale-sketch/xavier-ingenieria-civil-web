@@ -60,4 +60,8 @@ Cada herramienta futura: tarea específica con caso de uso, alcance y validació
 - [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [entornos](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments), [retención Actions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
 - [Netlify créditos](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/), [Vercel Hobby](https://vercel.com/docs/plans/hobby), [Cloudflare términos](https://www.cloudflare.com/terms-update/).
 
-**Límites:** verificación documental; no acceso a cuenta Cloudflare ni terminal/playbooks globales, no inventario de dist ni pruebas de compilación, despliegue, navegador o rollback. No se ha creado Worker, token, entorno, workflow ni cambio DNS. Revisar fuentes nuevamente antes de ejecución. 
+**Límites:** verificación documental; no acceso a cuenta Cloudflare ni terminal/playbooks globales, no inventario de dist ni pruebas de compilación, despliegue, navegador o rollback. No se ha creado Worker, token, entorno, workflow ni cambio DNS. Revisar fuentes nuevamente antes de ejecución.
+
+## 7. Actualización CP-WEB-047
+
+[Preflight Codex y revisión](WEB-009-B-PREFLIGHT-CODEX.md): compatibilidad técnica favorable condicionada, build sintético reportado con 14 archivos/4,079,623 bytes. Selección sin cambios. B pendiente de comprobar cuenta, plan y segregación/permisos; A abierto, D NO-GO operativo hasta autorización. No ampliar alcance de herramientas interactivas.
