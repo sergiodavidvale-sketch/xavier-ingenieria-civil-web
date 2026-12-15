@@ -1,6 +1,8 @@
 # WEB-040 — Logotipo original de FRACXA sobre azul
 
-**REVIEW · Pendiente de aprobación visual.**
+**DONE · Aprobado visualmente, desplegado y verificado en GitHub Pages.**
+
+El responsable aprobó la candidata `f15f6a0`. El commit de integración `4c4bf2a` conserva exactamente su árbol de código fuente. Chrome verificó el encabezado público a 390, 820 y 1440 px, el menú móvil y la identidad SHA-256 del PNG original utilizado en encabezado y footer. [PR #29](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/pull/29) · [GitHub Actions 49428986501](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/actions/runs/49428986501) · [Portal público](https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/) · [Captura pública, 1440 px](references/web-040/publica-1440.png).
 
 El encabezado, el menú móvil y el footer muestran directamente el [PNG original](references/FRACXA_logo_referencia_WEB040.png) de 2172 × 724 px. El archivo conserva su fondo azul y sus colores originales. El nombre accesible permanece en el enlace de inicio.
 
@@ -14,15 +16,15 @@ El encabezado fijo usa el azul representativo del fondo del PNG (#012139). El es
 
 Chrome local mostró la imagen con proporción 3:1 en los tres anchos, en el encabezado inicial, al desplazarse y en el footer. Hubo separación entre marca y navegación en los tres casos. Sobre #012139 los enlaces blancos tienen contraste 16.43:1 y el subrayado turquesa 6.81:1. Las muestras interiores del PNG dan aproximadamente 16.18:1 en las letras blancas y 11.14:1 en la X respecto al azul del encabezado. El PNG tiene variación tonal, por lo que estos dos últimos valores son representativos.
 
-Pasaron `npm run check` y `git diff --check`. La aprobación visual y la publicación son decisiones pendientes.
+Pasaron `npm run check` y `git diff --check`.
 
-## Refinamiento de navegación · REVIEW
+## Refinamiento de navegación aprobado
 
 Comparación con la candidata bbc6929. Tras probar 16, 17 y 18 px, la fila horizontal usa Source Sans 3 semibold (600) de 16 a 18 px. A 761 px, la prueba de 18 px dejaba solo 7 px entre marca y navegación. La combinación final deja 45 px a ese ancho y amplía la separación entre enlaces hasta 32 px en escritorio. El botón Contacto comparte el eje vertical del logotipo, tiene borde acero y responde al puntero con fondo azul y borde turquesa. El foco de teclado añade un contorno turquesa de 3 px.
 
 [Escritorio, incluye foco](references/web-040/navegacion-1440.png) · [Tablet](references/web-040/navegacion-820.png) · [Móvil, incluye menú abierto](references/web-040/navegacion-390.png).
 
-Validado en Chrome a 390, 761, 820, 901, 1025 y 1440 px, con apertura del menú móvil y recorrido de teclado hasta Contacto en escritorio. Pasaron `npm run check` y `git diff --check`. Pendiente de aprobación visual.
+Validado en Chrome a 390, 761, 820, 901, 1025 y 1440 px, con apertura del menú móvil y recorrido de teclado hasta Contacto en escritorio. Pasaron `npm run check` y `git diff --check`.
 
 ## Historial de la candidata anterior
 

@@ -306,3 +306,9 @@ Fuente: correo Kapso 14/12 a las 12:34:03 Monterrey; contraste con respuesta 13/
 El responsable aportó una nueva referencia arquitectónica y sustituyó el alcance de CP-WEB-040. Se implementó un SVG compartido para encabezado, footer y menú móvil. La [especificación actualizada](WEB-040-LOGOTIPO-TURQUESA.md) conserva la referencia, las tres comparativas y la validación local. Pendientes aprobación visual y autorización de publicación.
 
 **WEB-040 · REVIEW.** El responsable solicitó el archivo original con fondo azul y mayor presencia. La [revisión local](WEB-040-LOGOTIPO-TURQUESA.md) registra las medidas, el contraste y las comparativas frente a la candidata SVG. Pendiente de aprobación visual.
+
+## CP-WEB-042 — WEB-040 aprobado, publicado y verificado
+
+El responsable aprobó visualmente `f15f6a0` y autorizó push, merge y despliegue. Se integró en `agent/initial-mvp` como `4c4bf2a`. Pasaron `npm run check`, `git diff --check` y la revisión responsive local. Tras el despliegue exitoso se comprobó la página pública en Chrome a 390, 820 y 1440 px, la apertura del menú móvil y el PNG original en encabezado y footer. WEB-040 DONE. CP-WEB-041 conserva su vigencia comercial.
+
+[PR #29](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/pull/29) · [GitHub Actions 49428986501](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/actions/runs/49428986501) · [Portal público](https://sergiodavidvale-sketch.github.io/xavier-ingenieria-civil-web/) · [Captura pública](references/web-040/publica-1440.png) · [Especificación y validaciones](WEB-040-LOGOTIPO-TURQUESA.md).
