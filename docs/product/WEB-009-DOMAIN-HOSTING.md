@@ -1,9 +1,9 @@
 # WEB-009 — Dominio corporativo e infraestructura web
 
-**Plan maestro:** v1.0 | 2026-12-15 | CP-WEB-043 | DEC-WEB-021
-**Estado:** IN_PROGRESS — documentación y planificación exclusivamente. Configuración y publicación NO-GO hasta gates específicos.
-**Rama canónica:** agent/initial-mvp. **Baseline de revisión:** 6a4e640c310284800b0b277e1811b77f5aba17b2. Último despliegue acreditado: 4c4bf2a, Actions 49428986501, CP-WEB-042.
-**Fuentes de control:** [workflow](WORKFLOW.md), [backlog](BACKLOG.md), [checkpoint](CHECKPOINTS.md#cp-web-043--organización-del-dominio-corporativo-2026-12-15), [decisiones](../decision-log.md#dec-web-021--dominio-corporativo-y-organización-web-009-2026-12-15).
+**Plan maestro:** v1.1 | 2026-12-15 | CP-WEB-044 | DEC-WEB-021
+**Estado:** IN_PROGRESS — A: inventario y gobernanza por lectura; B–G PROPOSED. Configuración y publicación NO-GO hasta gates específicos.
+**Rama canónica:** agent/initial-mvp. **Baseline de revisión:** 53381067a6766c72656fd3e44b28170e60a76b6c. Último despliegue acreditado: 4c4bf2a, Actions 49428986501, CP-WEB-042.
+**Fuentes de control:** [workflow](WORKFLOW.md), [backlog](BACKLOG.md), [checkpoint](CHECKPOINTS.md#cp-web-044--adquisición-acreditada-e-inventario-inicial-2026-12-15), [decisiones](../decision-log.md#dec-web-021--dominio-corporativo-y-organización-web-009-2026-12-15).
 
 ## 01. Contexto y alcance
 
@@ -15,21 +15,28 @@ La tarea WEB-009 preexiste en P3 y depende de WEB-003 y WEB-008. DEC-WEB-021 aut
 
 ## 02. Adquisición y registro económico
 
-| Campo | Evidencia / estado |
+| Campo | Evidencia / estado al 15/12/2026 |
 |---|---|
-| Dominio | fracxa.com; adquisición confirmada verbalmente por responsable |
-| Registrador | Spaceship, según flujo de compra reportado |
-| Fecha de confirmación | 2026-12-15 |
-| Periodo cotizado | 1 año |
-| Promoción | COM67; registro USD 3.60 + ICANN USD 0.20 = USD 3.80 en carrito |
-| Renovación anunciada | USD 10.68/año, posibles cuotas/impuestos adicionales; no tarifa garantizada |
-| Renovación automática | Aparecía activada en carrito; estado posterior no comprobado |
-| Recibo final, importe realmente cobrado, vigencia y titular | Pendiente de corroboración privada |
-| Aprobación | Responsable reporta visto bueno de su hermano; organización documental autorizada |
+| Dominio / registrador | fracxa.com / Spaceship; recibo y administrador de dominios corroborados |
+| Compra | 2026-12-15; 1 año |
+| Precio antes de descuento | USD 10.58 |
+| Promoción / ahorro | COM67 / USD 6.78 |
+| Costo final | USD 3.80, acreditado por recibo (p. 1); no verificación bancaria independiente |
+| Vencimiento | 2027-12-15 según panel |
+| Renovación automática | ON según compra y administrador de dominios |
+| Renovación anunciada | USD 10.88/año según detalle del panel; reemplaza estimación USD 10.68 más cuotas. Diferencia USD 0.20 compatible con cuota ICANN, sin desglose explícito; no tarifa garantizada |
+| Privacidad | Incluida y seleccionada Privado según panel; WHOIS público no consultado independientemente |
+| Productos conectados | 0 según panel; recibo solo contiene registro de dominio |
+| Titularidad | Contacto individual configurado en roles registrante, administrativo, técnico y facturación; no acredita titularidad de sociedad ni verificación de correo |
+| Aprobación | Responsable reportó visto bueno de su hermano; documentación aprobada |
 
-Fuentes: conversación del 15/12 y captura del carrito previa al pago. No se verificó directamente el panel del registrador, correo de confirmación ni registro RDAP. No afirmar que el dominio resuelve, que el pago fue exactamente la cotización o que la titularidad jurídica esté a nombre de una sociedad. No guardar comprobantes íntegros ni datos de cuenta en Git público.
+Fuentes: recibo/factura Spaceship del 15/12/2026, p. 1 (costo, periodo, promoción); p. 2 indica gestión en Domain List; capturas poscompra, administrador de dominios y detalle de renovación. Evidencias aportadas por responsable, revisadas en conversación, sin acceso directo al panel ni consulta RDAP. No guardar originales, identificadores de pedido, datos de contacto ni financieros en Git público. Custodia privada recuperable del original pendiente de confirmar; no afirmar respaldo fuera de la conversación.
+
+Ofertas poscompra de Spacemail, Alf Website, hosting y EasyWP son pruebas con cargos posteriores; no contratar ni activar Unbox. Correo corporativo diferido; ningún gasto adicional autorizado.
 
 ## 03. Gobernanza y custodia
+
+**Hallazgo CP-WEB-044:** un contacto individual figura en los cuatro roles; privacidad WHOIS seleccionada como Privado. La pantalla no muestra validación del correo. La sección Transferencia ofrece cambio de registrador y cambio de propiedad pero no muestra bloqueo; no abrir flujos de transferencia ni solicitar código para diagnosticar. Pendiente constatar estado de verificación, bloqueo, MFA/recuperación y acordar responsables y custodia. No publicar identidad ni datos de contacto. No cambiar titularidad por inferencia.
 
 Definir responsable de registro y renovación, contacto de recuperación, segundo responsable autorizado, titularidad apropiada según situación jurídica y mecanismo de continuidad ante pérdida de acceso. Registrar evidencia privada con ubicación recuperable y resumen sanitizado. Verificar acceso, vencimiento, contacto de verificación, bloqueo de transferencia, autenticación multifactor y recuperación sin modificar ajustes en esta fase. No compartir contraseñas; acceso individual de mínimo privilegio. No cambiar titular, cuenta, correo, nameservers ni renovación sin autorización y análisis de reversibilidad. Separar cuenta/proyecto empresarial del laboratorio de IA; no conectar túneles, servidores o secretos personales. Aplicar [clasificación](../company-memory/DATA_CLASSIFICATION.md) y [puente de memoria](../company-memory/PRIVATE_MEMORY_BRIDGE.md); no leer datos personales innecesarios.
 
@@ -53,11 +60,22 @@ Visitante -> fracxa.com o www.fracxa.com -> DNS/HTTPS -> hosting estático -> po
 | Vercel u otro hosting estático | Plan compatible con uso comercial, precio total, privacidad, restricciones, rollback y portabilidad |
 | GitHub Pages con dominio propio | Reglas vigentes de uso y límites, compatibilidad comercial, TLS, continuidad; no asumir idoneidad para operación empresarial |
 
-Comparación pendiente con documentación oficial vigente, fecha, enlaces y condiciones; no atribuir gratuidad garantizada. DNS/hosting/TLS objetivo USD 0; correo corporativo diferido, no suscripción. Cualquier costo, cambio de plan o tarjeta adicional requiere autorización específica. Revisar permisos solicitados por integración GitHub: limitar a repo FRACXA, no a toda la cuenta. Preferir artefacto inmutable y automatización con gate, no despliegue automático sin revisión. Registrar resultado y decisión separada antes de ejecutar.
+Referencias preliminares oficiales consultadas el 15/12/2026 (ver sección 16); comparación completa de planes, costos, condiciones y permisos pendiente en B. Cloudflare recomienda Workers Builds para nuevas aplicaciones conectadas a Git; evaluar Workers Static Assets y Pages (incluida opción de artefacto directo), no decidir por familiaridad. No atribuir gratuidad garantizada. DNS/hosting/TLS objetivo USD 0; correo corporativo diferido, no suscripción. Cualquier costo, cambio de plan o tarjeta adicional requiere autorización específica. Revisar permisos solicitados por integración GitHub: limitar a repo FRACXA, no a toda la cuenta. Preferir artefacto inmutable y automatización con gate, no despliegue automático sin revisión. Registrar resultado y decisión separada antes de ejecutar.
 
-## 07. Estrategia DNS — pendiente de inventario
+## 07. Estrategia DNS — inventario inicial parcial
 
-Inventariar nameservers actuales, zona, A/AAAA/CNAME, MX/TXT, CAA, DNSSEC/DS, TTL y servicios existentes; guardar snapshot privado sanitizado y plan de rollback. Verificar que la zona corresponda exclusivamente a fracxa.com. Documentar requisitos oficiales del alojamiento elegido y valores exactos devueltos por proveedor, nunca inventar IPs. Si se delega DNS a Cloudflare, validar previamente consistencia DNSSEC/DS y registros; no eliminar registros de correo ni cambiar otros dominios. Activar en ventana autorizada con responsables y observación de propagación. Confirmar resolución autoritativa y desde resolvers independientes, HTTPS válido, redirecciones sin bucles y no exposición de origen/servicios privados. No modificar DNS en CP-WEB-043.
+| Elemento | Baseline observado en panel Spaceship |
+|---|---|
+| Nameservers | launch1.spaceship.net; launch2.spaceship.net |
+| Estado de propagación | ONLINE (estado reportado por Spaceship, no prueba de resolución web) |
+| Registros personalizados | 0; grupo predeterminado vacío; A/AAAA/CNAME/MX/TXT/CAA personalizados no visibles |
+| DNSSEC / DS | NOT_RUN; pestaña DNSSEC aún no inspeccionada |
+| Redirecciones, registros gestionados/implícitos, NS personales | No inspeccionados; no inferir ausencia de todo registro autoritativo (SOA/NS) |
+| Resolución externa / RDAP | NOT_RUN; no inferir que fracxa.com sirve el portal |
+
+No modificar registros ni pulsar Cambiar. Próximo paso de lectura: DNSSEC, comprobar si existen DS; después completar inventario y resolución independiente según necesidad. No activar ni desactivar DNSSEC como prueba.
+
+Inventariar nameservers actuales, zona, A/AAAA/CNAME, MX/TXT, CAA, DNSSEC/DS, TTL y servicios existentes; guardar snapshot privado sanitizado y plan de rollback. Verificar que la zona corresponda exclusivamente a fracxa.com. Documentar requisitos oficiales del alojamiento elegido y valores exactos devueltos por proveedor, nunca inventar IPs. Si se delega DNS a Cloudflare, validar previamente consistencia DNSSEC/DS y registros; no eliminar registros de correo ni cambiar otros dominios. Activar en ventana autorizada con responsables y observación de propagación. Confirmar resolución autoritativa y desde resolvers independientes, HTTPS válido, redirecciones sin bucles y no exposición de origen/servicios privados. No se modificó DNS en CP-WEB-043 ni CP-WEB-044.
 
 ## 08. Hosting y build — control crítico
 
@@ -79,7 +97,7 @@ Tras hostname definitivo aprobado: canonical, title/description, Open Graph, fav
 
 | Paquete | Estado al corte | Entregable y gate |
 |---|---|---|
-| WEB-009-A Adquisición/gobernanza | IN_PROGRESS | Confirmación privada de registro/recibo/vigencia, control y responsables; resumen público; aprobación de custodia |
+| WEB-009-A Adquisición/gobernanza | IN_PROGRESS | Recibo, costo, vigencia, renovación, privacidad, contacto y NS acreditados por evidencia aportada; completar DNSSEC/DS, contacto verificado, bloqueo, seguridad/recuperación, responsables y custodia privada |
 | WEB-009-B Evaluación | PROPOSED | Matriz vigente de opciones, costo, límites, permisos, seguridad y reversibilidad; decisión de arquitectura aprobada |
 | WEB-009-C DNS | PROPOSED | Snapshot y plan aprobado; cambios únicamente autorizados; resolución/HTTPS según secuencia acordada |
 | WEB-009-D Hosting/preview | PROPOSED | Build equivalente y preview accesible; preservar Pages; sin captación adicional; aprobación visual |
@@ -87,7 +105,7 @@ Tras hostname definitivo aprobado: canonical, title/description, Open Graph, fav
 | WEB-009-F Activación | PROPOSED | Gate explícito: WEB-008 o excepción autorizada, B-E PASS, privacidad/alcance comercial sin ampliación, rollback probado, autorización de hostname y publicación; smoke test externo y evidencia |
 | WEB-009-G Operación | PROPOSED | Renovación, responsables, controles y manual de recuperación; handoff WEB-016, decisiones de correo pendientes |
 
-C y D podrán secuenciarse para validar alojamiento antes del cambio efectivo de DNS; no cortar servicio por seguir el orden literal. P3 no se cierra automáticamente. WEB-009 DONE únicamente tras evidencia de sus criterios originales (incluido correo/datos comerciales o aplazamiento explícito), no por haber comprado dominio. Si se autoriza publicación intermedia, mantener etiqueta Preview/alcance vigente y gates de Production v1.0.
+Orden operativo propuesto al corte: A (completar lectura) → B (evaluación y decisión expresa) → D (preview aislada con build equivalente) + E (QA previo en preview) → C (preparar zona, comprobar DNSSEC/DS, aprobar y ejecutar delegación si procede) → F (asociación del dominio, TLS, QA final y autorización de publicación) → G (operación y entrega SEO). C puede planearse en paralelo sin cambios efectivos; E se completa también tras vincular el dominio. Si el proveedor exige otra secuencia técnica, documentarla y obtener autorización antes de ejecutarla; no cortar servicio por seguir el orden literal. P3 no se cierra automáticamente. WEB-009 DONE únicamente tras evidencia de sus criterios originales (incluido correo/datos comerciales o aplazamiento explícito), no por haber comprado dominio. Si se autoriza publicación intermedia, mantener etiqueta Preview/alcance vigente y gates de Production v1.0.
 
 ## 13. Rollback y criterios de parada
 
@@ -103,9 +121,23 @@ Calendario de renovación basado en vencimiento real, aviso previo a responsable
 |---|---|---|
 | 2026-12-14 | CP-WEB-042 | WEB-040 aprobado y publicado; baseline preservada |
 | 2026-12-15 | CP-WEB-043 / DEC-WEB-021 | Organización aprobada, dominio adquirido según responsable, plan maestro v1.0; solo Markdown |
+| 2026-12-15 | CP-WEB-044 | Compra acreditada, inventario parcial Spaceship y ruta segura; plan maestro v1.1 |
 
-Evidencias futuras sanitizadas en [references/web-009/](references/web-009/README.md). La captura de compra no es comprobante final; no anexar originales de pago ni identificadores privados. Referencias oficiales de proveedores se recopilarán en B, no se consideran verificadas en esta sesión.
+Registro sanitizado en [references/web-009/](references/web-009/README.md). Recibo final y capturas revisados; no anexar originales ni identificadores privados. No hay custodia privada persistente confirmada. Referencias preliminares oficiales verificadas; evaluación B no cerrada.
 
-**Reanudación:** leer AGENTS.md, README, project-status, roadmap, índice product, WORKFLOW, BACKLOG, CHECKPOINTS, decision-log y ARCHITECTURE; recuperar este plan y verificar rama/PR. Iniciar A por lectura: confirmar dominio en Spaceship, registro/fecha/estado/renovación y recibo de forma privada; definir responsables. Después preparar B y presentar propuesta de arquitectura para autorización. No ejecutar C–G por inferencia ni modificar portal.
+**Reanudación:** leer AGENTS.md, README, project-status, roadmap, índice product, WORKFLOW, BACKLOG, CHECKPOINTS, decision-log y ARCHITECTURE; recuperar este plan y verificar rama/PR. Reanudar A por lectura en DNS avanzado > DNSSEC, sin cambiar nada; completar verificación de contacto, bloqueo de transferencia, seguridad/recuperación y custodia/responsables. No repetir compra ni inspecciones acreditadas salvo cambio o evidencia contradictoria. Después preparar B y presentar propuesta de arquitectura para autorización. No ejecutar C–G por inferencia ni modificar portal.
 
-**Límites de CP-WEB-043:** playbooks globales locales y terminal Lenovo no accesibles; no se afirma lectura. npm/build/browser y git diff --check local NOT_RUN por alcance documental. No se consultaron paneles Spaceship/Cloudflare, DNS, banco o soporte, ni se verificó comprobante. Las validaciones remotas del diff y persistencia se registran en PR/commit; no afirmar aprobación técnica. No cambia WEB-019 ni actualiza sus incidencias.
+**Límites históricos de CP-WEB-043 (superados parcialmente por CP-WEB-044):** playbooks globales locales y terminal Lenovo no accesibles; no se afirma lectura. npm/build/browser y git diff --check local NOT_RUN por alcance documental. No se consultaron paneles Spaceship/Cloudflare, DNS, banco o soporte, ni se verificó comprobante. Las validaciones remotas del diff y persistencia se registran en PR/commit; no afirmar aprobación técnica. No cambia WEB-019 ni actualiza sus incidencias.
+
+## 16. Fuentes oficiales y control previo de migración (CP-WEB-044)
+
+Consultadas el 15/12/2026, no equivalen a selección ni ejecución:
+
+- [Spaceship: nameservers de terceros](https://www.spaceship.com/es/knowledgebase/connect-domain-custom-nameservers/) (actualizado 21/01/2026): registros anteriores permanecen inactivos al delegar; conexiones existentes pueden terminar; transición hasta 48 h según guía. Volver a NS originales reactiva registros anteriores, pero no garantiza restauración instantánea ni recupera conexiones de productos automáticamente.
+- [Cloudflare: zona primaria y nameservers](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/) (16/11/2026): revisar zona destino y registros (escaneo no exhaustivo), gestionar DNSSEC/DS según procedimiento oficial antes de cambiar delegación. Revalidar instrucción vigente y estado real; no modificar DNSSEC sin autorización.
+- [Cloudflare Pages: custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) (28/11/2026): apex requiere zona en cuenta Cloudflare del proyecto y nameservers correspondientes; para subdominio puede usarse CNAME externo, previa asociación en Pages. No crear CNAME anticipado sin asociación; no inventar destino.
+- [Cloudflare Pages: Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) (30/11/2026): recomienda Workers Builds para nuevas apps conectadas a Git; Pages permite integración Git, pero no cambiar posteriormente el tipo de proyecto Git a Direct Upload. Evaluar opciones y control de despliegue antes de crear proyecto.
+
+**Puertas de seguridad:** antes de C/D, aprobar proveedor, cuenta separada o segregación, plan y costo, permisos, estrategia de build y reversibilidad. Mantener snapshot original y URL GitHub Pages. Preparar preview accesible y probar equivalencia de Forms, aviso y WhatsApp nativo antes de cambiar DNS; prueba real de envío requiere permiso separado. No vincular repositorio, cambiar nameservers, configurar pago, habilitar DNSSEC, solicitar transferencia ni activar servicios en CP-WEB-044. No registrar secretos. Reversión pendiente de diseño y verificación, no garantizada.
+
+**Límites de CP-WEB-044:** solo evidencias aportadas y fuentes oficiales; no acceso directo a cuentas, consulta DNS externa, prueba de resolución, RDAP o confirmación bancaria. Playbooks globales/terminal local no disponibles; npm/build/browser y git diff --check local NOT_RUN por alcance Markdown. No modificar portal, Meta, Kapso, Forms, laboratorio personal ni estado comercial. Siguiente: completar A y preparar B; no iniciar implementación sin autorización.
