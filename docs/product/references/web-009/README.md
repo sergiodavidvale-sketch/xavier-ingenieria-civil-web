@@ -15,3 +15,15 @@ Directorio de referencias sanitizadas del [plan maestro](../../WEB-009-DOMAIN-HO
 | DOM-E07 | DNS avanzado | ONLINE según panel; 0 registros personalizados | DNSSEC/DS, resolución externa, registros implícitos y redirecciones no inspeccionados |
 
 No se anexan originales, capturas ni números de factura/pedido. Las evidencias se revisaron en conversación; no afirmar que existe archivo privado persistente hasta verificarlo. El plan maestro conserva el resultado, no los datos personales. Fuentes oficiales en su sección 16.
+
+## CP-WEB-045 — evidencias sanitizadas (2026-12-15)
+
+| ID local | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E08 | Panel DNSSEC y DS | Activado, DS automático; key tag 36910, algoritmo 13, digest type 2 | Huella pública en plan maestro; sin modificación |
+| DOM-E09 | Salida de terminal aportada | dig disponible; NS Cloudflare, DS Cloudflare y DS Google NOERROR/AD; DS coincide; TTL 1800/86400/21600 s | Consultas recursivas, no TTL autoritativo ni prueba criptográfica local; sin acceso directo al equipo |
+| DOM-E10 | Revisión autorizada de correo | Confirmación de compra, bienvenida y verificación de cuenta; sin solicitud específica de contacto registrante encontrada | No acredita verificación del contacto; no se incluyen códigos ni enlaces privados |
+| DOM-E11 | Panel de seguridad antes/después | 2FA activado por responsable; mecanismos de recuperación identificados | No se realizó prueba de login nuevo ni recuperación; capturas privadas excluidas |
+| DOM-E12 | Confirmación del responsable | Material de recuperación guardado bajo custodia privada | No se accedió al almacén; revisión privada de recuperación pendiente; no publicar ubicación ni secretos |
+
+DOM-E08/E09 actualizan los pendientes de DOM-E07, sin modificar evidencia histórica. DOM-E10 corrobora DOM-E01/E02, no sustituye verificación del registrante. No se anexan capturas, códigos, contraseñas, datos de contacto o documentos privados. El recibo original aún no tiene custodia persistente corroborada.
