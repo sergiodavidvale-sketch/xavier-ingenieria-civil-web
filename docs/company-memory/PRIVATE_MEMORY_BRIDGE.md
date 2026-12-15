@@ -44,3 +44,7 @@
 The private repo **is active** and contains 13 imported Markdown/config files, including two personal shareholder profiles and source/capital/notary records.
 
 **Outstanding:** Original PDFs, photos and completed Word forms still need a separate, access-controlled long-term archive. GitHub stores extracted values, not certified government documents. The latest notary working form remains a private draft, not a legal filing.
+
+## Excepción acotada de archivo técnico (CP-WEB-053, 2026-12-15)
+
+El responsable autoriza el subárbol técnico separado `technical-archive/` del repositorio privado existente, inicialmente solo WEB-009/CP-WEB-052 y kit sanitizado. No cambia la división de autoridad jurídica, ni el carácter canónico del código web público. No habilitar acceso adicional por carpeta, no copiar datos personales ni binarios jurídicos, no sincronizar repositorios. Verificar privacidad, revisar contenido y recuperar desde commit remoto con hash. La ficha está preparada; carga pendiente. [Procedimiento](../product/references/web-009/WEB-009-D-CUSTODY-CODEX.md).
