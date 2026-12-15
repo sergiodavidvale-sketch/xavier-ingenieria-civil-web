@@ -1,12 +1,12 @@
 # Product workspace — evolución de la demo XAVA al producto FRACXA
 
 **Inicio de planificación:** 2026-12-09  
-**Estado:** P0/P1 cerrados; CP-WEB-037 publicado y aceptado visualmente; WEB-037 DONE; WEB-021-NATIVE DONE; E2E LIVE de control Forms validado; gates generales pendientes, Kapso G1 NO-GO; reclamación financiera pendiente, caso Meta combinado recibido según Kapso (CP-WEB-041); pausa y revisión 2026-12-20  
+**Estado:** P0/P1 cerrados; CP-WEB-042 publicado y aceptado visualmente; WEB-040 DONE; WEB-009 IN_PROGRESS documental (CP-WEB-043); WEB-021-NATIVE DONE; E2E LIVE de control Forms validado; gates generales pendientes, Kapso G1 NO-GO; reclamación financiera pendiente, caso Meta combinado recibido según Kapso (CP-WEB-041); pausa y revisión 2026-12-20  
 **Baseline:** V4-B aprobada como Demo v1.0 en CP-WEB-005.
 
 ## Objetivo y límites
 
-Transformar la demo XAVA en el producto digital corporativo **FRACXA**, con publicación de fotografías, renders, videos y proyectos reales, captación de oportunidades, gestión comercial y lanzamiento productivo. No se selecciona proveedor de backend, dominio, CMS, correo ni hosting definitivo en este checkpoint. El usuario aprobó FRACXA el 2026-12-09 como marca definitiva y nombre del producto digital, en correspondencia nominal con **FRACXA, S.A. de C.V.**; la ejecución visual v0.2 fue aceptada en CP-WEB-009 y el estado jurídico de la sociedad se verifica por separado.
+Transformar la demo XAVA en el producto digital corporativo **FRACXA**, con publicación de fotografías, renders, videos y proyectos reales, captación de oportunidades, gestión comercial y lanzamiento productivo. Dominio adquirido según responsable en CP-WEB-043; no se selecciona proveedor de backend, CMS, correo ni hosting definitivo. El usuario aprobó FRACXA el 2026-12-09 como marca definitiva y nombre del producto digital, en correspondencia nominal con **FRACXA, S.A. de C.V.**; la ejecución visual v0.2 fue aceptada en CP-WEB-009 y el estado jurídico de la sociedad se verifica por separado.
 
 El repositorio actual es la memoria canónica del producto. El repositorio privado `xava-corporate-memory` conserva la formalización jurídica y datos personales de socios; no es una base de datos comercial. No se incorporan prospectos, clientes, cotizaciones reales ni documentos privados al Git público.
 
@@ -22,6 +22,7 @@ El repositorio actual es la memoria canónica del producto. El repositorio priva
 | ¿Qué material se puede publicar? | [CONTENT_REGISTER](CONTENT_REGISTER.md) |
 | ¿Qué arquitectura, requisitos y límites se proponen? | [ARCHITECTURE](ARCHITECTURE.md) |
 | ¿Dónde se quedó el trabajo y qué se verificó? | [CHECKPOINTS](CHECKPOINTS.md) |
+| ¿Cuál es el plan de dominio, DNS, hosting y migración? | [Plan maestro WEB-009 v1.0](WEB-009-DOMAIN-HOSTING.md) |
 | ¿Cómo funciona el piloto privado de captación y qué se probó? | [Lead Capture MVP v0.4](WEB-010-LEAD-CAPTURE-MVP.md) |
 | ¿Cómo se ejecutará el nuevo canal WhatsApp? | [WhatsApp Contact & Lead Capture MVP — WEB-019/020/021](WEB-019-WHATSAPP-CAPTURE-MVP.md) |
 
@@ -84,3 +85,5 @@ P1 cerrado; Preview v0.3 desplegada y CTA verificado. [Lead Capture MVP v0.4](WE
 **WEB-040 — DONE (CP-WEB-042).** Encabezado aprobado, publicado en Pages y comprobado en móvil, tablet y escritorio. [Especificación WEB-040](WEB-040-LOGOTIPO-TURQUESA.md).
 
 **CP-WEB-041 — estado comercial vigente:** CP-WEB-041 — Kapso confirma por correo del 14/12/2026, 12:34:03 Monterrey, que Meta Direct Support recibió un caso combinado para WA-INC-004 (131031) y WA-INC-005 (retirada del último método de pago). Referencia única custodiada en Gmail privado; no hay casos separados. Pendiente respuesta de Meta, causa de bloqueo, restricción de siete días, cargos/autorizaciones y procedimiento de retirada. WEB-019 BLOCKED, G1 NO-GO; ambas incidencias OPEN; WA-INC-005 prioritaria. Pausa y revisión manual 20/12 vigentes salvo solución segura anterior. Sin nuevas pruebas ni cambios de activos/pagos. Recepción y envío nativo operativos según Kapso; envío Inbox no revalidado. [Plan maestro v2.9](WEB-019-WHATSAPP-CAPTURE-MVP.md#32-caso-combinado-ante-meta--cp-web-041-2026-12-14).
+
+**CP-WEB-043 — dominio corporativo:** WEB-009 IN_PROGRESS (solo planificación documental), CP-WEB-043 / DEC-WEB-021. Dominio fracxa.com adquirido en Spaceship el 2026-12-15 según confirmación del responsable y visto bueno de su hermano; USD 3.80 cotizados con ICANN, renovación anunciada USD 10.68 más posibles cuotas/impuestos. Compra final, titularidad efectiva y fecha de vencimiento pendientes de evidencia privada. Cloudflare es candidato, no proveedor definitivo aprobado. Próxima acción WEB-009-A: corroborar registro y gobernanza por lectura; B: evaluar alternativas y aprobar arquitectura antes de configurar. DNS, hosting y activación NO-GO; sin nuevo gasto ni cambio de publicación. WEB-008, WEB-012/013, WEB-016/017 y gates originales conservados; correo corporativo diferido de la intervención inmediata, cierre WEB-009 condicionado a resolución o aplazamiento formal. WEB-019 sigue BLOCKED; no se modifica su alcance. [Plan maestro WEB-009 v1.0](WEB-009-DOMAIN-HOSTING.md).
