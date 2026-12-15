@@ -28,3 +28,7 @@ Nuevo dist y TAR, manifiesto SHA-256 por archivo, hash del TAR, inventario de ta
 ## Parada
 
 Entregar informe ejecutivo con resultados, nuevo hash, custodia, URL local, costo previsto USD 0 estático y GO/NO-GO para futura creación neutra de fracxa-preview. No crear Worker/token, OAuth, Zero Trust, ni ejecutar deploy/upload. Proponer paso exacto posterior por administrador, versión de retorno, permiso individual y lectura de historial; lectura no demuestra escritura. Si no se puede limitar permiso, proponer carga manual autorizada. B no cierra por adecuación local. D remoto NO-GO hasta autorizaciones específicas y controles. No tocar DNS/DNSSEC, dominio, facturación, GitHub Pages, Meta/Kapso, laboratorio, backend, CRM, correo, interactividad o workflows. No promover fixture a candidato productivo. Preservar CP-WEB-042.
+
+## Actualización CP-WEB-052
+
+Adecuación local completada según Codex; aceptación visual confirmada y custodia privada aprobada. No recompilar ni alterar fixture aceptado. Usar [informe definitivo](WEB-009-D-FIXTURE-VALIDATION.md) y [handoff de custodia](WEB-009-D-CUSTODY-CODEX.md). Copia/hash persistentes pendientes; no creación o despliegue autorizado.
