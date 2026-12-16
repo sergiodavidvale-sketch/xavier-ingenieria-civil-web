@@ -155,3 +155,13 @@ E REVIEW; C IN_PROGRESS, cambios NO-GO. Próximo: aceptación local, custodia y 
 | DOM-E56 | Informe Codex primer despliegue | Integridad FAIL en calle-BqSKWme6.webp versión 9024b707-2204-4681-b446-8b8d85d2f33a; retorno 73ca33d6-29b6-450f-90c1-308c65a47e7a 100%, HTTP 200 Hello World; restauración NOT_RUN | Causa desconocida; no evidencia de hashes de imagen, QA restante, custodia o cuota/costo; no prueba independiente |
 
 E BLOCKED, C transición NO-GO. Diagnóstico sin cambios y revalidación bajo autorización específica.
+
+### Cierre técnico CP-WEB-057 — 16/12/2026
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E57 | Informe Codex diagnóstico | Imagen TAR/copia/Pages 218106 bytes y SHA-256 8e45b4f3f67337abdd698202520d82e5aa3c5a4675c0440d119e1eda243f4599; cuerpo/cabeceras Cloudflare no recuperables; comparador detecta diferencia pero diagnóstico insuficiente | Causa indeterminada; no demuestra corrupción ni transformación; versión específica URL deshabilitada |
+| DOM-E58 | Informe Codex custodia | TAR candidato 14/14, fixture 15/15, SHA-256 acreditados y kit original PASS | Ruta específica no aportada; no reproducción independiente |
+| DOM-E59 | Informe Codex cierre | Worker inicial 100%, cuota 20%/54% a 20:39 UTC; prueba mínima NOT_RUN | Reactivación/retorno requieren autorización específica; revocación Editor productivo pendiente de confirmación |
+
+E BLOCKED, DS/NS NO-GO; detener ejecución técnica. Plan v1.16 y mismo checkpoint.
