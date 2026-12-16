@@ -183,3 +183,4 @@ Ver sección Investigación técnica y estrategia mínima de recuperación del [
 E REVIEW con bloqueo de integridad levantado. C preparación GO, DS/NS NO-GO. Ver [plan v1.17](../../WEB-009-DOMAIN-HOSTING.md).
 
 | DOM-E62 | Confirmación expresa del responsable y consulta de fuentes oficiales Cloudflare/Spaceship | Apertura y aceptación visual de URL técnica PASS; secuencia DNSSEC corroborada documentalmente | QA final dominio pendiente; continuidad previa no confirmada; no autoriza DS/NS |
+| DOM-E63 | Respuesta Liliia V. aportada por responsable; dig directo .com; [Cloudflare DNSSEC](https://developers.cloudflare.com/dns/dnssec/) y [migración activa](https://developers.cloudflare.com/dns/dnssec/dnssec-active-migration/) | Retirar DS implica zona sin firma; NS antiguos responden tiempo no especificado; TTL DS 86400, NS 172800; multifirmante no acreditado | Sin cambios DNS; aceptación expresa del riesgo y autorización pendientes |
