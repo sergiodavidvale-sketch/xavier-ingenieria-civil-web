@@ -135,3 +135,13 @@ URL neutra: https://fracxa-preview.fracxa.workers.dev/. No exponer credenciales,
 
 
 URL de ensayo: https://fracxa-preview.fracxa.workers.dev/. D DONE para ensayo sin captación. Cierre de acceso temporal confirmado por responsable DOM-E50; candidato productivo y DNS requieren autorizaciones separadas.
+
+## CP-WEB-057 — Candidato y preflight público (2026-12-16)
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E51 | Informe Codex | TAR fracxa-CP042-candidato.tar, 4106240 bytes, SHA-256 ceb4dc8dc5358a44ae9e7900522a01197e85debcc57afb5d72205cbd16757997; 14/14 archivos idénticos a Pages, QA local PASS | Original Actions no disponible; aceptación y custodia persistente pendientes; capturas/manifiesto no recibidos por agente documental |
+| DOM-E52 | Informe Codex consultas autoritativas y recursivas | Padre .com DS TTL 86400 s, NS TTL 172800 s; DS anterior coincidente, AD/NOERROR; A apex 34.216.117.25 y 54.149.79.189 TTL 300 s | Inventario público parcial, función A no confirmada; revalidar antes de cambio |
+| DOM-E53 | Informe Codex preflight y revisión fuentes oficiales | Secuencia retirada DS, expiración, NS, estabilidad y nuevo DS; rollback por etapas | Paneles NOT_RUN, no autoriza cambios, no se probó rollback DNS |
+
+E REVIEW; C IN_PROGRESS, cambios NO-GO. Próximo: aceptación local, custodia y revisión Spaceship solo lectura.
