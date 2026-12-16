@@ -187,3 +187,9 @@ E REVIEW con bloqueo de integridad levantado. C preparación GO, DS/NS NO-GO. Ve
 | DOM-E64 | Captura Spaceship y salida dig del responsable | DNSSEC deshabilitado; a/b.gtld-servers.net NOERROR aa ANSWER 0 DS a 21:53:34 UTC 16/12/2026; SOA TTL 900 | Dos observaciones, no prueba global; NS sin cambio reportado; espera 86400 s, siguiente autorización pendiente |
 
 **Cierre documental:** [DEC-WEB-025](../../../decision-log.md#dec-web-025--selección-integrada-de-infraestructura-antes-de-adquirir-dominios-2026-12-16) incorpora aprendizaje de integración antes de compra, con fuentes oficiales Cloudflare verificadas el 16/12; no es nueva evidencia de ejecución. [Reanudación del 17/12](../../WEB-009-DOMAIN-HOSTING.md#cierre-de-jornada-y-reanudación-del-17122026--fuente-vigente-cp-web-058). DOM-E64 sigue siendo último resultado DNS. No se creó evidencia técnica ficticia.
+
+### Cierre de acceso temporal — CP-WEB-058
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E65 | Confirmación expresa del responsable 16/12/2026 | Eliminación de FRACXA-Codex-Production-Editor | Sin verificación API independiente; cierre sesión Codex no confirmado; no autoriza NS ni nuevos permisos |
