@@ -121,3 +121,13 @@ No incorporar binarios ni evidencia privada a Git público. Próximo gate: autor
 | DOM-E45 | Confirmación del responsable y dos capturas posteriores | Lista de Account API tokens vacía; página neutra sigue accesible tras eliminación del token | Sin reproducción API ni prueba de uso de token revocado; Editor pendiente |
 
 URL neutra: https://fracxa-preview.fracxa.workers.dev/. No exponer credenciales, configuración privada o IDs de cuenta. Revocación confirmada por DOM-E45. Próximo: cuota suficiente y acceso limitado autorizado. Fixture remoto NO-GO.
+
+## CP-WEB-056 — Ensayo remoto y recuperación (2026-12-16)
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E46 | Captura de revisión del token, confirmación del responsable e informe Codex | Individual Workers Editor solo fracxa-preview, lectura HTTP 200 y escritura posterior PASS; expiración 17/12 | Cierre Editor pendiente; no almacenar secretos |
+| DOM-E47 | Informe Codex de despliegue y QA | TAR 4,096,000 bytes SHA-256 aceptado; 14/14 públicos byte a byte antes/después; QA 390/820/1440, CTA inertes, noindex, 404 y cero solicitudes externas/ventanas nuevas según Chrome | urllib 403 inicial; curl/Chrome PASS; capturas remotas no aportadas al agente documental; aceptación visual pendiente |
+| DOM-E48 | Informe Codex retorno/restauración | Neutra 4e74d489-d3b8-48db-88b5-abed44b2ce38 al 100% y HTTPS 200; ensayo e6c00e52-532d-484b-af2e-7ef97a641a7e restaurado al 100%; cuota 63%/61%; costo previsto USD 0 | No reproducido por agente documental; no rollback DNS ni facturación auditada |
+
+URL de ensayo: https://fracxa-preview.fracxa.workers.dev/. D REVIEW. Próximo: aceptación visual y cierre de acceso temporal; candidato productivo y DNS requieren autorizaciones separadas.
