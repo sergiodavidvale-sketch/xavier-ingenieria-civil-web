@@ -145,3 +145,13 @@ URL de ensayo: https://fracxa-preview.fracxa.workers.dev/. D DONE para ensayo si
 | DOM-E53 | Informe Codex preflight y revisión fuentes oficiales | Secuencia retirada DS, expiración, NS, estabilidad y nuevo DS; rollback por etapas | Paneles NOT_RUN, no autoriza cambios, no se probó rollback DNS |
 
 E REVIEW; C IN_PROGRESS, cambios NO-GO. Próximo: aceptación local, custodia y revisión Spaceship solo lectura.
+
+### Seguimiento CP-WEB-057 — 16/12/2026
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E54 | Confirmación responsable y capturas Spaceship/Alf | Candidato local aceptado; inventario y DS externos; IP de estacionamiento identificadas por asistente | Continuidad DNSSEC/NS no confirmada; no soporte humano |
+| DOM-E55 | Capturas Cloudflare y confirmación responsable | Zona Free fracxa.com preparada, NS josephine/kai; Worker fracxa-production creado y Editor limitado | Sin cambio DS/NS reportado; custodia y revocación Editor no confirmadas |
+| DOM-E56 | Informe Codex primer despliegue | Integridad FAIL en calle-BqSKWme6.webp versión 9024b707-2204-4681-b446-8b8d85d2f33a; retorno 73ca33d6-29b6-450f-90c1-308c65a47e7a 100%, HTTP 200 Hello World; restauración NOT_RUN | Causa desconocida; no evidencia de hashes de imagen, QA restante, custodia o cuota/costo; no prueba independiente |
+
+E BLOCKED, C transición NO-GO. Diagnóstico sin cambios y revalidación bajo autorización específica.
