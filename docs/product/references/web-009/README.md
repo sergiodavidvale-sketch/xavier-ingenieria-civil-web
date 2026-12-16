@@ -165,3 +165,11 @@ E BLOCKED, C transición NO-GO. Diagnóstico sin cambios y revalidación bajo au
 | DOM-E59 | Informe Codex cierre | Worker inicial 100%, cuota 20%/54% a 20:39 UTC; prueba mínima NOT_RUN | Reactivación/retorno requieren autorización específica; revocación Editor productivo pendiente de confirmación |
 
 E BLOCKED, DS/NS NO-GO; detener ejecución técnica. Plan v1.16 y mismo checkpoint.
+
+### Investigación CP-WEB-057 — 16/12/2026
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E60 | Documentación oficial [Static Assets](https://developers.cloudflare.com/workers/static-assets/), [version overrides](https://developers.cloudflare.com/workers/versions-and-deployments/version-overrides/), [headers](https://developers.cloudflare.com/workers/static-assets/headers/), [compresión](https://developers.cloudflare.com/speed/optimization/content/compression/), [curl](https://curl.se/docs/manpage.html), [issue #16658](https://github.com/cloudflare/workers-sdk/issues/16658); ensayo HTTP sintético agente documental | Estrategia de captura persistente y clasificación; 8/8 casos sintéticos esperados tras corregir cuerpo ausente en 304; precedente de plataforma no causal | Sin respuesta histórica ni prueba remota real, sin acceso a Lenovo; reactivación y QA NOT_RUN; no autorización implícita |
+
+Ver sección Investigación técnica y estrategia mínima de recuperación del [plan maestro](../../WEB-009-DOMAIN-HOSTING.md). E BLOCKED, DS/NS NO-GO.
