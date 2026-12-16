@@ -111,3 +111,12 @@ Fuentes DOM-E29: [facturación estática](https://developers.cloudflare.com/work
 | DOM-E42 | GitHub conectado: metadatos, main, PR #2, diff y ficha técnica | Visibilidad private y commit fae8b11f7203ba54df9c372eed167d6329ec939f; cuatro cambios limitados al subárbol autorizado; PR integrado | No acredita permisos Cloudflare, recuperación remota de Worker ni publicación |
 
 No incorporar binarios ni evidencia privada a Git público. Próximo gate: autorización específica de creación neutra. D remoto NO-GO.
+
+## CP-WEB-055 — Worker neutro creado (2026-12-15)
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E43 | Autorización expresa del responsable e informe Codex | Creación neutra de fracxa-preview PASS; HTTPS 200, noindex; USD 0 reportados | Sin comprobación independiente de API o costo; no incluye fixture ni DNS |
+| DOM-E44 | Informe de sesión Codex | Versión inicial de retorno 4e74d489-d3b8-48db-88b5-abed44b2ce38, 100% del tráfico según API; aviso cuota cinco horas inferior a 10% | No acredita rollback probado ni Editor individual; revocación temporal pendiente de confirmación |
+
+URL neutra: https://fracxa-preview.fracxa.workers.dev/. No exponer credenciales, configuración privada o IDs de cuenta. Próximo: revocación temporal, cuota suficiente y acceso limitado autorizado. Fixture remoto NO-GO.
