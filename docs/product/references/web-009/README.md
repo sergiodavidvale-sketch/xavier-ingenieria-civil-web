@@ -181,3 +181,5 @@ Ver sección Investigación técnica y estrategia mínima de recuperación del [
 | DOM-E61 | Informe Codex 21:32 UTC y referencia carpeta privada DOM-E60 | Candidato 9024b707-2204-4681-b446-8b8d85d2f33a activo 100%; imagen 218106 bytes SHA-256 8e45b4f3f67337abdd698202520d82e5aa3c5a4675c0440d119e1eda243f4599 en tres solicitudes; 14/14, HTTPS, 404, responsive, privacidad, CTA, noindex técnico PASS; cuota 92%/52%, USD 0 previsto | Causa histórica indeterminada/no reproducida; envíos NOT_RUN; evidencia privada no inspeccionada independientemente; aceptación remota y QA dominio pendientes; revocación Editor no confirmada |
 
 E REVIEW con bloqueo de integridad levantado. C preparación GO, DS/NS NO-GO. Ver [plan v1.17](../../WEB-009-DOMAIN-HOSTING.md).
+
+| DOM-E62 | Confirmación expresa del responsable y consulta de fuentes oficiales Cloudflare/Spaceship | Apertura y aceptación visual de URL técnica PASS; secuencia DNSSEC corroborada documentalmente | QA final dominio pendiente; continuidad previa no confirmada; no autoriza DS/NS |
