@@ -173,3 +173,11 @@ E BLOCKED, DS/NS NO-GO; detener ejecución técnica. Plan v1.16 y mismo checkpoi
 | DOM-E60 | Documentación oficial [Static Assets](https://developers.cloudflare.com/workers/static-assets/), [version overrides](https://developers.cloudflare.com/workers/versions-and-deployments/version-overrides/), [headers](https://developers.cloudflare.com/workers/static-assets/headers/), [compresión](https://developers.cloudflare.com/speed/optimization/content/compression/), [curl](https://curl.se/docs/manpage.html), [issue #16658](https://github.com/cloudflare/workers-sdk/issues/16658); ensayo HTTP sintético agente documental | Estrategia de captura persistente y clasificación; 8/8 casos sintéticos esperados tras corregir cuerpo ausente en 304; precedente de plataforma no causal | Sin respuesta histórica ni prueba remota real, sin acceso a Lenovo; reactivación y QA NOT_RUN; no autorización implícita |
 
 Ver sección Investigación técnica y estrategia mínima de recuperación del [plan maestro](../../WEB-009-DOMAIN-HOSTING.md). E BLOCKED, DS/NS NO-GO.
+
+## CP-WEB-058 — Validación remota (16/12/2026)
+
+| ID | Fuente | Resultado | Límite |
+|---|---|---|---|
+| DOM-E61 | Informe Codex 21:32 UTC y referencia carpeta privada DOM-E60 | Candidato 9024b707-2204-4681-b446-8b8d85d2f33a activo 100%; imagen 218106 bytes SHA-256 8e45b4f3f67337abdd698202520d82e5aa3c5a4675c0440d119e1eda243f4599 en tres solicitudes; 14/14, HTTPS, 404, responsive, privacidad, CTA, noindex técnico PASS; cuota 92%/52%, USD 0 previsto | Causa histórica indeterminada/no reproducida; envíos NOT_RUN; evidencia privada no inspeccionada independientemente; aceptación remota y QA dominio pendientes; revocación Editor no confirmada |
+
+E REVIEW con bloqueo de integridad levantado. C preparación GO, DS/NS NO-GO. Ver [plan v1.17](../../WEB-009-DOMAIN-HOSTING.md).
