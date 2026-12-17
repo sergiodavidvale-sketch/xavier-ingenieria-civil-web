@@ -193,3 +193,15 @@ E REVIEW con bloqueo de integridad levantado. C preparación GO, DS/NS NO-GO. Ve
 | ID | Fuente | Resultado | Límite |
 |---|---|---|---|
 | DOM-E65 | Confirmación expresa del responsable 16/12/2026 | Eliminación de FRACXA-Codex-Production-Editor | Sin verificación API independiente; cierre sesión Codex no confirmado; no autoriza NS ni nuevos permisos |
+
+## CP-WEB-059 — Delegación y activación pendiente (17/12/2026)
+
+| ID | Fuente aportada por responsable | Resultado acreditado | Límite |
+|---|---|---|---|
+| DOM-E66 | Terminal date -u 17/12 22:05:16 UTC y dig DS/NS a/b.gtld-servers.net, 1.1.1.1 y 8.8.8.8 | 24 h 11 min 42 s desde DOM-E64; 4/4 NOERROR sin DS; padre NS launch1/launch2.spaceship.net TTL 172800; recursivos NS TTL 1800; autoridad DS padre SOA TTL 900 y recursivos NSEC3/RRSIG .com | Muestra previa al cambio; no prueba ausencia global ni AD explícito |
+| DOM-E67 | Capturas Cloudflare Overview y DNS Records, antes de cambio | FRACXA Free, Full, Pending; josephine/kai asignados; exactamente 2 A apex proxied Auto: 54.149.79.189 y 34.216.117.25; sin www ni MX en zona importada | No prueba registros fuera de zona ni activación; no copiar IDs de cuenta ni capturas al repo |
+| DOM-E68 | Capturas Spaceship de valores introducidos y guardado exitoso | Responsable sustituyó launch1/launch2 por josephine.ns.cloudflare.com y kai.ns.cloudflare.com; aviso “Nameservers actualizados para fracxa.com”; panel personalizados | Guardado no equivale a delegación efectiva; riesgo explicado, sin declaración textual separada; no revalidación de interruptor DNSSEC |
+| DOM-E69 | Terminal date -u 17/12 22:17:21 UTC y dig NS/DS a/b.gtld-servers.net | 2/2 NS NOERROR, AUTHORITY 2, josephine/kai TTL 172800; 2/2 DS NOERROR aa ANSWER 0, SOA .com TTL 900; seriales 1797545819 y 1797545804 | Sin postcontrol recursivo ni prueba global; referencia inicio TTL NS 48 h; no publicar DS antes 19/12 22:17:21 UTC y revalidación/autorización |
+| DOM-E70 | Captura Cloudflare Overview posterior a cambio | Aviso azul de comprobación en curso; Pending, Free, Full, No Workers connected | Active, asociación y HTTPS no acreditados; no tiempo garantizado |
+
+Capturas originales y salida íntegra aportadas en conversación por el responsable; no se adjuntan originales al repositorio público. Revisión de sus contenidos y extracción sanitizada, no verificación independiente del DNS o panel. [Plan maestro](../../WEB-009-DOMAIN-HOSTING.md#cp-web-059--delegación-confirmada-y-activación-pendiente-2026-12-17) y [checkpoint](../../CHECKPOINTS.md#cp-web-059--delegación-confirmada-y-activación-pendiente-2026-12-17).
