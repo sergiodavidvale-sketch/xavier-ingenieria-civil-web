@@ -221,3 +221,15 @@ Capturas originales y salida íntegra aportadas en conversación por el responsa
 | DOM-E79 | Curl final 23:11:50–51 UTC, HEAD y GET -L sin -k | 3 variantes 301 a www HTTPS; www HTTPS 200; apex /proyectos?test=1 301 conserva ruta/query; GET final 200, URL canónica, 1 salto, SSL 0 | Conexión del responsable; no propagación global, QA funcional/indexación/aceptación formal pendientes |
 
 No se incorporan originales, IDs de cuenta, cabeceras de telemetría ni secretos. [Plan v1.19](../../WEB-009-DOMAIN-HOSTING.md#cp-web-060--publicación-intermedia-y-validación-https-2026-12-17) y [checkpoint](../../CHECKPOINTS.md#cp-web-060--publicación-intermedia-y-validación-https-2026-12-17).
+
+## CP-WEB-061 — Verificación Meta (17/12/2026)
+
+| ID | Fuente aportada por responsable | Resultado acreditado | Límite |
+|---|---|---|---|
+| DOM-E80 | Capturas Información del negocio/Centro de seguridad | URL canónica registrada; empresa Sin verificar; proceso WhatsApp Business iniciado 15/12, Envío pendiente | No verificación legal ni cambio datos compartidos |
+| DOM-E81 | Capturas método dominio y Subir documentos; declaración responsable | Documento legal exigido; acta constitutiva en trámite, flujo detenido | Sin documentos enviados; no acreditar constitución ni inferir figura jurídica |
+| DOM-E82 | Capturas Dominios/alta activo | fracxa.com añadido al portafolio; método TXT seleccionado | Alta no equivale a verificación; sin conexión activos |
+| DOM-E83 | Capturas Cloudflare y terminal dig @1.1.1.1 / @8.8.8.8 fracxa.com TXT +short | TXT apex DNS only Auto, ambos recursivos devuelven valor esperado; tres filas DNS visibles, A/Worker preservados | Sin consulta independiente ni propagación universal; valor completo omitido |
+| DOM-E84 | Captura final Meta | Etiqueta verde Verificado, PASS control dominio | No verificación jurídica, Cloud API ni resolución Kapso |
+
+Sesión 17/12/2026; terminal sin timestamp explícito. Sin originales, IDs ni datos personales incorporados. [Plan v1.20](../../WEB-009-DOMAIN-HOSTING.md#cp-web-061--verificación-del-dominio-corporativo-ante-meta-2026-12-17) y [checkpoint](../../CHECKPOINTS.md#cp-web-061--verificación-del-dominio-corporativo-ante-meta-2026-12-17).

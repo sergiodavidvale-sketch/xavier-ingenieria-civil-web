@@ -940,3 +940,7 @@ No es necesario enviar otro correo inmediatamente ni repetir envíos. Dar seguim
 ### 32.3 Persistencia y límites del checkpoint
 
 Base `4449315`, rama agent/initial-mvp, sin PR abierto al consultar. CP-WEB-040 visual queda fuera de alcance; no se modifica WEB-040 ni se aprueba logotipo. Solo Markdown [skip ci]; comparación remota, enlaces, consistencia y privacidad. Sin acceso directo a Meta, Kapso ni banco, terminal/playbooks globales locales no disponibles; npm/build/browser/git diff --check local NOT_RUN. No nueva prueba, correo, configuración, pago ni despliegue. Portal CP-WEB-037 (`37f40d8`, Actions 49132551427 SUCCESS), Sandbox `ec7dc58` preservados. DEC-WEB-018/019 mantienen vigencia; WEB-020/021 automatizados BLOCKED; WEB-021-NATIVE DONE; WEB-012/013 generales no cerrados.
+
+## Seguimiento transversal — CP-WEB-061 (17/12/2026)
+
+Dominio fracxa.com Verificado ante Meta mediante TXT DNS y URL canónica registrada. Verificación jurídica diferida: acta constitutiva en trámite y documento oficial exigido. Sin nuevos envíos ni cambios facturación, socios, activos WhatsApp o Kapso. G1 NO-GO y WA-INC-004/005 OPEN según último gate documentado; dominio verificado no equivale a habilitar Cloud API. No mezclar con caso combinado. [Plan maestro v1.20 y reanudación](WEB-009-DOMAIN-HOSTING.md#cp-web-061--verificación-del-dominio-corporativo-ante-meta-2026-12-17).
