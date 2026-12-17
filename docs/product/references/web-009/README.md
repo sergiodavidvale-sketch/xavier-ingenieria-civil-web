@@ -205,3 +205,19 @@ E REVIEW con bloqueo de integridad levantado. C preparación GO, DS/NS NO-GO. Ve
 | DOM-E70 | Captura Cloudflare Overview posterior a cambio | Aviso azul de comprobación en curso; Pending, Free, Full, No Workers connected | Active, asociación y HTTPS no acreditados; no tiempo garantizado |
 
 Capturas originales y salida íntegra aportadas en conversación por el responsable; no se adjuntan originales al repositorio público. Revisión de sus contenidos y extracción sanitizada, no verificación independiente del DNS o panel. [Plan maestro](../../WEB-009-DOMAIN-HOSTING.md#cp-web-059--delegación-confirmada-y-activación-pendiente-2026-12-17) y [checkpoint](../../CHECKPOINTS.md#cp-web-059--delegación-confirmada-y-activación-pendiente-2026-12-17).
+
+## CP-WEB-060 — Publicación intermedia y HTTPS (17/12/2026)
+
+| ID | Fuente aportada por responsable | Resultado acreditado | Límite |
+|---|---|---|---|
+| DOM-E71 | Captura Overview Cloudflare postactivación | Your domain is now protected by Cloudflare; Free, Full, registrador Spaceship | Active observado, no propagación global ni DNSSEC |
+| DOM-E72 | Capturas Worker Overview/Domains y conexión | fracxa-production, 9024b707 y 73ca33d6 Ready; www.fracxa.com Production conectado; URL técnica ON, Preview URL OFF | Sin nuevo despliegue reportado; no confirma % tráfico actual ni permisos de API |
+| DOM-E73 | Captura portada/incógnito, declaración de acceso y curl HEAD 22:34:13–33 UTC | www HTTP 200, HTTPS 200; apex HTTP 200 compatible con parking, HTTPS timeout 20 s | Host exacto de captura no inequívoco; causa timeout no confirmada; QA funcional/robots pendientes |
+| DOM-E74 | Capturas regla 302 y curl 22:59:48 UTC | Single Redirect habilitada 1/10, apex HTTP/HTTPS 302 a www HTTPS y ruta/query preservadas | Aviso proxy “http” no bloqueante en prueba, no prueba existencia de ruta destino |
+| DOM-E75 | Capturas DNS antes/después | Sustitución A 54.149.79.189 por 192.0.2.0 y retirada A 34.216.117.25; dos filas visibles: apex A Proxied Auto y www Worker Proxied Auto | Contador 3/200 no actualizado; no MX; validar efectivo por QA, no agregar registros por rutina |
+| DOM-E76 | Capturas SSL/TLS Overview y Edge Certificates | Full automático; Universal y Advanced Managed Active, Backup Issued; TLS 1.3 y Automatic HTTPS Rewrites ON | Sin auditoría de facturación; mínimo TLS 1.0, HSTS no habilitado, no modificación |
+| DOM-E77 | Captura Always Use HTTPS | ON; cambio confirmado por panel | Validación efectiva DOM-E79 |
+| DOM-E78 | Captura edición Single Redirect y resultado terminal posterior | FRACXA - Root to WWW, http*://fracxa.com/* → https://www.fracxa.com/${2}, 301, preserve query, First | Guardado acreditado por 301 efectivo; no inferir otros redirects |
+| DOM-E79 | Curl final 23:11:50–51 UTC, HEAD y GET -L sin -k | 3 variantes 301 a www HTTPS; www HTTPS 200; apex /proyectos?test=1 301 conserva ruta/query; GET final 200, URL canónica, 1 salto, SSL 0 | Conexión del responsable; no propagación global, QA funcional/indexación/aceptación formal pendientes |
+
+No se incorporan originales, IDs de cuenta, cabeceras de telemetría ni secretos. [Plan v1.19](../../WEB-009-DOMAIN-HOSTING.md#cp-web-060--publicación-intermedia-y-validación-https-2026-12-17) y [checkpoint](../../CHECKPOINTS.md#cp-web-060--publicación-intermedia-y-validación-https-2026-12-17).
