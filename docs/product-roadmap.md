@@ -2,7 +2,7 @@
 
 **Estado operativo vigente:** [Plan maestro v1.20 y reanudación](product/WEB-009-DOMAIN-HOSTING.md#cp-web-061--verificación-del-dominio-corporativo-ante-meta-2026-12-17) — CP-WEB-061, www HTTPS operativo y dominio Meta verificado; QA/aceptación, DNSSEC y verificación jurídica pendientes. Los registros anteriores son históricos.
 
-**Línea transversal de canales digitales — CP-WEB-062 (18/12/2026):** [WEB-041 — Ecosistema digital e integración de canales comerciales](product/WEB-041-DIGITAL-ECOSYSTEM.md) es transversal a P2/P3 y coordina las interfaces P4/P5 sin sustituir P0–P7 ni crear otro CRM, bot o backend. DEC-WEB-026 aprobó incorporación documental: A inventario READY; B identidad, C vínculos, D contenidos, E coordinación comercial PROPOSED y sujetos a sus dependencias/aceptaciones. WEB-009 y WEB-019/020/021 conservan gates; ningún lanzamiento o cambio de plataforma autorizado por WEB-041.
+**Línea transversal de canales digitales — CP-WEB-063 (18/12/2026):** [WEB-041 — Ecosistema digital](product/WEB-041-DIGITAL-ECOSYSTEM.md) transversal a P2/P3 y coordina interfaces P4/P5, sin sustituir P0–P7 ni crear otro CRM, bot o backend. DEC-WEB-026 aprobó alcance documental; inventario A DONE (23 evidencias con reservas), B identidad, C vínculos, D contenidos, E coordinación comercial PROPOSED y sujetos a dependencias y aceptación. Próximo: propuesta B para revisión; ninguna configuración o publicación autorizada por este cierre. WEB-009 y WEB-019/020/021 conservan gates.
 
 ## Purpose
 
