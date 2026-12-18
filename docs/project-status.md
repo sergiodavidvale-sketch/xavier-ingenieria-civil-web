@@ -2,7 +2,7 @@
 
 **Estado operativo vigente:** [Plan maestro v1.20 y reanudación](product/WEB-009-DOMAIN-HOSTING.md#cp-web-061--verificación-del-dominio-corporativo-ante-meta-2026-12-17) — CP-WEB-061, www HTTPS operativo y dominio Meta verificado; QA/aceptación, DNSSEC y verificación jurídica pendientes. Los registros anteriores son históricos.
 
-**Línea transversal de canales digitales — CP-WEB-063 (18/12/2026):** WEB-041 IN_PROGRESS, A DONE (inventario de solo lectura; 8/8, 23 evidencias, reservas en plan v1.1); B–E PROPOSED. Propiedad/control de activos visibles corroborados por capturas; unknown PENDING, tarjeta asociada, G1 NO-GO y WA-INC-004/005 OPEN. Próximo: propuesta WEB-041-B antes de configurar. Sin cambio de WEB-009/019, gates ni publicación. [Inventario y reanudación](product/WEB-041-DIGITAL-ECOSYSTEM.md#7-inventario-consolidado--cp-web-063-2026-12-18).
+**Línea transversal de canales digitales — CP-WEB-064 (18/12/2026):** WEB-041 IN_PROGRESS, A DONE (inventario CP-WEB-063), B DONE (identidad y datos básicos de Facebook aceptados; vista administrativa confirmada, QA visitante/móvil pendiente), C–E PROPOSED. Teléfono comercial registrado no equivale a vinculación WhatsApp; correo público pendiente. Próximo: propuesta C de vínculos página/portafolio/dominio por necesidad y autorización; mantener pausa WhatsApp/Kapso, unknown PENDING, G1 NO-GO y WA-INC-004/005 OPEN. Sin cambios de WEB-009/019, gates, infraestructura o publicación web. [Plan v1.2, checklist y reanudación](product/WEB-041-DIGITAL-ECOSYSTEM.md#8-homologación-básica-de-facebook--cp-web-064-2026-12-18).
 
 ## P1 cerrado / demo pública autorizada — 2026-12-09
 
