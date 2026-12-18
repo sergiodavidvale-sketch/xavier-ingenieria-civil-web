@@ -2,6 +2,8 @@
 
 **Estado operativo vigente:** [Plan maestro v1.20 y reanudación](docs/product/WEB-009-DOMAIN-HOSTING.md#cp-web-061--verificación-del-dominio-corporativo-ante-meta-2026-12-17) — CP-WEB-061, www HTTPS operativo y dominio Meta verificado; QA/aceptación, DNSSEC y verificación jurídica pendientes. Los registros anteriores son históricos.
 
+**Canales digitales:** [CP-WEB-066 — WEB-041 v1.4](docs/product/WEB-041-DIGITAL-ECOSYSTEM.md#10-configuración-y-vinculación-de-instagram--cp-web-066-2026-12-18): Facebook e Instagram profesional @fracxa.mx conectados al portafolio; identidad, datos y enlace de Instagram configurados, app autenticadora ON. QA, sustitución de correo personal provisional por corporativo, permisos/recuperación y privacidad pendientes. WhatsApp/Kapso continúa en pausa; no implica apertura comercial ni nuevo despliegue.
+
 Repositorio del producto digital corporativo de **FRACXA**. El portal FRACXA está publicado con Google Forms y WhatsApp Business nativo como canales de contacto autorizados según su alcance; aviso integral v1.1. Automatización WhatsApp y apertura comercial general completa pendientes. V4-B XAVA se conserva como baseline histórica.
 
 ## Programa de evolución — 2026-12-09
