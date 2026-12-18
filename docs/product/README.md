@@ -2,7 +2,7 @@
 
 **Estado operativo vigente:** [Plan maestro v1.20 y reanudación](WEB-009-DOMAIN-HOSTING.md#cp-web-061--verificación-del-dominio-corporativo-ante-meta-2026-12-17) — CP-WEB-061, www HTTPS operativo y dominio Meta verificado; QA/aceptación, DNSSEC y verificación jurídica pendientes. Los registros anteriores son históricos.
 
-**Línea transversal de canales digitales — CP-WEB-062 (18/12/2026):** [WEB-041 — Ecosistema digital e integración de canales comerciales](WEB-041-DIGITAL-ECOSYSTEM.md), DEC-WEB-026; A READY (inventario de solo lectura), B–E PROPOSED. Sin modificación de activos, código, infraestructura ni gates; consultar plan antes de intervenir.
+**Línea transversal de canales digitales — CP-WEB-063 (18/12/2026):** [WEB-041 — inventario consolidado v1.1](WEB-041-DIGITAL-ECOSYSTEM.md#7-inventario-consolidado--cp-web-063-2026-12-18); A DONE (8/8, 23 evidencias con reservas); B–E PROPOSED. Consultar matriz, checklist y reanudación. Sin modificación de activos, código, infraestructura ni gates.
 
 **Inicio de planificación:** 2026-12-09  
 **Estado:** publicación intermedia www HTTPS operativa CP-WEB-060, dominio Meta verificado CP-WEB-061 (QA/aceptación/DNSSEC y verificación jurídica pendientes); P0/P1 cerrados; CP-WEB-042 publicado y aceptado visualmente; WEB-040 DONE; WEB-009-A DONE (controles acordados) / B REVIEW / D DONE (ensayo CP-WEB-056); WEB-021-NATIVE DONE; E2E LIVE de control Forms validado; gates generales pendientes, Kapso G1 NO-GO; reclamación financiera pendiente, caso Meta combinado recibido según Kapso (CP-WEB-041); pausa y revisión 2026-12-20  
