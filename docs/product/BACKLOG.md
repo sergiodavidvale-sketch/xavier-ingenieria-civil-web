@@ -1,6 +1,6 @@
 # Backlog inicial — producto digital
 
-**Corte:** 2026-12-15. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
+**Corte:** 2026-12-18. Propuesta de trabajo, no calendario comprometido. Las prioridades y dependencias se ajustan mediante decisiones documentadas. P0 está cerrado. No marcar DONE sin evidencia.
 
 | ID | Fase | Entregable / criterio de aceptación | Depende de | Estado |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@
 | WEB-021-NATIVE | P5 incremento independiente | CTA nativo mínimo en Contacto, preserva Forms; QA y aprobación publicación | DEC-WEB-016, alcance nativo autorizado en CP-WEB-034 | DONE — CP-WEB-034/035, PR #27/#28, 381dd0a, Actions 49053271089 SUCCESS; [CP-WEB-036](CHECKPOINTS.md#cp-web-036--2026-12-12--consolidación-del-portal-y-handoff-kapso) |
 | WEB-037 | Identidad visual | Aplicar la paleta XAVA al portal FRACXA | CP-WEB-036 y distribución aprobada | DONE — publicado, verificado y aceptado visualmente por el responsable en [CP-WEB-037](CHECKPOINTS.md#cp-web-037--paleta-xava-en-fracxa) |
 | WEB-040 | Identidad visual | [Especificación WEB-040](WEB-040-LOGOTIPO-TURQUESA.md) — nuevo logotipo arquitectónico según referencia | WEB-037 / DEC-WEB-020 | DONE — aprobado, publicado y verificado (CP-WEB-042) |
+| WEB-041 | Transversal P2/P3; interfaz P4/P5 | [Ecosistema digital e integración de canales comerciales](WEB-041-DIGITAL-ECOSYSTEM.md): A inventario de activos/permisos solo lectura; B homologación; C vínculos; D estrategia editorial; E coordinación comercial | WEB-003/004/040, WEB-005/006/007, WEB-009, WEB-010/012/013, WEB-019/020/021 según etapa | READY — alcance documental aprobado DEC-WEB-026; A READY, B–E PROPOSED; no levantamiento de gates. CP-WEB-062 |
 
 Fuera de alcance inicial: portal de clientes, gestión integral de obra, ERP/contabilidad, automatizaciones complejas, cobros, adjuntos de clientes sin diseño de seguridad. Registrar nueva decisión si se incorporan.
 

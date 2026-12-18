@@ -2,6 +2,8 @@
 
 **Estado operativo vigente:** [Plan maestro v1.20 y reanudación](product/WEB-009-DOMAIN-HOSTING.md#cp-web-061--verificación-del-dominio-corporativo-ante-meta-2026-12-17) — CP-WEB-061, www HTTPS operativo y dominio Meta verificado; QA/aceptación, DNSSEC y verificación jurídica pendientes. Los registros anteriores son históricos.
 
+**Línea transversal de canales digitales — CP-WEB-062 (18/12/2026):** alcance documental WEB-041 aprobado (DEC-WEB-026); etapa A READY para inventario de solo lectura, B–E PROPOSED. No se alteran WEB-009/019, sus gates ni la publicación. [Plan WEB-041 y reanudación](product/WEB-041-DIGITAL-ECOSYSTEM.md).
+
 ## P1 cerrado / demo pública autorizada — 2026-12-09
 
 - Programa: identidad corporativa, contenido real, sitio, captación, gestión comercial y lanzamiento.
