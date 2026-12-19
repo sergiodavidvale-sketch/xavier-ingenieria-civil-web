@@ -1,5 +1,7 @@
 # Product workspace — evolución de la demo XAVA al producto FRACXA
 
+**WhatsApp — [CP-WEB-067, plan v3.0](WEB-019-WHATSAPP-CAPTURE-MVP.md#33-recuperación-operativa-de-mensajería--cp-web-067-2026-12-19) (19/12/2026):** WEB-019 IN_PROGRESS (validación G1); entrada y entrega Inbox empresarial PASS en contacto controlado, 131031 no reproducido; WA-INC-004 OPEN con recuperación funcional observada, causa no acreditada; WA-INC-005 OPEN, retirada no permitida; G1 NO-GO para automatización, WEB-020/021 BLOCKED; revisión financiera 20/12 conservada. Próximo: receptor empresarial propio en TEST, sin tocar Sandbox ni sitio productivo. Los estados previos de WhatsApp son históricos salvo controles pendientes.
+
 **Estado operativo vigente:** [Plan maestro v1.20 y reanudación](WEB-009-DOMAIN-HOSTING.md#cp-web-061--verificación-del-dominio-corporativo-ante-meta-2026-12-17) — CP-WEB-061, www HTTPS operativo y dominio Meta verificado; QA/aceptación, DNSSEC y verificación jurídica pendientes. Los registros anteriores son históricos.
 
 **Línea transversal de canales digitales — CP-WEB-066 (18/12/2026):** [WEB-041 — plan v1.4, Instagram](WEB-041-DIGITAL-ECOSYSTEM.md#10-configuración-y-vinculación-de-instagram--cp-web-066-2026-12-18); A/B DONE (QA visitante/móvil pendiente), C IN_PROGRESS (página principal, dominio e Instagram vinculados, app autenticadora ON), D–E PROPOSED. Correo personal provisional a sustituir por corporativo, revisar permisos/recuperación y privacidad Cloud API; WhatsApp en pausa. Sin cambio de código, infraestructura ni gates.

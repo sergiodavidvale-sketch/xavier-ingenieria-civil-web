@@ -216,3 +216,6 @@ Evidencias agrupadas C-E08–C-E19, 18/12, en conversación/archivos compartidos
 1. QA acotado de perfiles Facebook/Instagram desde visitante móvil/escritorio: coherencia visual, enlace público, contacto autorizado, recorte y correspondencia con sitio. Verificar sin enviar prospectos reales ni modificar vínculos.
 2. Mantener sustitución de correo provisional y revisión de permisos/recuperación como pendientes explícitos; no intervenir activos WhatsApp ni proveedor durante pausa. Aclarar privacidad de eventos cuando corresponda; no repetir configuraciones ya acreditadas.
 3. D PROPOSED: preparar contenido de presentación, servicios y calendario editorial coherente con WEB-003/004/040 y CONTENT_REGISTER, borradores sin publicar. E PROPOSED: coordinar atención humana y Forms con gates WEB-012/013, no ampliar automatización. El responsable debe aprobar piezas, programación y futuras operaciones.
+
+
+**Seguimiento transversal — CP-WEB-067 (19/12/2026):** [WEB-019 v3.0 §33](WEB-019-WHATSAPP-CAPTURE-MVP.md#33-recuperación-operativa-de-mensajería--cp-web-067-2026-12-19) confirma entrada y respuesta Inbox empresarial en prueba controlada. No acredita vínculo directo WhatsApp/Facebook/Instagram ni autorización de automatización, C05 sigue BLOCKED; G1 NO-GO, WA-INC-004/005 OPEN, revisión financiera pendiente. No ampliar eventos, permisos ni datos de marketing.
