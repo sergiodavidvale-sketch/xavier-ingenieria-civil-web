@@ -1,5 +1,5 @@
 // FRACXA quotation intake: same signed Kapso receiver, one private Apps Script bridge.
-// OFF/TEST only. LIVE is intentionally blocked until human takeover and commercial gates pass.
+// OFF / TEST / gated LIVE candidate. Do not enable LIVE until the approved operational gates pass.
 const EVENT = 'whatsapp.message.received';
 const MAX_BYTES = 65536;
 const phone = value => typeof value === 'string' && /^\+?\d{7,15}$/.test(value) ? value.replace(/^\+/, '') : null;
@@ -78,33 +78,54 @@ async function send(env,to,action){
 export default {async fetch(request,env){
   const path=new URL(request.url).pathname;
   if(path==='/health'&&request.method==='GET')return respond(200,'OK');
-  if(path!=='/webhooks/kapso')return respond(404,'Not found');
+  const rawMeta=path==='/webhooks/kapso-meta';
+  if(path!=='/webhooks/kapso'&&!rawMeta)return respond(404,'Not found');
   if(request.method!=='POST')return respond(405,'Method not allowed');
-  const contact=phone(env.KAPSO_TEST_PHONE);
-  if(env.KAPSO_MODE!=='TEST'||typeof env.KAPSO_WEBHOOK_SECRET!=='string'||env.KAPSO_WEBHOOK_SECRET.length<32||
-    !/^\d{7,25}$/.test(env.KAPSO_PHONE_NUMBER_ID||'')||!contact||
+  const mode=env.KAPSO_MODE,testPhone=phone(env.KAPSO_TEST_PHONE);
+  const secret=rawMeta?env.KAPSO_META_WEBHOOK_SECRET:env.KAPSO_WEBHOOK_SECRET;
+  if(!['TEST','LIVE'].includes(mode)||(mode==='TEST'&&!testPhone)||
+    (mode==='LIVE'&&(env.KAPSO_LIVE_APPROVED!=='YES'||typeof env.KAPSO_META_WEBHOOK_SECRET!=='string'||env.KAPSO_META_WEBHOOK_SECRET.length<32||env.KAPSO_META_WEBHOOK_SECRET===env.KAPSO_WEBHOOK_SECRET))||
+    typeof secret!=='string'||secret.length<32||!/^\d{7,25}$/.test(env.KAPSO_PHONE_NUMBER_ID||'')||
     !env.KAPSO_API_KEY||typeof env.WA_BRIDGE_SECRET!=='string'||env.WA_BRIDGE_SECRET.length<32||!bridgeUrl(env.WA_BRIDGE_URL))
     return respond(503,'Form disabled or incomplete');
   try{
     const raw=await rawLimited(request);
     if(raw===false)return respond(413,'Too large');if(!raw)return respond(401,'Unauthorized');
-    if(!await verify(request,raw,env.KAPSO_WEBHOOK_SECRET))return respond(401,'Unauthorized');
-    if(request.headers.get('X-Webhook-Event')!==EVENT||request.headers.get('X-Webhook-Payload-Version')!=='v2'||request.headers.get('X-Webhook-Batch')==='true')return respond(400,'Unsupported event');
+    if(!await verify(request,raw,secret))return respond(401,'Unauthorized');
     let data;try{data=JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:false}).decode(raw));}catch{return respond(400,'Invalid JSON');}
+    // Raw Meta echo feed: accept only the signed app/linked-device echo, never cloud API sends.
+    // Leave all other raw events to the established v2 receiver; do not capture message bodies.
+    if(rawMeta){
+      if(data?.object!=='whatsapp_business_account'||!Array.isArray(data.entry))return respond(400,'Unsupported event');
+      const echoes=[];
+      for(const entry of data.entry)for(const change of Array.isArray(entry?.changes)?entry.changes:[]){
+        if(change?.field!=='smb_message_echoes'||change.value?.metadata?.phone_number_id!==env.KAPSO_PHONE_NUMBER_ID)continue;
+        for(const m of Array.isArray(change.value.message_echoes)?change.value.message_echoes:[]){
+          const contact=phone(m?.to),event=m&&normalizeMessage({id:m.id,timestamp:m.timestamp,type:'unsupported'});
+          if(contact&&event&&(mode==='LIVE'||contact===testPhone))echoes.push({contact,event});
+        }
+      }
+      if(echoes.length>20)return respond(413,'Too many echoes');
+      for(const {contact,event} of echoes)await bridge(env,{op:'human',mode,contact,event});
+      return respond(200,'OK');
+    }
+    if(request.headers.get('X-Webhook-Event')!==EVENT||request.headers.get('X-Webhook-Payload-Version')!=='v2'||request.headers.get('X-Webhook-Batch')==='true')return respond(400,'Unsupported event');
     if(!data||data.batch===true||data.phone_number_id!==env.KAPSO_PHONE_NUMBER_ID)return respond(403,'Forbidden');
     const m=data.message;
-    if(!m||m.kapso?.direction!=='inbound'||m.kapso?.passive===true||phone(m.from)!==contact)return respond(204);
+    const contact=phone(m?.from);
+    if(!m||m.kapso?.direction!=='inbound'||m.kapso?.passive===true||!contact||(mode==='TEST'&&contact!==testPhone))return respond(204);
     const event=normalizeMessage(m);
     if(!event){console.info({event:'wa_event_ignored',reason:'missing_or_stale_id_timestamp'});return respond(204);}
-    const plan=await bridge(env,{op:'begin',mode:'TEST',contact,event});
+    event.newConversation=data.is_new_conversation===true;
+    const plan=await bridge(env,{op:'begin',mode,contact,event});
     if(plan.status==='busy')return respond(503,'Busy');
     if(plan.status!=='send')return respond(200,'OK');
     if(typeof plan.claim!=='string'||plan.claim.length>100)return respond(503,'Invalid reservation');
     // Revalidate reservation just before external effect; do not repeat an uncertain send.
-    const permit=await bridge(env,{op:'permit',mode:'TEST',contact,id:event.id,claim:plan.claim});
+    const permit=await bridge(env,{op:'permit',mode,contact,id:event.id,claim:plan.claim});
     if(permit.status!=='permitted')return respond(200,'OK');
     const outcome=await send(env,contact,plan.action);
-    await bridge(env,{op:'ack',mode:'TEST',contact,id:event.id,claim:plan.claim,outcome});
+    await bridge(env,{op:'ack',mode,contact,id:event.id,claim:plan.claim,outcome});
     console.info({event:'wa_form_action',outcome});
     return respond(200,'OK');
   }catch{console.warn({event:'wa_form_review'});return respond(503,'Review');}
