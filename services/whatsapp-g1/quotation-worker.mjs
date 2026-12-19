@@ -3,6 +3,11 @@
 const EVENT = 'whatsapp.message.received';
 const MAX_BYTES = 65536;
 const phone = value => typeof value === 'string' && /^\+?\d{7,15}$/.test(value) ? value.replace(/^\+/, '') : null;
+// Mexican WhatsApp identifiers may include the legacy mobile prefix 1 after 52.
+const canonicalContact = value => {
+  const p=phone(value);
+  return p&&/^521\d{10}$/.test(p)?'52'+p.slice(3):p;
+};
 const respond = (status, text) => new Response(status === 204 ? null : text, {status,headers:{'Cache-Control':'no-store'}});
 const enc = new TextEncoder();
 const hex = bytes => Array.from(new Uint8Array(bytes), n=>n.toString(16).padStart(2,'0')).join('');
@@ -81,7 +86,7 @@ export default {async fetch(request,env){
   const rawMeta=path==='/webhooks/kapso-meta';
   if(path!=='/webhooks/kapso'&&!rawMeta)return respond(404,'Not found');
   if(request.method!=='POST')return respond(405,'Method not allowed');
-  const mode=env.KAPSO_MODE,testPhone=phone(env.KAPSO_TEST_PHONE);
+  const mode=env.KAPSO_MODE,testPhone=canonicalContact(env.KAPSO_TEST_PHONE);
   const secret=rawMeta?env.KAPSO_META_WEBHOOK_SECRET:env.KAPSO_WEBHOOK_SECRET;
   if(!['TEST','LIVE'].includes(mode)||(mode==='TEST'&&!testPhone)||
     (mode==='LIVE'&&(env.KAPSO_LIVE_APPROVED!=='YES'||typeof env.KAPSO_META_WEBHOOK_SECRET!=='string'||env.KAPSO_META_WEBHOOK_SECRET.length<32||env.KAPSO_META_WEBHOOK_SECRET===env.KAPSO_WEBHOOK_SECRET))||
@@ -99,7 +104,7 @@ export default {async fetch(request,env){
       if(data?.object!=='whatsapp_business_account'||!Array.isArray(data.entry))return respond(400,'Unsupported event');
       const echoes=[];
       // TEST-only metadata diagnostic: never log bodies, IDs, numbers or secrets.
-      const metaDiag={event:'wa_meta_echo_diagnostic',fields:[],echoFields:0,phoneMatches:0,rawEchoes:0,eligibleEchoes:0};
+      const metaDiag={event:'wa_meta_echo_diagnostic',fields:[],echoFields:0,phoneMatches:0,rawEchoes:0,validRecipients:0,mexicanAliases:0,matchedRecipients:0,validEvents:0,eligibleEchoes:0};
       for(const entry of data.entry)for(const change of Array.isArray(entry?.changes)?entry.changes:[]){
         if(mode==='TEST'){
           const field=['messages','smb_message_echoes','smb_app_state_sync','history'].includes(change?.field)?change.field:'other';
@@ -112,7 +117,13 @@ export default {async fetch(request,env){
         }
         if(change?.field!=='smb_message_echoes'||change.value?.metadata?.phone_number_id!==env.KAPSO_PHONE_NUMBER_ID)continue;
         for(const m of Array.isArray(change.value.message_echoes)?change.value.message_echoes:[]){
-          const contact=phone(m?.to),event=m&&normalizeMessage({id:m.id,timestamp:m.timestamp,type:'unsupported'});
+          const recipient=phone(m?.to),contact=canonicalContact(recipient),event=m&&normalizeMessage({id:m.id,timestamp:m.timestamp,type:'unsupported'});
+          if(mode==='TEST'){
+            if(recipient)metaDiag.validRecipients++;
+            if(recipient&&recipient!==contact)metaDiag.mexicanAliases++;
+            if(contact&&contact===testPhone)metaDiag.matchedRecipients++;
+            if(event)metaDiag.validEvents++;
+          }
           if(contact&&event&&(mode==='LIVE'||contact===testPhone))echoes.push({contact,event});
         }
       }
@@ -124,7 +135,7 @@ export default {async fetch(request,env){
     if(request.headers.get('X-Webhook-Event')!==EVENT||request.headers.get('X-Webhook-Payload-Version')!=='v2'||request.headers.get('X-Webhook-Batch')==='true')return respond(400,'Unsupported event');
     if(!data||data.batch===true||data.phone_number_id!==env.KAPSO_PHONE_NUMBER_ID)return respond(403,'Forbidden');
     const m=data.message;
-    const contact=phone(m?.from);
+    const recipient=phone(m?.from),contact=canonicalContact(recipient);
     if(!m||m.kapso?.direction!=='inbound'||m.kapso?.passive===true||!contact||(mode==='TEST'&&contact!==testPhone))return respond(204);
     const event=normalizeMessage(m);
     if(!event){console.info({event:'wa_event_ignored',reason:'missing_or_stale_id_timestamp'});return respond(204);}
@@ -136,7 +147,7 @@ export default {async fetch(request,env){
     // Revalidate reservation just before external effect; do not repeat an uncertain send.
     const permit=await bridge(env,{op:'permit',mode,contact,id:event.id,claim:plan.claim});
     if(permit.status!=='permitted')return respond(200,'OK');
-    const outcome=await send(env,contact,plan.action);
+    const outcome=await send(env,recipient,plan.action);
     await bridge(env,{op:'ack',mode,contact,id:event.id,claim:plan.claim,outcome});
     console.info({event:'wa_form_action',outcome});
     return respond(200,'OK');
