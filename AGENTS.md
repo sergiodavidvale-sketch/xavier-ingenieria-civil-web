@@ -3,42 +3,38 @@
 Sigue el flujo obligatorio de `/home/sergio/AGENTS.md`.
 
 - Lee `/home/sergio/AI-PROJECT-PLAYBOOK.md` antes de planear, programar o depurar.
-- Revisa este README y el estado de Git antes de modificar el proyecto.
+- Antes de escribir, verifica rama/base, estado de Git y alcance autorizado.
 - La demo V4-B se mantiene estática hasta cerrar su gate. La evolución hacia sitio corporativo, captación y gestión comercial está permitida por fases aprobadas; no introducir backend, proveedores ni datos reales antes de los gates de arquitectura y seguridad.
 - Si los archivos globales locales no están disponibles, dejar constancia y seguir el protocolo versionado de este repo; no afirmar que fueron leídos.
 - Trata los datos comerciales, legales, de contacto y de portafolio como provisionales hasta su validación.
-- Ejecuta `npm run check` y `git diff --check` antes de cada checkpoint.
+- Código: `npm run check` y `git diff --check` antes del checkpoint. Documentación: diff, enlaces, coherencia y privacidad; anotar pruebas NOT_RUN.
 
-## Product memory recovery (2026-12-09)
+## Memoria de producto (2026-12-19)
 
-For any product, brand, content, website or commercial-function task:
-1. Read README, docs/project-status.md, docs/product-roadmap.md and docs/product/README.md.
-2. Read docs/product/WORKFLOW.md, BACKLOG.md and CHECKPOINTS.md; select the current WEB task and verify branch/PR status.
-3. Consult docs/decision-log.md, CONTENT_REGISTER.md and ARCHITECTURE.md as relevant.
-4. Work through the phase gates; update status, backlog and checkpoint with evidence. Do not infer approval from merge.
-5. Keep all real leads, credentials and private customer records out of this public repository. Do not activate paid services or real data collection without approval.
-6. Documentation-only checkpoints require link, consistency, privacy and diff checks; record build/browser tests as NOT_RUN if not performed.
+- Identifica la tarea desde el estado de [README](README.md) o [project-status](docs/project-status.md); recupera el último checkpoint y la sección vigente de la fuente rectora, no todo el historial.
+- Consulta BACKLOG para prioridades, WORKFLOW para cambios/gates, roadmap e índice de producto para alcance; decisiones, CONTENT_REGISTER y ARCHITECTURE solo cuando sean pertinentes. Verifica rama/PR antes de escribir.
+- Preserva gates, estado, backlog y checkpoint cuando cambie un resultado sustantivo. Merge no equivale a aceptación ni despliegue. Sin credenciales, prospectos ni datos privados en el repo público; no activar gastos ni captación sin aprobación.
 
-## Continuidad de producto: mínimo control útil (2026-12-15)
+## Continuidad y eficiencia de IA (2026-12-19)
 
-- Preferir Codex para ejecución técnica y ChatGPT para estrategia, revisión y persistencia documental; responsable autoriza operaciones críticas y acepta resultados.
-- Recuperar última fuente rectora y evidencias pertinentes, no todo el historial ni repetir pruebas PASS sin cambio de artefacto, entorno o evidencia de fallo. Agrupar controles compatibles; registrar checkpoints por resultados reales o decisiones sustantivas, no por microacciones. Mantener estado y backlog alineados; no generar nuevos planes/protocolos por defecto.
-- No ejecutar cambios críticos sin autorización, acceso, alcance, costo y reversión aplicables. Si cuota/acceso insuficiente, parar en estado recuperable. Para WEB-009 consultar la sección de continuidad vigente del [plan maestro](docs/product/WEB-009-DOMAIN-HOSTING.md); sus hitos históricos no son instrucciones actuales.
+- Regla independiente del proveedor: menor modelo/esfuerzo suficiente. Instant para consultas y borradores; Sol estándar bajo/medio para tareas ordinarias; razonamiento alto/Astra solo por complejidad o riesgo. Evitar Fast y agentes paralelos por defecto. No afirmar que se cambió el modelo.
+- Definir objetivo, alcance y cierre; pedir autorización antes de ampliar trabajo o ejecutar cambios críticos (acceso, costo, seguridad y reversión). No crear planes, subproyectos o informes innecesarios.
+- Leer secciones pertinentes, reutilizar evidencia vigente, evitar volcados/largos logs. Agrupar controles afectados, preservar pruebas obligatorias y no repetir PASS sin cambio o fallo. Si hay espera obligatoria, parar y revalidar al vencer; no reintentar por rutina.
+- ChatGPT/Codex comparten cuota según plan; el reinicio de 5 h no repone la semanal. Si el responsable reporta saldo semanal: >60% operación optimizada; 30–60% priorizar Sol; 15–30% Instant y agentes imprescindibles; <15% solo críticos. Umbrales internos, no oficiales. Si saldo/acceso insuficiente, detener en estado recuperable; no inventar saldo ni autorizar compras.
+- Respuestas breves; un cierre por resultado real con commit, evidencia, reservas y siguiente paso; no microcheckpoints. Cambios de reglas se trazan por su commit. Git es la memoria portable; no asumir que otro agente carga este archivo.
+- Para WEB-009 usar el [plan maestro vigente](docs/product/WEB-009-DOMAIN-HOSTING.md), no instrucciones históricas.
 
 - **Precompra de infraestructura (DEC-WEB-025):** Antes de comprar un dominio o contratar infraestructura para un proyecto nuevo, evaluar conjuntamente registrador, DNS/DNSSEC, alojamiento y TLS, con costos de adquisición/renovación/operación, esfuerzo de integración/migración, seguridad, portabilidad y reversión. Si Cloudflare es destino previsto, comparar primero Cloudflare Registrar con registrador externo; preferir integración nativa cuando sea compatible con requisitos y costo total, no por defecto irreversible. Registrar alternativas, limitaciones, fuentes vigentes y aprobación antes de comprar; no activar servicios ni gastos por inferencia. Para sitios nuevos sin dependencias activas, ajustar controles al riesgo y evitar ensayos o ventanas de migración innecesarios. Para dominios existentes, inventariar servicios y DNSSEC antes de intervenir. Consultar [regla de workflow](docs/product/WORKFLOW.md#selección-integrada-antes-de-adquirir-infraestructura-dec-web-025).
+
+Fuentes: [cuota compartida](https://help.openai.com/es-419/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits), [contexto y AGENTS.md](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
 
 ## Corporate memory recovery
 
 For any task related to corporate formation, shareholders, capital, notary work, SAT, banking, IMSS, SIROC, public procurement, legal identity, corporate contact data, or formalization status:
 
-1. Read `docs/company-memory/README.md`.
-2. Read `docs/company-memory/CURRENT_STATE.md`.
-3. Read `docs/company-memory/CORPORATE_PROFILE.md`.
-4. Read `docs/company-memory/DECISIONS.md`.
-5. Read `docs/company-memory/DOCUMENT_REGISTER.md`.
-6. Read `docs/company-memory/OPEN_ITEMS.md`.
-7. Use `SOURCE_PRECEDENCE.md` when sources conflict.
-8. Apply `DATA_CLASSIFICATION.md` before committing or exposing corporate data.
+1. Start with `docs/company-memory/README.md` and `CURRENT_STATE.md`; consult the sections that govern the requested task.
+2. Consult `CORPORATE_PROFILE.md`, `DECISIONS.md`, `DOCUMENT_REGISTER.md` and `OPEN_ITEMS.md` as relevant to the facts, decision or action in question; use `SOURCE_PRECEDENCE.md` when sources conflict.
+3. Apply `DATA_CLASSIFICATION.md` before committing or exposing corporate data. Follow the additional mandatory controls below for private identity or notary work.
 
 Do not assume chat history reflects the current corporate state. Keep sensitive originals outside this public repository.
 
