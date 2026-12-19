@@ -98,13 +98,25 @@ export default {async fetch(request,env){
     if(rawMeta){
       if(data?.object!=='whatsapp_business_account'||!Array.isArray(data.entry))return respond(400,'Unsupported event');
       const echoes=[];
+      // TEST-only metadata diagnostic: never log bodies, IDs, numbers or secrets.
+      const metaDiag={event:'wa_meta_echo_diagnostic',fields:[],echoFields:0,phoneMatches:0,rawEchoes:0,eligibleEchoes:0};
       for(const entry of data.entry)for(const change of Array.isArray(entry?.changes)?entry.changes:[]){
+        if(mode==='TEST'){
+          const field=['messages','smb_message_echoes','smb_app_state_sync','history'].includes(change?.field)?change.field:'other';
+          if(!metaDiag.fields.includes(field))metaDiag.fields.push(field);
+          if(field==='smb_message_echoes'){
+            metaDiag.echoFields++;
+            if(change.value?.metadata?.phone_number_id===env.KAPSO_PHONE_NUMBER_ID)metaDiag.phoneMatches++;
+            metaDiag.rawEchoes+=Array.isArray(change.value?.message_echoes)?change.value.message_echoes.length:0;
+          }
+        }
         if(change?.field!=='smb_message_echoes'||change.value?.metadata?.phone_number_id!==env.KAPSO_PHONE_NUMBER_ID)continue;
         for(const m of Array.isArray(change.value.message_echoes)?change.value.message_echoes:[]){
           const contact=phone(m?.to),event=m&&normalizeMessage({id:m.id,timestamp:m.timestamp,type:'unsupported'});
           if(contact&&event&&(mode==='LIVE'||contact===testPhone))echoes.push({contact,event});
         }
       }
+      if(mode==='TEST'){metaDiag.eligibleEchoes=echoes.length;console.info(metaDiag);}
       if(echoes.length>20)return respond(413,'Too many echoes');
       for(const {contact,event} of echoes)await bridge(env,{op:'human',mode,contact,event});
       return respond(200,'OK');
