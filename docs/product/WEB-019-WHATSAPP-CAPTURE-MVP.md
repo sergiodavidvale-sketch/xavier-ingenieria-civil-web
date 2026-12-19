@@ -1,9 +1,9 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
-**Versión del plan:** 2.9 | 2026-12-14 | **CP-WEB-041 — caso combinado ante Meta**
+**Versión del plan:** 3.0 | 2026-12-19 | **CP-WEB-067 — recuperación operativa de mensajería**
 **Objetivo de producto:** FRACXA Preview v0.4 automatizada (no publicada); CTA nativo independiente publicado.
 **Baseline:** publicación actual 37f40d8, Actions 49132551427 SUCCESS; histórico Forms 328ad50 / CP-WEB-014.
-**Decisiones vigentes:** DEC-WEB-011/012/014/015/016 (016 aprobada únicamente para CTA nativo) y DEC-WEB-018 (control de riesgo y reversibilidad), DEC-WEB-019 (pausa y revisión financiera). WEB-021-NATIVE DONE — CTA nativo y aviso integral v1.1 autorizados, publicados y verificados por Codex (CP-WEB-034/035; PR #27/#28). Publicación histórica 381dd0a, Actions 49053271089 SUCCESS; publicación vigente CP-WEB-037. Forms sigue principal, WhatsApp secundario con atención humana, bienvenida nativa y enlace oficial. Plan A/DEC-WEB-015 vigente; DEC-WEB-016 APPROVED para CTA nativo exclusivamente. WEB-019 BLOCKED / WA-INC-004 OPEN (131031), G1 NO-GO temporal; WEB-020 y WEB-021 automatizado BLOCKED. WEB-019-SB DONE/PASS y WEB-019-YC CLOSED. No declarar Preview v0.4 automatizada ni Production v1.0; WEB-012/013 generales siguen abiertos. [§32](#32-caso-combinado-ante-meta--cp-web-041-2026-12-14) prevalece como estado actual; §26 conserva Plan A, §§27–31 históricos (pausa §31 vigente). Meta Direct Support recibió un caso combinado según correo Kapso 14/12; ambas incidencias abiertas. Pausa operativa y revisión manual 2026-12-20, fecha estimada de fin de restricción 2026-12-19 reportada por asistente Meta, sin corroboración. WA-INC-005 OPEN: retirada del método de pago pendiente; 131031 sin recuperación acreditada y BUSINESS LIMITED / 141010 reportado por soporte, sin causalidad demostrada.
+**Decisiones vigentes:** Plan A/DEC-WEB-015, DEC-WEB-016 (CTA nativo exclusivamente), DEC-WEB-018/019. WEB-019 IN_PROGRESS (validación G1); entrada y entrega Inbox empresarial PASS en contacto controlado, 131031 no reproducido; WA-INC-004 OPEN con recuperación funcional observada, causa no acreditada; WA-INC-005 OPEN, retirada no permitida; G1 NO-GO para automatización, WEB-020/021 BLOCKED; revisión financiera 20/12 conservada. [§33](#33-recuperación-operativa-de-mensajería--cp-web-067-2026-12-19) prevalece sobre los estados históricos §§24–32; §3 conserva el formulario conversacional y §7 los gates. WEB-019-SB DONE/PASS; WEB-019-YC CLOSED; WEB-021-NATIVE DONE. Forms principal y WhatsApp nativo secundario con aviso v1.1 preservados; Preview v0.4 automatizada no publicada, WEB-012/013 abiertos.
 
 ## 1. Propósito y alcance
 
@@ -98,11 +98,11 @@ Proteger celdas contra inyección de fórmulas; escrituras autenticadas, idempot
 
 ## 7. Plan de ejecución y puertas de aceptación
 
-### WEB-019 — Viabilidad empresarial (BLOCKED — CP-WEB-026)
+### WEB-019 — Viabilidad empresarial (IN_PROGRESS — CP-WEB-067)
 
 Ruta vigente Kapso según §24; §20–23 conservan cierre Sandbox y transición histórica. Los pasos YCloud originales siguientes se conservan como historial, no instrucciones.
 
-**No desarrollar chatbot completo antes de G1.** El fallo YCloud CP-WEB-017 se archiva por DEC-WEB-014. No ejecutar recuperación §15. G1 Kapso bloqueado por envío; seguir §24, sin rebind ni nuevos envíos hasta diagnóstico y autorización.
+**No desarrollar chatbot completo antes de G1.** El historial YCloud se conserva, no ejecutar recuperación §15. Recuperación Inbox comprobada en §33; falta el receptor empresarial propio y controles de coexistencia, seguridad y operación. No rebind ni repetir PASS; no activar automatización pública.
 
 1. Verificar eSIM de prepago con número mexicano, llamadas/SMS, compatibilidad/desbloqueo del equipo, titularidad y vigencia. Usuario compra y controla la línea; no comprar ni registrar por él. Mantener su cuenta personal independiente.
 2. Configurar WhatsApp Business con perfil aprobado. Por DEC-WEB-012, probar primero únicamente con el S23+ principal; vinculación y prueba del segundo teléfono se posponen hasta después de las primeras pruebas de API, antes del cierre definitivo G1. WhatsApp Web es opcional para esta prueba inicial. Verificar límites y restricciones de dispositivos; no garantizar compatibilidad de cliente Windows nativo.
@@ -956,3 +956,21 @@ Dominio fracxa.com Verificado ante Meta mediante TXT DNS y URL canónica registr
 ## Seguimiento transversal — CP-WEB-066 (18/12/2026)
 
 [WEB-041 v1.4 §10](WEB-041-DIGITAL-ECOSYSTEM.md#10-configuración-y-vinculación-de-instagram--cp-web-066-2026-12-18): alta profesional Instagram y conexión portafolio/página Facebook acreditadas; el campo específico WhatsApp Number de Instagram sigue vacío y no se solicita vínculo WhatsApp. Responsable no recuerda activación de compartición de eventos Cloud API observada en CP-WEB-065 y pide conservarla por ahora; no hay evidencia de autor, transmisión, consentimiento ni efecto, revisar WEB-012/013 antes de ampliar uso. No modificar por ensayo. WA-INC-004/005 OPEN, G1 NO-GO, unknown PENDING y revisión manual 20/12 intactos; ningún cambio WABA/Kapso, socios, número, pago, API ni pruebas reportado; no cambia el plan maestro v2.9.
+
+## 33. Recuperación operativa de mensajería — CP-WEB-067 (2026-12-19)
+
+**Resultado:** WEB-019 IN_PROGRESS (validación G1); entrada y entrega Inbox empresarial PASS en contacto controlado, 131031 no reproducido; WA-INC-004 OPEN con recuperación funcional observada, causa no acreditada; WA-INC-005 OPEN, retirada no permitida; G1 NO-GO para automatización, WEB-020/021 BLOCKED; revisión financiera 20/12 conservada. El responsable confirma que la entrega llegó a su WhatsApp personal. Solicita continuar el formulario automático de cotización ya definido en §3, con motor de reglas propio (sin IA). No autoriza por inferencia gastos, cambio de tarjeta, nombre, roles, vínculos, ni activación LIVE.
+
+| Control | Resultado y evidencia (hora Monterrey, capturas aportadas por responsable) |
+|---|---|
+| Health Kapso | CONNECTED; token/scopes, acceso al número, verificación y suscripción Meta–Kapso PASS visual. WABA y app AVAILABLE; número LIMITED por nombre visible no aprobado, calidad UNKNOWN. Meta muestra número Conectado y límite 250/24 h; no acredita envío ni ausencia de otras restricciones. |
+| Facturación | Paid directly to Meta; responsable reporta que no permite eliminar el método. No se cambió a créditos Kapso ni sustituyó tarjeta; saldo/cargos/autorizaciones actuales no verificados. WA-INC-005 OPEN; revisión 20/12 mantenida. |
+| Entrada Inbox | PASS: dos mensajes de contacto controlado a 12:31 y 12:32. |
+| Salida Inbox | PASS: respuesta a 12:33 muestra doble marca y responsable confirma recepción; 131031 no reproducido. En envío previo la interfaz informó ventana de 24 h expirada; se abrió conversación desde contacto y se respondió dentro de ventana, sin plantilla. No demuestra API propia, entrega futura, ausencia de cargos ni causa del fallo histórico. |
+| Webhook propio / seguridad / handoff | NOT_RUN para número empresarial: Health solo acredita webhook interno de Kapso. Reutilizar código de Sandbox en rama experimental, no repetir pruebas ya acreditadas del mismo artefacto sin cambio. Firma/replay/dedup, eco manual, segundo dispositivo, coincidencia con app, notificaciones, costos y continuidad pendientes de G1. |
+
+**Soporte:** último correo del 17/12 (19:43 Monterrey) informa último estado Meta abierto 16/12, sin diagnóstico ni ETA; Meta reportó no encontrar restricciones, esperaba que API funcionara y sostuvo que no retira el último método de pago sin sustitución. Restricción de siete días no corroborada. Correo/capturas originales privados; no publicar identificadores ni datos personales. No se envió nuevo correo. La causa de WA-INC-004 permanece desconocida: conservar seguimiento abierto, recuperación funcional observada, no cerrar caso combinado por este PASS.
+
+**Reanudación inmediata (G1, no G2):** comprobar de solo lectura Integrate → Webhooks del número real y Cloudflare Workers & Pages: ¿existe receptor propio empresarial? Baseline reutilizable: rama experimental `agent/web-019-wa-sandbox-receiver`, commit `ec7dc58`, `services/whatsapp-sandbox/worker.mjs` y pruebas §19–20; no conectar número empresarial al sandbox sin adaptación ni tocar Worker público. Tras confirmar inventario y autorización específica del ambiente de prueba, adaptar receptor firmado, allowlist contacto controlado, modo TEST/OFF, sin captar datos comerciales ni responder automáticamente; acreditar recepción, API propia, dedup y prioridad humana (app y segundo dispositivo) y demás criterios §7; revisión financiera/permiso antes de continuar con servicios o costos. Solo al cerrar G1, implementar WEB-020: motivo → cotización → tipo de proyecto → ubicación/descripción → registro Sheets + aviso Gmail y transferencia a asesor. No repetir Inbox PASS, crear otro plan, CRM, bot de proveedor o formularios paralelos.
+
+**Persistencia:** base canónica `a6499e6`, PR abiertos 0 al consultar; evidencia de usuario, no acceso directo a paneles ni logs crudos. Markdown únicamente, no cambio de infraestructura, código, captación, pago ni despliegue. Playbooks globales locales no disponibles en entorno; npm/build/browser/git diff --check local NOT_RUN. Mantener CP-WEB-061, CP-WEB-066, Forms y CTA nativo. 
