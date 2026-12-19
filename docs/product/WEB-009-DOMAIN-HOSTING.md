@@ -1,5 +1,17 @@
 # WEB-009 — Dominio corporativo e infraestructura web
 
+## Seguimiento QA móvil — 2026-12-19
+
+**Incidencia abierta.** WEB-009 continúa IN_PROGRESS. El PASS previo de HTTPS no implica aceptación móvil. Sin causa raíz confirmada.
+
+- FRACXA abre por Wi-Fi; falla desde datos móviles en Telcel (Chrome y Samsung Internet; ERR_CONNECTION_ABORTED observado) y se reporta fallo en AT&T. También falló la traza del dominio. Desactivar temporalmente HTTP/3 no produjo mejora; se indicó restaurarlo. El registro HTTPS posterior anuncia h3 y h2.
+- Lenovo por hotspot Telcel: dominio raíz y www devuelven HTTP 200 siguiendo redirecciones por IPv4 e IPv6, certificado válido; ambas IPv4 directas responden. No equivale a probar la ruta del teléfono. La traza de FRACXA en Lenovo mostró DFW, HTTP/2; la del teléfono contra cloudflare.com mostró QRO, HTTP/3. Ambas TLS 1.3 y SNI visible. Son destinos distintos: no prueban fallo regional. ECH anunciado no demuestra uso ni avería.
+- NS de Cloudflare y ausencia de DS anterior confirmados en .com. DNSSEC pendiente no implica fallo. Referencia de 48 h: 19/12 a las 16:17 de Monterrey, no garantía de propagación. TLS mínimo 1.2 y HSTS de 30 días verificados tras comenzar la incidencia.
+
+**Reanudación:** después de la ventana, revisar delegación y DS entre Spaceship y Cloudflare, contrastar eventos de seguridad con un intento móvil y comprobar acceso directo en las redes afectadas. No repetir pruebas satisfactorias sin cambios. No activar DNSSEC como remedio ni cambiar producción por hipótesis. Mantener aceptación pendiente hasta validar acceso móvil y tratar DNSSEC aparte.
+
+Fuente: pruebas compartidas por el responsable, sin identificadores personales. Solo documentación remota; playbooks locales no disponibles. Pruebas locales y navegador NOT_RUN.
+
 **Plan maestro:** v1.20 | 2026-12-17 | CP-WEB-061 | DEC-WEB-021 / DEC-WEB-022 / DEC-WEB-023 / DEC-WEB-024 / DEC-WEB-025
 **Estado:** IN_PROGRESS — A DONE; B REVIEW; C IN_PROGRESS delegación/Active PASS, DNSSEC pendiente; D DONE; E REVIEW QA dominio pendiente; F IN_PROGRESS www conectado, HTTPS/301 PASS DOM-E79, aceptación formal pendiente; G PROPOSED. Publicación intermedia operativa, dominio Meta verificado DOM-E84; verificación jurídica diferida. No Production v1.0. DEC-WEB-024/025 vigentes.
 **Rama canónica:** agent/initial-mvp. **Baseline del cierre documental:** b560d326f912593afc42bef4ab20da6420c16e64 (ver HEAD vigente). Último despliegue GitHub Pages acreditado: 4c4bf2a, Actions 49428986501, CP-WEB-042; candidato Cloudflare activo 9024b707, CP-WEB-058.
