@@ -1,7 +1,7 @@
 /** FRACXA: add as a SEPARATE file in the EXISTING bound Lead Capture Apps Script project.
  * No modifications to the existing Forms trigger, properties, or live Solicitudes rows.
- * TEST only: state and synthetic/control leads in one private WA_Control tab; alert to ADMIN_EMAIL.
- * Never deploy as LIVE until approved gates and human takeover are implemented and verified.
+ * TEST remains isolated; gated LIVE uses the existing Solicitudes A:P and private WA_Control.
+ * Do not approve LIVE before the operational, privacy and cost gates are verified.
  */
 const WA_TAB='WA_Control';
 const WA_TYPES={
@@ -11,6 +11,8 @@ const WA_TYPES={
 const WA_OPTIONS=Object.keys(WA_TYPES).map(id=>({id,title:id==='urbanizacion'?'Urbanización e infra.':WA_TYPES[id]}));
 const WA_REASONS=[{id:'motivo_cotizacion',title:'Solicitar cotización'},{id:'motivo_informacion',title:'Obtener información'},{id:'motivo_asesor',title:'Hablar con asesor'}];
 const WA_HEADERS=['Clave privada de sesión','Estado JSON TEST','Actualizado'];
+const WA_SHARED_HEADERS=['Clave privada de sesión','Estado JSON TEST/LIVE','Actualizado'];
+const WA_CANONICAL_NOTICE='https://www.fracxa.com/#aviso-de-privacidad';
 const WA_LEAD_HEADERS=['Folio','Fecha de recepción','ID respuesta','Nombre','Empresa','Correo','Teléfono','Ciudad / estado','Servicios','Descripción','Aviso aceptado','Estado comercial','Confirmación','Aviso interno','Modo','Tipo de proyecto'];
 
 function waJson_(data){return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);}
@@ -24,25 +26,45 @@ function waMailValid_(s){return typeof s==='string'&&s.length<=254&&/^[^\s@,;<>]
 function waConfig_(){
   const p=PropertiesService.getScriptProperties();
   const admin=p.getProperty('ADMIN_EMAIL'),secret=p.getProperty('WA_BRIDGE_SECRET'),url=p.getProperty('PRIVACY_URL'),version=p.getProperty('PRIVACY_VERSION');
-  if(p.getProperty('WA_MODE')!=='TEST'||!secret||secret.length<32||!waMailValid_(admin)||
+  const mode=p.getProperty('WA_MODE'),limit=p.getProperty('WA_LIVE_MAX_SENDS_PER_DAY');
+  if(!['TEST','LIVE'].includes(mode)||!secret||secret.length<32||!waMailValid_(admin)||
     admin!==Session.getEffectiveUser().getEmail()||!/^https:\/\/[^\s]+$/.test(url||'')||!version)throw Error('WA config');
-  return {p,admin,secret,url,version};
+  if(mode==='LIVE'&&(p.getProperty('WA_LIVE_APPROVED')!=='YES'||url!==WA_CANONICAL_NOTICE||!/^\d{1,3}$/.test(limit||'')||Number(limit)<1))throw Error('Commercial gate');
+  return {p,admin,secret,url,version,mode,limit:Number(limit||0)};
+}
+function waLeadSheet_(c){
+  const sh=SpreadsheetApp.openById(c.p.getProperty('SPREADSHEET_ID')).getSheetByName('Solicitudes');
+  if(!sh||JSON.stringify(sh.getRange(1,1,1,16).getValues()[0])!==JSON.stringify(WA_LEAD_HEADERS))throw Error('Esquema A:P no reconocido');
+  return sh;
 }
 // Run once after configuring script properties. Only creates the control tab in the existing private spreadsheet.
 function prepararWhatsAppTEST(){
-  const c=waConfig_(),lock=LockService.getScriptLock();lock.waitLock(10000);
+  const c=waConfig_(),lock=LockService.getScriptLock();if(c.mode!=='TEST')throw Error('Mode');lock.waitLock(10000);
   try{
     const ss=SpreadsheetApp.openById(c.p.getProperty('SPREADSHEET_ID'));
     const leads=ss.getSheetByName('Solicitudes');
     if(!leads||JSON.stringify(leads.getRange(1,1,1,16).getValues()[0])!==JSON.stringify(WA_LEAD_HEADERS))throw Error('Esquema A:P no reconocido');
     let sh=ss.getSheetByName(WA_TAB);if(!sh){sh=ss.insertSheet(WA_TAB);sh.getRange(1,1,1,3).setValues([WA_HEADERS]);sh.setFrozenRows(1);}
-    if(JSON.stringify(sh.getRange(1,1,1,3).getValues()[0])!==JSON.stringify(WA_HEADERS))throw Error('Estado no reconocido');
+    if(![WA_HEADERS,WA_SHARED_HEADERS].some(h=>JSON.stringify(h)===JSON.stringify(sh.getRange(1,1,1,3).getValues()[0])))throw Error('Estado no reconocido');
     console.log('WhatsApp TEST preparado; Forms y Solicitudes intactos.');
+  }finally{lock.releaseLock();}
+}
+// Run only after an explicit request to prepare the existing private table. Does NOT enable LIVE.
+function prepararWhatsAppLIVE(){
+  const c=waConfig_(),lock=LockService.getScriptLock();
+  if(c.mode!=='TEST'||c.url!==WA_CANONICAL_NOTICE)throw Error('Prepare in TEST with official notice');
+  lock.waitLock(10000);
+  try{
+    waLeadSheet_(c);
+    const sh=waSheet_(c);
+    sh.getRange(1,1,1,3).setValues([WA_SHARED_HEADERS]);SpreadsheetApp.flush();
+    console.log('Tabla de control preparada; LIVE sigue desactivado.');
   }finally{lock.releaseLock();}
 }
 function waSheet_(c){
   const sh=SpreadsheetApp.openById(c.p.getProperty('SPREADSHEET_ID')).getSheetByName(WA_TAB);
-  if(!sh||JSON.stringify(sh.getRange(1,1,1,3).getValues()[0])!==JSON.stringify(WA_HEADERS))throw Error('Estado no preparado');
+  const allowed=c.mode==='LIVE'?[WA_SHARED_HEADERS]:[WA_HEADERS,WA_SHARED_HEADERS];
+  if(!sh||!allowed.some(h=>JSON.stringify(h)===JSON.stringify(sh.getRange(1,1,1,3).getValues()[0])))throw Error('Estado no preparado');
   return sh;
 }
 function waLoad_(sh,key){
@@ -58,28 +80,34 @@ function waSave_(sh,key,record){
 }
 function waFinish_(z,reason,context,contact,c,save){
   const s=z.s;s.state='HUMAN_ACTIVE';
-  // One controlled intake per session; a separate durable TEST record is held in WA_Control, NOT Solicitudes.
+  // One intake per session. The live control record stores no duplicate phone or free-text context.
   if(!s.lead){
-    s.lead={folio:'FRACXA-WA-TEST-'+Utilities.getUuid(),mode:'TEST',reason,
-      project:s.project||'',context:context||'',phone:contact,privacy:'AVISO '+c.version+'; aceptación no comprobada',created:new Date().toISOString(),
+    s.lead={folio:(c.mode==='LIVE'?'FRACXA-WA-':'FRACXA-WA-TEST-')+Utilities.getUuid(),mode:c.mode,reason,
+      project:s.project||'',privacy:'AVISO '+c.version+'; aceptación no comprobada',created:new Date().toISOString(),
       notification:'PENDIENTE',confirmation:'PENDIENTE'};
+    if(c.mode==='TEST'){s.lead.context=context||'';s.lead.phone=contact;}
     save(); // durable record before any notification
+    if(c.mode==='LIVE'){
+      waRegisterCommercial_({...s.lead,context:context||'',phone:contact},c);
+      s.lead.registered=true;save();
+    }
     if(MailApp.getRemainingDailyQuota()>0){
       s.lead.notification='ENVIANDO';save(); // reserve once; no retry if ambiguous
+      waUpdateCommercial_(s.lead,c);
       try{
-        MailApp.sendEmail({to:c.admin,subject:'FRACXA — CONTROL WhatsApp '+s.lead.folio,
-          body:'Solicitud de CONTROL, no prospecto comercial.\nMotivo: '+reason+'\nTipo: '+(s.project||'No indicado')+'\nContexto: '+(context||'No indicado')+'\nContinuar atención humana en WhatsApp.'});
+        MailApp.sendEmail({to:c.admin,subject:(c.mode==='LIVE'?'FRACXA — Solicitud WhatsApp ':'FRACXA — CONTROL WhatsApp ')+s.lead.folio,
+          body:(c.mode==='LIVE'?'Nueva solicitud comercial. Consultar folio en Solicitudes.':'Solicitud de CONTROL, no prospecto comercial.')+'\nMotivo: '+reason+'\nTipo: '+(s.project||'No indicado')+(c.mode==='TEST'?'\nContexto: '+(context||'No indicado'):'')+'\nContinuar atención humana en WhatsApp.'});
         s.lead.notification='ENVIADO';
       }catch(_){s.lead.notification='REVISAR';}
       save();
     }else{s.lead.notification='REVISAR';save();}
+    waUpdateCommercial_(s.lead,c);
   }
   return waText_(s.lead.notification==='ENVIADO'?
-    'Gracias. Registramos tu solicitud; nuestro equipo continuará personalmente. Folio de prueba: '+s.lead.folio+'\nAviso de privacidad: '+c.url:
+    'Gracias. Registramos tu solicitud; nuestro equipo continuará personalmente. '+(c.mode==='LIVE'?'Folio: ':'Folio de prueba: ')+s.lead.folio+'\nAviso de privacidad: '+c.url:
     'Gracias. Nuestro equipo continuará personalmente contigo por este chat. Aviso: '+c.url);
 }
-// Production adapter prepared, deliberately unreachable in TEST. Do not expose a public endpoint
-// that calls it until G1/G2, the reviewed notice, handoff and LIVE authorization are recorded.
+// Existing commercial adapter; reachable only through dual approved LIVE mode.
 function waCommercialRow_(lead,mode){
   if(mode!=='LIVE'||!lead||!/^FRACXA-WA-[a-f0-9-]{36}$/i.test(lead.folio))throw Error('Commercial gate');
   const row=[lead.folio,new Date(lead.created),lead.folio,'','','',lead.phone||'','','',
@@ -87,15 +115,30 @@ function waCommercialRow_(lead,mode){
   return row.map(v=>typeof v==='string'?waSafe_(v):v);
 }
 function waRegisterCommercial_(lead,c){
-  // The current doPost cannot invoke this. A later approved LIVE implementation must
-  // call it under the existing script lock, use the SAME folio for retry, and reserve email before sending.
   if(c.p.getProperty('WA_MODE')!=='LIVE'||c.p.getProperty('WA_LIVE_APPROVED')!=='YES')throw Error('Commercial gate');
-  const sh=SpreadsheetApp.openById(c.p.getProperty('SPREADSHEET_ID')).getSheetByName('Solicitudes');
-  if(!sh||JSON.stringify(sh.getRange(1,1,1,16).getValues()[0])!==JSON.stringify(WA_LEAD_HEADERS))throw Error('Esquema A:P no reconocido');
+  const sh=waLeadSheet_(c);
   const n=sh.getLastRow();
   const prior=n>1?sh.getRange(2,3,n-1,1).createTextFinder(lead.folio).matchEntireCell(true).matchCase(true).findNext():null;
   if(prior)return prior.getRow();
   const row=n+1;sh.getRange(row,1,1,16).setValues([waCommercialRow_(lead,'LIVE')]);SpreadsheetApp.flush();return row;
+}
+function waUpdateCommercial_(lead,c){
+  if(c.mode!=='LIVE'||!lead?.registered)return;
+  const sh=waLeadSheet_(c),n=sh.getLastRow();
+  const row=n>1?sh.getRange(2,3,n-1,1).createTextFinder(lead.folio).matchEntireCell(true).matchCase(true).findNext():null;
+  if(!row)throw Error('Missing folio');
+  sh.getRange(row.getRow(),13,1,2).setValues([[lead.confirmation,lead.notification]]);SpreadsheetApp.flush();
+}
+// Global UTC day cap, reserved BEFORE each external send. Never reset for retry or failure.
+function waReserveDailySend_(c){
+  if(c.mode!=='LIVE')return true;
+  const day=new Date().toISOString().slice(0,10),raw=c.p.getProperty('WA_LIVE_SEND_COUNTER');
+  const old=raw?JSON.parse(raw):{day,count:0};
+  if(typeof old.day!=='string'||!Number.isSafeInteger(old.count)||old.count<0||old.day>day)throw Error('Send counter');
+  const count=old.day===day?old.count:0;
+  if(count>=c.limit)return false;
+  c.p.setProperty('WA_LIVE_SEND_COUNTER',JSON.stringify({day,count:count+1}));
+  return true;
 }
 function waAdvance_(z,event,contact,c,save){
   const s=z.s,text=waNorm_(event.value),value=event.value||'';
@@ -104,6 +147,14 @@ function waAdvance_(z,event,contact,c,save){
   const menu=()=>({type:'buttons',body:'¡Bienvenido a FRACXA Ingeniería Civil! Soy el asistente automatizado de recepción. Aviso de privacidad: '+c.url+'\n¿Cómo podemos ayudarte?',options:WA_REASONS});
   const projects=()=>({type:'list',body:'¿Qué tipo de proyecto tienes en mente?',options:WA_OPTIONS});
   if(s.state==='HUMAN_ACTIVE')return null;
+  // Do not interrupt an existing human chat. New conversations or explicit cotizacion can start intake.
+  if(c.mode==='LIVE'&&s.state==='NEW'&&!event.newConversation&&reason?.id!=='motivo_cotizacion'&&text!=='cotizacion'){
+    s.state='HUMAN_ACTIVE';return null;
+  }
+  // No commercial registration before the first notice: direct human requests go to the Inbox.
+  if(c.mode==='LIVE'&&s.state==='NEW'&&(human||event.type==='unsupported')){
+    s.state='HUMAN_ACTIVE';return waText_('Nuestro equipo continuará personalmente contigo por este chat. Aviso de privacidad: '+c.url);
+  }
   if(human){return waFinish_(z,s.reason||'asesor','',contact,c,save);}
   if(event.type==='unsupported'){return waFinish_(z,s.reason||'asesor','Mensaje requiere atención humana.',contact,c,save);}
   if(s.state==='NEW'){
@@ -134,17 +185,24 @@ function doPost(e){
     const envelope=JSON.parse(e.postData.contents);
     if(typeof envelope.payload!=='string'||!waEqual_(waHmac_(envelope.payload,c.secret),envelope.signature))return waJson_({ok:false});
     const p=JSON.parse(envelope.payload);
-    if(p.mode!=='TEST'||!/^\d{7,15}$/.test(p.contact||'')||!Number.isFinite(p.iat)||Math.abs(Date.now()-p.iat)>120000)return waJson_({ok:false});
+    if(p.mode!==c.mode||!/^\d{7,15}$/.test(p.contact||'')||!Number.isFinite(p.iat)||Math.abs(Date.now()-p.iat)>120000)return waJson_({ok:false});
     lock=LockService.getScriptLock();if(!lock.tryLock(10000))return waJson_({ok:false});
-    const sh=waSheet_(c),key=waHmac_('TEST:'+p.contact,c.secret),z=waLoad_(sh,key),s=z.s;
+    const sh=waSheet_(c),key=waHmac_(c.mode+':'+p.contact,c.secret),z=waLoad_(sh,key),s=z.s;
     const save=()=>waSave_(sh,key,z);
-    if(p.op==='begin'){
+    if(p.op==='begin'||p.op==='human'){
       const v=p.event;
       if(!v||typeof v.id!=='string'||!/^[A-Za-z0-9_.:+\/=\-]{1,256}$/.test(v.id)||!Number.isFinite(v.stamp)||
         v.stamp>Date.now()+120000||Date.now()-v.stamp>600000||!['text','button','list','unsupported'].includes(v.type)||typeof v.value!=='string'||v.value.length>1200)return waJson_({ok:false});
+      if(p.op==='human'){
+        if(v.type!=='unsupported'||v.value!=='')return waJson_({ok:false});
+        if(s.state==='HUMAN_ACTIVE'&&!s.pending)return waJson_({ok:true,status:'human'});
+        if(s.pending&&s.lead)s.lead.confirmation='REVISAR';
+        s.pending=null;s.state='HUMAN_ACTIVE';save();waUpdateCommercial_(s.lead,c);
+        return waJson_({ok:true,status:'human'});
+      }
       if(s.events.includes(v.id))return waJson_({ok:true,status:'duplicate'});
       if(s.pending){if(Date.now()-s.pending.started<120000)return waJson_({ok:true,status:'busy'});
-        s.pending=null;s.state='HUMAN_ACTIVE';if(s.lead)s.lead.confirmation='REVISAR';save();return waJson_({ok:true,status:'review'});}
+        s.pending=null;s.state='HUMAN_ACTIVE';if(s.lead)s.lead.confirmation='REVISAR';save();waUpdateCommercial_(s.lead,c);return waJson_({ok:true,status:'review'});}
       if(s.state==='HUMAN_ACTIVE')return waJson_({ok:true,status:'human'});
       if(s.events.length>=100){s.state='HUMAN_ACTIVE';save();return waJson_({ok:true,status:'human'});}
       s.events.push(v.id);save(); // durable at-most-once claim before processing
@@ -155,13 +213,16 @@ function doPost(e){
     }
     if(!s.pending||s.pending.id!==p.id||s.pending.claim!==p.claim)return waJson_({ok:true,status:'ignored'});
     if(p.op==='permit'&&s.pending.phase==='reserved'&&Date.now()-s.pending.started<120000){
+      if(!waReserveDailySend_(c)){
+        s.pending=null;s.state='HUMAN_ACTIVE';if(s.lead)s.lead.confirmation='REVISAR';save();waUpdateCommercial_(s.lead,c);return waJson_({ok:true,status:'limit'});
+      }
       s.pending.phase='sending';save();return waJson_({ok:true,status:'permitted'});
     }
     if(p.op==='ack'&&s.pending.phase==='sending'&&['ACEPTADO_API','REVISAR'].includes(p.outcome)){
       s.pending=null;
       if(s.lead)s.lead.confirmation=p.outcome;
       if(p.outcome!=='ACEPTADO_API')s.state='HUMAN_ACTIVE';
-      save();return waJson_({ok:true,status:'acknowledged'});
+      save();waUpdateCommercial_(s.lead,c);return waJson_({ok:true,status:'acknowledged'});
     }
     return waJson_({ok:true,status:'ignored'});
   }catch(_){return waJson_({ok:false});}
