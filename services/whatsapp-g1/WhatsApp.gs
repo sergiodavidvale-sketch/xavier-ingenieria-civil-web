@@ -83,7 +83,7 @@ function waFinish_(z,reason,context,contact,c,save){
   // One intake per session. The live control record stores no duplicate phone or free-text context.
   if(!s.lead){
     s.lead={folio:(c.mode==='LIVE'?'FRACXA-WA-':'FRACXA-WA-TEST-')+Utilities.getUuid(),mode:c.mode,reason,
-      project:s.project||'',privacy:'AVISO '+c.version+'; aceptación no comprobada',created:new Date().toISOString(),
+      project:s.project||'',privacy:'AVISO '+c.version+' previsto al cierre; aceptación no comprobada',created:new Date().toISOString(),
       notification:'PENDIENTE',confirmation:'PENDIENTE'};
     if(c.mode==='TEST'){s.lead.context=context||'';s.lead.phone=contact;}
     save(); // durable record before any notification
@@ -144,23 +144,23 @@ function waAdvance_(z,event,contact,c,save){
   const s=z.s,text=waNorm_(event.value),value=event.value||'';
   const reason=WA_REASONS.find(o=>o.id===value||waNorm_(o.title)===text);
   const human=reason?.id==='motivo_asesor'||['asesor','humano','hablar con asesor','persona'].includes(text);
-  const menu=()=>({type:'buttons',body:'¡Bienvenido a FRACXA Ingeniería Civil! 👋\nSoy el asistente automatizado de recepción.\n\n¿Cómo podemos ayudarte?\n\nAviso de privacidad: '+c.url,options:WA_REASONS});
+  const menu=()=>({type:'buttons',body:'¡Bienvenido a FRACXA Ingeniería Civil! 👋\nSoy el asistente automatizado de recepción.\n\n¿Cómo podemos ayudarte?',options:WA_REASONS});
   const projects=()=>({type:'list',body:'¿Qué tipo de proyecto tienes en mente?',options:WA_OPTIONS});
   if(s.state==='HUMAN_ACTIVE')return null;
   // Do not interrupt an existing human chat. New conversations or explicit cotizacion can start intake.
   if(c.mode==='LIVE'&&s.state==='NEW'&&!event.newConversation&&reason?.id!=='motivo_cotizacion'&&text!=='cotizacion'){
     s.state='HUMAN_ACTIVE';return null;
   }
-  // No commercial registration before the first notice: direct human requests go to the Inbox.
+  // Direct human requests go to the Inbox, without creating a commercial record.
   if(c.mode==='LIVE'&&s.state==='NEW'&&(human||event.type==='unsupported')){
-    s.state='HUMAN_ACTIVE';return waText_('Nuestro equipo continuará personalmente contigo por este chat.\n\nAviso de privacidad: '+c.url);
+    s.state='HUMAN_ACTIVE';return waText_('Nuestro equipo continuará personalmente contigo por este chat.');
   }
   if(human){return waFinish_(z,s.reason||'asesor','',contact,c,save);}
   if(event.type==='unsupported'){return waFinish_(z,s.reason||'asesor','Mensaje requiere atención humana.',contact,c,save);}
   if(s.state==='NEW'){
     s.state='ASK_REASON';s.invalid=0;
-    // Allow explicit first-message intent; still include notice before obtaining project data.
-    if(reason?.id==='motivo_cotizacion'||text==='cotizacion'){s.reason='cotizacion';s.state='ASK_PROJECT';const a=projects();a.body=a.body+'\n\nAviso de privacidad: '+c.url;return a;}
+    // Allow explicit first-message intent; privacy link is reserved for the closing response per owner request.
+    if(reason?.id==='motivo_cotizacion'||text==='cotizacion'){s.reason='cotizacion';s.state='ASK_PROJECT';return projects();}
     return menu();
   }
   if(s.state==='ASK_REASON'){
