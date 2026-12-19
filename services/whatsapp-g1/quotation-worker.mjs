@@ -34,8 +34,9 @@ async function bridge(env, request) {
   if([302,303].includes(res.status)){
     const u=new URL(res.headers.get('Location')||'');
     if(u.protocol!=='https:'||u.hostname!=='script.googleusercontent.com')throw Error('bridge redirect');
-    res=await fetch(u.href,{redirect:'error',signal:AbortSignal.timeout(12000)});
+    res=await fetch(u.href,{redirect:'manual',signal:AbortSignal.timeout(12000)});
   }
+  // Reject non-2xx (including any additional redirect) without following it.
   if(!res.ok)throw Error('bridge HTTP');
   const data=await res.json();if(!data||data.ok!==true)throw Error('bridge rejected');
   return data;
@@ -67,7 +68,7 @@ async function send(env,to,action){
   try {
     const payload=messagePayload(to,action);
     const res=await fetch('https://api.kapso.ai/meta/whatsapp/v24.0/'+env.KAPSO_PHONE_NUMBER_ID+'/messages',{
-      method:'POST',redirect:'error',headers:{'X-API-Key':env.KAPSO_API_KEY,'Content-Type':'application/json'},
+      method:'POST',redirect:'manual',headers:{'X-API-Key':env.KAPSO_API_KEY,'Content-Type':'application/json'},
       body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)
     });
     if(res.ok){const body=await res.json();if(typeof body.messages?.[0]?.id==='string')result='ACEPTADO_API';}
