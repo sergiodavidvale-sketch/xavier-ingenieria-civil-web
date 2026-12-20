@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { DEMO_MAX_AREA, DEMO_MIN_AREA, evaluateDemo, initialBudget, type BudgetInputs, type DemoOutcome } from './budgetDemo'
 
-type View = 'service' | 'details' | 'review' | 'result'
-const steps = ['Servicio', 'Características', 'Resumen y estimación'] as const
+type View = 'service' | 'details' | 'review' | 'result' | 'contact' | 'complete'
+const steps = ['Servicio', 'Características', 'Estimación', 'Contacto (opcional)'] as const
 const formatArea = (area: number) => new Intl.NumberFormat('es-MX', { maximumFractionDigits: 2 }).format(area)
 const formatMoney = (amount: number) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(amount)
 
@@ -21,10 +21,9 @@ export function BudgetSimulator() {
   const [view, setView] = useState<View>('service')
   const [error, setError] = useState('')
   const [outcome, setOutcome] = useState<Exclude<DemoOutcome, { kind: 'invalid' }> | null>(null)
-  const [confirmed, setConfirmed] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const interacted = useRef(false)
-  const currentStep = view === 'service' ? 0 : view === 'details' ? 1 : 2
+  const currentStep = view === 'service' ? 0 : view === 'details' ? 1 : view === 'contact' || view === 'complete' ? 3 : 2
 
   useEffect(() => {
     if (interacted.current) heading.current?.focus()
@@ -34,13 +33,11 @@ export function BudgetSimulator() {
     setInput(current => ({ ...current, [key]: value }))
     setError('')
     setOutcome(null)
-    setConfirmed(false)
   }
 
   function go(next: View) {
     interacted.current = true
     setError('')
-    setConfirmed(false)
     setView(next)
   }
 
@@ -80,13 +77,13 @@ export function BudgetSimulator() {
         <div className="budget-simulator__intro">
           <div>
             <p className="eyebrow"><span /> Estimación de obra</p>
-            <h2 id="budget-title">Simula tu <em>presupuesto.</em></h2>
+            <h1 id="budget-title">Simula tu <em>presupuesto.</em></h1>
           </div>
           <p>Selecciona lo que necesitas y conoce el alcance de tu trabajo antes de solicitar una cotización formal.</p>
         </div>
         <div className="budget-demo-note">
           <strong>Entorno de ensayo</strong>
-          <span>Importes ficticios. No representa una cotización ni envía solicitudes.</span>
+          <span>Importes ficticios. No es una cotización y no se envían ni almacenan solicitudes. Usa únicamente datos de ejemplo.</span>
         </div>
         <div className="budget-layout">
           <div className="budget-panel">
@@ -178,21 +175,104 @@ export function BudgetSimulator() {
                   <>
                     <ScopeSummary outcome={outcome} />
                     <div className="budget-result">
-                      <span>Importe total ficticio · MXN</span>
+                      <span>Importe estimado sin IVA · MXN</span>
                       <strong>{formatMoney(outcome.total)}</strong>
-                      <small>Ejemplo de ensayo, no es una cotización. No define impuestos, vigencia ni condiciones comerciales reales.</small>
+                      <small>Importe ficticio de ensayo. No es una oferta comercial.</small>
                     </div>
-                    <p className="budget-disclaimer">Estimación preliminar sujeta a revisión técnica y confirmación de las condiciones del inmueble.</p>
+                    <div className="budget-inclusions">
+                      <div>
+                        <h4>Incluye</h4>
+                        <ul>
+                          <li>Materiales del alcance seleccionado.</li>
+                          <li>Mano de obra.</li>
+                          <li>Herramienta y equipo aplicables.</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4>No incluye</h4>
+                        <ul>
+                          <li>IVA.</li>
+                          <li>Trabajos adicionales no contemplados.</li>
+                          <li>Adecuaciones por condiciones especiales del inmueble.</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <p className="budget-disclaimer">Esta estimación es orientativa. El importe definitivo se determina mediante una revisión técnica, cuantificación y cotización formal del trabajo por FRACXA. Alcance e inclusiones sujetos a confirmación.</p>
                   </>
                 ) : (
                   <p className="budget-review-note">Un especialista tendría que revisar el alcance y las condiciones antes de realizar un presupuesto.</p>
                 )}
+                <div className="budget-request-prompt">
+                  <h4>¿Quieres recibir una cotización detallada?</h4>
+                  <p>Comparte tus datos de contacto después de revisar la estimación. No tendrás que repetir las características del trabajo.</p>
+                </div>
                 <div className="budget-actions">
                   <button type="button" className="button budget-back" onClick={() => go(input.service === 'other' ? 'service' : 'details')}>← Editar</button>
-                  <button type="button" className="button button--primary" onClick={() => setConfirmed(true)} disabled={confirmed}>Simular solicitud formal</button>
+                  <button type="button" className="button button--primary" onClick={() => go('contact')}>Solicitar cotización detallada <span aria-hidden="true">→</span></button>
                 </div>
-                {confirmed && <p className="budget-confirmation" role="status"><strong>Recorrido de prueba completado.</strong> No se han solicitado datos personales, generado folios reales ni enviado información.</p>}
-                <button type="button" className="budget-text-button" onClick={restart}>Iniciar una nueva simulación</button>
+                <div className="budget-end-actions">
+                  <a className="budget-text-button" href="../">Finalizar sin solicitar</a>
+                  <button type="button" className="budget-text-button" onClick={restart}>Iniciar otra simulación</button>
+                </div>
+              </div>
+            )}
+            {view === 'contact' && outcome && (
+              <form className="budget-form" autoComplete="off" onSubmit={event => { event.preventDefault(); go('complete') }}>
+                <h3 ref={heading} tabIndex={-1}>Solicita tu cotización detallada</h3>
+                <p className="budget-review-note">Solo para probar el recorrido. Ingresa datos ficticios; no se enviarán ni guardarán. Utiliza una dirección de ejemplo como cliente@example.com.</p>
+                <p className="budget-contact-intro">El alcance y la estimación seleccionados se incorporarán a la futura solicitud automáticamente.</p>
+                <div className="budget-contact-grid">
+                  <div className="budget-field">
+                    <label htmlFor="budget-name">Nombre completo *</label>
+                    <input id="budget-name" type="text" required minLength={2} maxLength={120} pattern=".*[^ ].*" placeholder="Nombre de ejemplo" />
+                  </div>
+                  <div className="budget-field">
+                    <label htmlFor="budget-phone">Teléfono (opcional)</label>
+                    <input id="budget-phone" type="tel" maxLength={25} placeholder="Número de ejemplo" />
+                  </div>
+                  <div className="budget-field">
+                    <label htmlFor="budget-email">Correo electrónico *</label>
+                    <input id="budget-email" type="email" required maxLength={160} placeholder="cliente@example.com" />
+                  </div>
+                  <div className="budget-field">
+                    <label htmlFor="budget-location">Ciudad / estado *</label>
+                    <input id="budget-location" type="text" required maxLength={120} pattern=".*[^ ].*" placeholder="Ej. Monterrey, NL" />
+                  </div>
+                  <div className="budget-field budget-contact-grid__wide">
+                    <label htmlFor="budget-project-type">Tipo de proyecto *</label>
+                    <select id="budget-project-type" required defaultValue="">
+                      <option value="">Selecciona una opción</option>
+                      {['Industrial', 'Comercial', 'Residencial', 'Edificación', 'Remodelación', 'Urbanización e infraestructura', 'Otro'].map(type => <option key={type}>{type}</option>)}
+                    </select>
+                  </div>
+                  <div className="budget-field budget-contact-grid__wide">
+                    <label htmlFor="budget-extra">Información adicional (opcional)</label>
+                    <textarea id="budget-extra" rows={3} maxLength={500} placeholder="Condiciones particulares del proyecto que debamos conocer" />
+                  </div>
+                </div>
+                <div className="budget-consent">
+                  <label><input type="checkbox" required /> He leído el aviso de privacidad de ejemplo (simulación). *</label>
+                  <a href="../#aviso-de-privacidad" target="_blank" rel="noopener noreferrer">Consultar aviso de ensayo (abre otra pestaña)</a>
+                </div>
+                <small className="budget-disclaimer">* Campos obligatorios para probar el recorrido.</small>
+                <div className="budget-actions">
+                  <button type="button" className="button budget-back" onClick={() => go('result')}>← Volver a estimación</button>
+                  <button type="submit" className="button button--primary">Completar solicitud simulada</button>
+                </div>
+              </form>
+            )}
+
+            {view === 'complete' && outcome && (
+              <div className="budget-form">
+                <h3 ref={heading} tabIndex={-1}>Solicitud de ensayo completada</h3>
+                <div className="budget-confirmation" role="status">
+                  <strong>Folio de ejemplo: DEMO-0001</strong>
+                  <p>Así se confirmaría una futura solicitud comercial. Los datos del formulario se han descartado; no se ha enviado información, generado un folio real ni registrado una solicitud.</p>
+                </div>
+                <div className="budget-actions">
+                  <a className="button budget-back" href="../">Volver al portal</a>
+                  <button type="button" className="button button--primary" onClick={restart}>Nueva simulación</button>
+                </div>
               </div>
             )}
           </div>
@@ -207,7 +287,7 @@ export function BudgetSimulator() {
                 <div><dt>Sistema</dt><dd>{systemName}</dd></div>
               </dl>
             )}
-            <div className="budget-summary__foot"><span>Estimación de presupuesto</span><strong>{view === 'result' && outcome?.kind === 'estimate' ? 'Estimación generada' : outcome?.kind === 'review' ? 'Revisión técnica' : 'Pendiente de cálculo'}</strong></div>
+            <div className="budget-summary__foot"><span>Estimación de presupuesto</span><strong>{(view === 'contact' || view === 'complete') && outcome?.kind === 'estimate' ? formatMoney(outcome.total) + ' MXN sin IVA (ficticio)' : view === 'result' && outcome?.kind === 'estimate' ? 'Estimación generada' : outcome?.kind === 'review' ? 'Revisión técnica' : 'Pendiente de cálculo'}</strong></div>
             <small>Simulador de prueba · Sin precios reales</small>
           </aside>
         </div>

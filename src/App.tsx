@@ -9,7 +9,6 @@ import drawing from './assets/fracxa/plano.webp'
 import model from './assets/fracxa/modelo.webp'
 import construction from './assets/fracxa/ejecucion.webp'
 import { siteConfig } from './siteConfig'
-import { BudgetSimulator } from './BudgetSimulator'
 
 const navItems = [
   ['Inicio', 'inicio'],
@@ -274,7 +273,7 @@ function App() {
             <div className="hero__actions">
               <a className="button button--primary" href="#servicios">Conocer servicios <ArrowIcon /></a>
               {__STAGING__ ? (
-                <a className="button button--ghost" href="#simulador">Simular presupuesto <ArrowIcon /></a>
+                <a className="button button--ghost" id="simulador" href="./presupuestos/">Simular presupuesto <ArrowIcon /></a>
               ) : (
                 <a className="button button--ghost" href="#proyectos">Ver proyectos</a>
               )}
@@ -303,8 +302,6 @@ function App() {
             </div>
           </div>
         </section>
-
-        {__STAGING__ && <BudgetSimulator />}
 
         <section className="projects section" id="proyectos">
           <div className="container">
