@@ -1,0 +1,113 @@
+name: FRACXA - Cloudflare production
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/agent/initial-mvp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build approved commercial configuration
+        env:
+          FRACXA_PAGES_REQUIRED: 'true'
+          FRACXA_PAGES_CAPTURE: 'true'
+          FRACXA_PAGES_NOTICE: ${{ secrets.FRACXA_PAGES_NOTICE }}
+          FRACXA_PAGES_FORM: ${{ secrets.FRACXA_PAGES_FORM }}
+        run: |
+          npm run check
+          cp deploy/cloudflare/production/_headers deploy/cloudflare/production/404.html dist/
+          printf '{"commit":"%s","environment":"production"}\n' "$GITHUB_SHA" > dist/version.json
+          if grep -qi 'noindex' dist/index.html; then
+            echo 'Unexpected noindex on production homepage.'
+            exit 1
+          fi
+          grep -Fq -- "$FRACXA_PAGES_FORM" dist/assets/*.js
+          grep -Fq 'https://wa.me/message/' dist/assets/*.js
+          grep -Fq 'Versión ' dist/assets/*.js
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > manifest.sha256
+          echo "Revision: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "Files: $(wc -l < manifest.sha256)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Manifest SHA-256: $(sha256sum manifest.sha256 | cut -d ' ' -f 1)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fracxa-production
+          path: |
+            dist
+            manifest.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/agent/initial-mvp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: cloudflare-production
+      url: https://www.fracxa.com/
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: fracxa-production
+          path: release
+      - name: Verify immutable artifact
+        run: |
+          cd release/dist
+          sha256sum --check ../manifest.sha256
+          node -e 'const v=require("./version.json");if(v.commit!==process.env.GITHUB_SHA || v.environment!=="production")process.exit(1)'
+      - name: Install Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/fracxa-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+      - name: Publish approved production artifact
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          "$RUNNER_TEMP/fracxa-wrangler/node_modules/.bin/wrangler" pages deploy release/dist --project-name=fracxa-www --branch=main --commit-hash="$GITHUB_SHA"
+      - name: Verify published revision and files
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, urllib.request, urllib.error
+          base = "https://www.fracxa.com"
+          root = pathlib.Path("release/dist")
+          version = json.loads((root / "version.json").read_text())
+          assert version == {"commit": os.environ["GITHUB_SHA"], "environment": "production"}
+          files = [p for p in root.rglob("*") if p.is_file() and p.name not in {"_headers", "404.html"}]
+          for path in files:
+              relative = path.relative_to(root).as_posix()
+              url = base + ("/" if relative == "index.html" else "/" + relative)
+              req = urllib.request.Request(url + "?commit=" + version["commit"], headers={"Accept-Encoding": "identity"})
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  assert response.status == 200
+                  assert hashlib.sha256(response.read()).digest() == hashlib.sha256(path.read_bytes()).digest(), relative
+                  if relative == "index.html":
+                      assert "noindex" not in response.headers.get("X-Robots-Tag", "").lower()
+                      assert "max-age=2592000" in response.headers.get("Strict-Transport-Security", "")
+                      assert response.headers.get("X-Content-Type-Options", "").lower() == "nosniff"
+          try:
+              urllib.request.urlopen(base + "/__fracxa_missing_" + version["commit"], timeout=20)
+              raise AssertionError("Expected HTTP 404")
+          except urllib.error.HTTPError as error:
+              assert error.code == 404
+          print(f"PASS {len(files)} published files, HTTPS headers and 404")
+          PY
