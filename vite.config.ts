@@ -21,6 +21,7 @@ export default defineConfig(({ command, mode }) => {
   }
   return {
     base: './',
+    build: staging ? { rolldownOptions: { input: { main: 'index.html', budget: 'presupuestos/index.html' } } } : undefined,
     plugins: [
       react(),
       {
