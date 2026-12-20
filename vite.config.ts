@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig(({ command, mode }) => {
+  const staging = command === 'build' && mode === 'staging'
   const candidate = command === 'serve' && mode === 'candidate'
   const preview = candidate ? loadEnv(mode, '.', 'FRACXA_PREVIEW_') : {}
   const pages = command === 'build' && mode === 'production'
@@ -20,8 +21,19 @@ export default defineConfig(({ command, mode }) => {
   }
   return {
     base: './',
-    plugins: [react()],
+    plugins: [
+      react(),
+      {
+        name: 'fracxa-staging-html',
+        transformIndexHtml(html) {
+          if (!staging) return html
+          return html.replace('</head>', '  <meta name="robots" content="noindex, nofollow, noarchive" />\n  </head>')
+            .replace('<title>FRACXA Ingeniería Civil</title>', '<title>FRACXA Ingeniería Civil · Prueba</title>')
+        },
+      },
+    ],
     define: {
+      __STAGING__: JSON.stringify(staging),
       __NOTICE_TEXT__: JSON.stringify(notice),
       __RESPONDENT_URL__: JSON.stringify(url),
       __CAPTURE_ENABLED__: JSON.stringify(enabled),

@@ -4,11 +4,11 @@ export const siteConfig = {
   contact: {
     captureEnabled: __CAPTURE_ENABLED__,
     respondentUrl: __RESPONDENT_URL__,
-    whatsAppUrl: 'https://wa.me/message/UB4WGRNQTHHYK1',
+    whatsAppUrl: __STAGING__ ? '' : 'https://wa.me/message/UB4WGRNQTHHYK1',
     email: '',
     phoneDisplay: '',
     phoneHref: '',
     location: '',
   },
-  statusNote: 'Sitio demostrativo · Proyecto en desarrollo',
+  statusNote: __STAGING__ ? 'Entorno de prueba · Contacto deshabilitado' : 'Sitio demostrativo · Proyecto en desarrollo',
 } as const
