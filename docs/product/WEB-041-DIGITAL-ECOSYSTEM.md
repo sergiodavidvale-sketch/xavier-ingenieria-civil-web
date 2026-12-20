@@ -1,8 +1,10 @@
 # WEB-041 — Ecosistema digital e integración de canales comerciales
 
-**Versión:** 1.4 · 2026-12-18 · **IN_PROGRESS — A DONE; B DONE (identidad básica Facebook, QA visitante/móvil pendiente); C IN_PROGRESS (página principal, dominio e Instagram vinculados; WhatsApp en pausa, QA y revisión de privacidad pendientes); D–E PROPOSED**.
+**CP-WEB-081 — coordinación de notificaciones (20/12/2026):** Apps Script v6 activo con misma URL y permisos, respaldo privado v5; Forms aviso doble Para/CC y confirmación independiente PASS en Gmail del responsable. WhatsApp modificación desplegada, prueba real NOT_RUN pendiente de un contacto nuevo autorizado; confirmación de segundo buzón pendiente. WEB-041-E IN_PROGRESS; WEB-010/019/020 y gates vigentes, sin cambios de infraestructura o portal. [Evidencia](CHECKPOINTS.md#cp-web-081--notificaciones-comerciales-a-dos-destinatarios-2026-12-20).
+
+**Versión:** 1.6 · 2026-12-20 · **IN_PROGRESS — A/B DONE; C IN_PROGRESS (identidad y vínculos CP-WEB-066), D PROPOSED (programación editorial mapeada, diferida CP-WEB-082); E IN_PROGRESS (notificaciones comerciales CP-WEB-081, QA pendiente).**
 **Decisión:** [DEC-WEB-026](../decision-log.md#dec-web-026--ecosistema-digital-e-integración-de-canales-comerciales-2026-12-18) — alcance documental aprobado expresamente por el responsable el 18/12/2026.
-**Checkpoint vigente:** [CP-WEB-066](CHECKPOINTS.md#cp-web-066--configuración-y-vinculación-de-instagram-web-041-c-2026-12-18), [avance consolidado §10](#10-configuración-y-vinculación-de-instagram--cp-web-066-2026-12-18). [CP-WEB-065 §9](#9-vinculación-parcial-de-página-y-dominio--cp-web-065-2026-12-18) conserva el hito anterior. [CP-WEB-064 §8](#8-homologación-básica-de-facebook--cp-web-064-2026-12-18) y [CP-WEB-063 §7](#7-inventario-consolidado--cp-web-063-2026-12-18) conservan evidencia anterior. No integración WhatsApp ni cierre de gates externos.
+**Checkpoint vigente:** [CP-WEB-082](CHECKPOINTS.md#cp-web-082--programación-editorial-mapeada-y-diferida-2026-12-20), propuesta editorial [§11](#11-programación-editorial-y-publicación-automatizada--cp-web-082-2026-12-20); CP-WEB-081 rige notificaciones. Para identidad y vínculos: [CP-WEB-066](CHECKPOINTS.md#cp-web-066--configuración-y-vinculación-de-instagram-web-041-c-2026-12-18), [avance consolidado §10](#10-configuración-y-vinculación-de-instagram--cp-web-066-2026-12-18). [CP-WEB-065 §9](#9-vinculación-parcial-de-página-y-dominio--cp-web-065-2026-12-18) conserva el hito anterior. [CP-WEB-064 §8](#8-homologación-básica-de-facebook--cp-web-064-2026-12-18) y [CP-WEB-063 §7](#7-inventario-consolidado--cp-web-063-2026-12-18) conservan evidencia anterior. No integración WhatsApp ni cierre de gates externos.
 
 ## 1. Propósito y límite
 
@@ -41,10 +43,10 @@ Que se vea una página en Business Suite no acredita control pleno del portafoli
 | WEB-041-A | Inventario de activos, portafolio, titularidad, administración y relaciones (solo lectura) | Matriz de activos y vínculos, evidencia fechada y sanitizada, titularidad/permisos confirmados o marcados PENDING, riesgos y siguiente acción acotada; no exigir cambios para cerrar lectura | DONE — CP-WEB-063, hallazgos abiertos en §7 |
 | WEB-041-B | Homologar identidad, datos comerciales, perfil, foto y portada; preparar recursos y textos | Brief y logo WEB-003/004/040, datos publicables verificados y derivados aprobados; configuración de Facebook solo con autorización; cualquier cambio WhatsApp/WABA sujeto a pausa y gate vigente | DONE — CP-WEB-064, configuración básica y aceptación de recursos; reservas §8, no QA visitante/móvil |
 | WEB-041-C | Verificar y, si procede, vincular activos y validar rutas de contacto | A y B revisadas; documentación oficial vigente, permisos, riesgos, costo, recuperación y autorización específica; evidencia antes/después sin afectar canal nativo. Decisión separada para Instagram. Vínculos WABA/roles/proveedores no se ejecutan durante la pausa | IN_PROGRESS — CP-WEB-066; C01–C04 configuración/vínculos básicos confirmados; C05 WhatsApp BLOCKED, QA y privacidad pendientes |
-| WEB-041-D | Calendario y borradores editoriales; utilizar planificador nativo si procede | Contenidos y derechos aprobados conforme a CONTENT_REGISTER, responsables y frecuencia acordados, aprobación de programación/publicación y revisión de resultado. Preparación sin publicar puede avanzar en paralelo | PROPOSED |
-| WEB-041-E | Coordinar entradas comerciales y atención humana con rutas existentes | Compatibilidad WEB-010/012/013 y alcance autorizado; cualquier automatización deriva a WEB-019/020/021 y solo progresa tras G1/G2/G3 | PROPOSED |
+| WEB-041-D | Calendario y borradores editoriales; utilizar planificador nativo si procede | Contenidos y derechos aprobados conforme a CONTENT_REGISTER, responsables y frecuencia acordados, aprobación de programación/publicación y revisión de resultado. Preparación sin publicar puede avanzar en paralelo | PROPOSED — propuesta mapeada y diferida (CP-WEB-082 §11) |
+| WEB-041-E | Coordinar entradas comerciales y atención humana con rutas existentes | Compatibilidad WEB-010/012/013 y alcance autorizado; cualquier automatización deriva a WEB-019/020/021 y solo progresa tras G1/G2/G3 | IN_PROGRESS (CP-WEB-081; QA WhatsApp y segundo buzón pendientes) |
 
-No sustituir gates de WEB-009 ni alterar el orden de DEC-WEB-012 para segundo dispositivo. A está cerrada como inventario de lectura, no como solución de hallazgos pendientes; B está cerrada para homologación básica Facebook aceptada, sin acreditar QA visitante/móvil ni homologación de WhatsApp. C IN_PROGRESS para vínculos acotados ya ejecutados por el responsable, D–E PROPOSED; sus demás actividades solo avanzan por autorizaciones específicas. Si falta acceso o aparece una acción crítica, parar en lectura y solicitar al responsable decisión.
+No sustituir gates de WEB-009 ni alterar el orden de DEC-WEB-012 para segundo dispositivo. A está cerrada como inventario de lectura, no como solución de hallazgos pendientes; B está cerrada para homologación básica Facebook aceptada, sin acreditar QA visitante/móvil ni homologación de WhatsApp. C IN_PROGRESS para vínculos acotados ya ejecutados por el responsable, D PROPOSED/diferida CP-WEB-082 y E IN_PROGRESS CP-WEB-081; sus demás actividades solo avanzan por autorizaciones específicas. Si falta acceso o aparece una acción crítica, parar en lectura y solicitar al responsable decisión.
 
 ### Matriz mínima para WEB-041-A
 
@@ -59,6 +61,8 @@ Una fila por activo existente: tipo y nombre publicable, plataforma, portafolio/
 - Separar preparación editorial, publicación, vinculación, pruebas, implementación y aceptación. Aprobación documental no autoriza anuncios, gasto, nueva recolección ni cambios críticos.
 
 ## 6. Reanudación
+
+**Actualización CP-WEB-082:** la siguiente intervención editorial se retoma desde [§11](#11-programación-editorial-y-publicación-automatizada--cp-web-082-2026-12-20) solo por instrucción del responsable. Incorporación de Francisco Xavier en espera; A/B cerrados, sin nueva auditoría ni homologación. CP-WEB-081 prevalece para E. Las referencias históricas siguientes conservan sus reservas sin reabrir actividades superadas.
 
 1. Consultar este plan, [BACKLOG](BACKLOG.md), [CHECKPOINTS](CHECKPOINTS.md) y la [decisión](../decision-log.md#dec-web-026--ecosistema-digital-e-integración-de-canales-comerciales-2026-12-18).
 2. Recuperar inventario cerrado CP-WEB-063 (§7) y homologación Facebook CP-WEB-064 (§8); no repetir consultas, regenerar recursos aprobados ni buscar el activo unknown por ensayo y error. Conservar pendiente QA visitante/móvil, correo corporativo y datos no validados. No interpretar el teléfono de contacto como vinculación de WhatsApp.
@@ -219,3 +223,42 @@ Evidencias agrupadas C-E08–C-E19, 18/12, en conversación/archivos compartidos
 
 
 **Seguimiento transversal — CP-WEB-067 (19/12/2026):** [WEB-019 v3.0 §33](WEB-019-WHATSAPP-CAPTURE-MVP.md#33-recuperación-operativa-de-mensajería--cp-web-067-2026-12-19) confirma entrada y respuesta Inbox empresarial en prueba controlada. No acredita vínculo directo WhatsApp/Facebook/Instagram ni autorización de automatización, C05 sigue BLOCKED; G1 NO-GO, WA-INC-004/005 OPEN, revisión financiera pendiente. No ampliar eventos, permisos ni datos de marketing.
+
+## 11. Programación editorial y publicación automatizada — CP-WEB-082 (2026-12-20)
+
+**Estado:** WEB-041-D PROPOSED, propuesta documentada a solicitud del responsable y temporalmente diferida hasta nueva instrucción. No es una aprobación de implementación, permisos, publicación ni gasto. La incorporación de Francisco Xavier a la administración queda en espera por decisión expresa; no modificar sus accesos. A/B DONE; C/E IN_PROGRESS con sus reservas. Se reutilizan las evidencias CP-WEB-063–066, sin repetir inventario ni identidad. El responsable confirma identidad y vinculación de los tres canales; la evidencia específica de vínculo directo WhatsApp/página/Instagram e Inbox Meta no está cerrada en Git (C05); conservar conexiones actuales, no reconfigurar por esta discrepancia. WEB-009 DONE y CP-WEB-071/081 vigentes en sus ámbitos.
+
+### Objetivo y alcance propuesto
+
+Sistema semiautomatizado de contenidos orgánicos promocionales: alimentar ideas, preparar material y texto, aprobar cada pieza y programar su publicación en Facebook e Instagram según calendario recurrente. Estados de WhatsApp mediante material adaptado y publicación manual inicialmente. Se evaluará compatibilidad de cualquier función nativa de distribución sin afectar Kapso. Publicidad pagada, Marketing API, campañas, presupuesto, nuevos conectores y CRM fuera del incremento inicial. No ampliar captación ni cambiar los topes de los pilotos actuales.
+
+### Flujo y calendario
+
+1. Banco de ideas: tema, objetivo, recurso autorizado (fotografía, render, ilustración) y canal.
+2. Preparación editorial: texto por canal, identidad original FRACXA, formato visual adecuado; asistencia de IA opcional y posterior si aporta valor.
+3. Revisión humana: comprobar contenido, derechos de uso, recorte, veracidad y CTA; aprobar explícitamente antes de programar. Imágenes conceptuales no se atribuyen a obras reales (CONTENT_REGISTER).
+4. Programación recurrente: propuesta configurable en America/Monterrey, lunes 09:00 (servicios), miércoles 09:00 (conocimiento técnico), viernes 09:00 (portafolio/procesos); 12–14 piezas originales por mes aproximadamente. Los horarios son ejemplos, no agenda activada.
+5. Publicación por canal y registro de resultado. Mantener trazabilidad por pieza y canal para evitar duplicados; identificar error, conservar referencia remota y evitar reenvíos ciegos. Piezas no aprobadas o sin material válido quedan pendientes.
+
+### Alternativas y arquitectura candidata
+
+- **Meta Business Suite primero:** planificador, borradores y programación de Facebook/Instagram. Adecuado para lotes revisados manualmente; no se acredita que permita alimentar ideas y ejecutar automáticamente una cola recurrente de publicaciones nuevas. Comparar con el flujo API antes de implementar.
+- **API propia candidata:** Google Sheets privado e independiente del registro comercial como banco/calendario; Apps Script editorial independiente del Apps Script comercial v6 como programador; Pages API e Instagram Content Publishing para publicar; recursos gráficos autorizados accesibles durante la publicación (ver requisitos de cada API); repositorio actual para código/documentación sanitizada. Sin panel web adicional inicialmente, sin introducir servicios innecesarios. Evaluar trigger y precisión horaria, cuotas, costos, autenticación, vigencia de tokens, permisos mínimos, revisión de app si aplica y almacenamiento de medios al reanudar. La programación automática implica ejecutar llamadas en el momento previsto o usar programación nativa donde sea compatible; no presumir integración directa con el planificador de Meta ni visibilidad de todo contenido API en él.
+- **IA opcional:** incorporar generación de textos a partir de ideas solo tras aprobar flujo, proveedor, costos y revisión humana. Por ahora puede prepararse manualmente. No enviar datos de prospectos ni materiales privados sin autorización.
+- **WhatsApp:** Meta documenta la opción de compartir estados hacia Facebook/Instagram desde el Centro de cuentas; no acredita programación automatizada de estados de WhatsApp desde nuestra API ni disponibilidad en la cuenta FRACXA. Mantener publicación manual de estados, sin tocar WABA/Kapso ni reactivar respuestas nativas que dupliquen el chatbot.
+
+Modelo mínimo de cola (campos propuestos): ID editorial, fecha/hora local y zona, idea, categoría, recurso visual y derechos/contexto, texto FB/IG, canales, aprobación, estado e ID/resultado por canal. Estados sugeridos: idea, borrador, aprobado, programado, publicado, error. Mantener material y datos sensibles en custodia privada; secretos fuera de la hoja y de Git.
+
+### Etapas de reanudación y aceptación
+
+1. Validar documentación actual, funciones nativas y aplicación/activos disponibles en lectura; identificar permisos, costes y restricciones por canal. Elegir alcance y obtener autorización antes de crear app, credenciales o activar permisos.
+2. Preparar calendario y flujo de aprobación, con datos ficticios, sin publicar.
+3. Diseñar acceso seguro y prueba aislada por canal; comprobar permisos, formato/medios y publicación controlada exclusivamente con autorización.
+4. Implementar programador de piezas aprobadas; validar saltar borradores, coincidencia fecha/zona, registro de resultado separado por red, manejo de fallos sin duplicar, pausa y recuperación. Aprobar piloto antes de activar.
+5. Evaluar asistencia IA y formatos adicionales solo cuando el flujo editorial básico se acepte.
+
+Cierre D: calendario editable, contenidos y derechos aprobados, controles por canal validados, control de pausa/errores y aceptación explícita de operación/publicación. No exige resolver la incorporación de Xavier ni repetir auditoría/identidad. En CP-WEB-082 se ha mapeado la idea, no hay hoja, app, token, trigger, código, publicación, programación ni gasto creado; todas las validaciones funcionales NOT_RUN.
+
+Fuentes oficiales consultadas el 20/12/2026 (revalidar al retomar): [Meta Business Suite — planificador](https://es-la.facebook.com/business/learn/lessons/introduction-meta-business-suite), [Pages API — Posts](https://developers.facebook.com/docs/pages-api/posts/), [Instagram Content Publishing](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/content-publishing), [WhatsApp y Centro de cuentas](https://about.fb.com/news/2025/01/whatsapp-joins-accounts-center/). La verificación empresarial de Meta sigue diferida; no se presume disponibilidad de permisos API.
+
+**Punto de recuperación:** leer este apartado cuando el responsable solicite reanudar la programación editorial. CP-WEB-081 conserva exclusivamente las validaciones pendientes de correo WhatsApp Para/CC desde contacto nuevo autorizado y confirmación del segundo buzón. No repetir Forms ni pruebas PASS; conservar PR #67 borrador y gates WEB-010/012/013/019/020/021. Sin cambio a portal, DNS, infraestructura, Apps Script v6 comercial, Meta o Kapso.
