@@ -267,7 +267,7 @@ function App() {
           <div className="hero__veil" />
           <div className="technical-grid" />
           <div className="container hero__content">
-            <p className="eyebrow">FRACXA / Ingeniería civil</p>
+            <p className="eyebrow">{__STAGING__ ? 'FRACXA / Sitio de prueba' : 'FRACXA / Ingeniería civil'}</p>
             <h1>Del terreno<br />a la <em>construcción.</em></h1>
             <p className="hero__descriptor">Soluciones integrales de ingeniería civil. Proyectos, supervisión y construcción con precisión técnica.</p>
             <div className="hero__actions">
@@ -421,7 +421,7 @@ function App() {
             <div className="contact__status">
               <span aria-hidden="true" />
               <p>Describe el alcance, la ubicación y los servicios de ingeniería civil que necesitas.</p>
-              {siteConfig.contact.captureEnabled && siteConfig.contact.respondentUrl ? (
+              {!__STAGING__ && siteConfig.contact.captureEnabled && siteConfig.contact.respondentUrl ? (
                 <a className="button button--primary" href={siteConfig.contact.respondentUrl} target="_blank" rel="noopener noreferrer">Cuéntanos sobre tu proyecto<span className="sr-only"> (abre en otra pestaña)</span></a>
               ) : (
                 <>
@@ -429,6 +429,12 @@ function App() {
                   <small>La recepción de solicitudes aún no está disponible.</small>
                 </>
               )}
+              {__STAGING__ ? (
+                <div>
+                  <button type="button" className="button button--whatsapp" disabled>Contactar por WhatsApp</button>
+                  <small>Entorno de prueba · Contacto deshabilitado</small>
+                </div>
+              ) : (
               <div>
                 <a className="button button--whatsapp" href={siteConfig.contact.whatsAppUrl} target="_blank" rel="noopener noreferrer" aria-describedby="whatsapp-atencion">
                   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -438,13 +444,16 @@ function App() {
                 </a>
                 <small id="whatsapp-atencion">Habla con nuestro equipo en WhatsApp Business.</small>
               </div>
+              )}
               <a className="privacy-link" href="#aviso-de-privacidad" onClick={openNotice}>Consultar el aviso de privacidad</a>
             </div>
           </div>
         </section>
         <details ref={noticeRef} className="container privacy-notice">
           <summary id="aviso-de-privacidad"><h2>Aviso de privacidad integral</h2></summary>
-          {__NOTICE_TEXT__ ? (
+          {__STAGING__ ? (
+            <p>Ejemplo de prueba. Esta copia tiene desactivados el formulario y WhatsApp. Consulta el aviso vigente en el portal oficial de FRACXA.</p>
+          ) : __NOTICE_TEXT__ ? (
             <>
               {!__NOTICE_TEXT__.startsWith('Versión ') && <p>Versión 1.0 · Aprobada por el responsable</p>}
               {__NOTICE_TEXT__.split(/\n\s*\n/).map((block) => block.startsWith('## ')
