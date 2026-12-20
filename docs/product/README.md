@@ -1,5 +1,7 @@
 # Product workspace — evolución de la demo XAVA al producto FRACXA
 
+**CP-WEB-089 — auditoría del panel y alimentación de APU (20/12/2026):** [WEB-042 v1.6](WEB-042-BUDGET-SIMULATOR.md), C IN_PROGRESS. V01 aceptada como prueba de concepto; auditoría código/catálogo privado orienta V02 a ficha APU trazable, importación controlada y edición/publicación diferenciadas. D–F PROPOSED; no se modifica panel, datos, infraestructura ni producción.
+
 **CP-WEB-088 — panel administrativo V01 (20/12/2026):** [WEB-042 v1.5](WEB-042-BUDGET-SIMULATOR.md), B DONE y C IN_PROGRESS. Arquitectura híbrida aprobada conceptualmente: Cloudflare para presupuestos; Google Sheets conserva captación/comercial. [Prototipo administrativo de ensayo](https://prueba.fracxa.com/administracion/) con catálogo, reglas y configurador ficticios en memoria, no privado autenticado. [Actions 50681661720](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/actions/runs/50681661720) SUCCESS; QA escritorio y tests PASS. PR #93 borrador, D–F PROPOSED; sin infraestructura nueva, datos reales ni producción.
 
 **CP-WEB-087 — V03 aceptada / reglas del simulador (20/12/2026):** [WEB-042 v1.4](WEB-042-BUDGET-SIMULATOR.md), B DONE por aceptación expresa del responsable en PC y móvil; C READY para homologar opciones cerradas con catálogo privado y validar reglas por servicio. D–F PROPOSED; propuesta de arquitectura mínima pendiente de decisión/preflight. PR #88 permanece borrador, sin datos reales, backend, captación ni producción.
