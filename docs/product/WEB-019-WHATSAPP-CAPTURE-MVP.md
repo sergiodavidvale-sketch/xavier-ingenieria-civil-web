@@ -1,5 +1,7 @@
 # FRACXA — WhatsApp Contact & Lead Capture MVP
 
+**CP-WEB-081 — coordinación de notificaciones (20/12/2026):** Apps Script v6 activo con misma URL y permisos, respaldo privado v5; Forms aviso doble Para/CC y confirmación independiente PASS en Gmail del responsable. WhatsApp modificación desplegada, prueba real NOT_RUN pendiente de un contacto nuevo autorizado; confirmación de segundo buzón pendiente. WEB-041-E IN_PROGRESS; WEB-010/019/020 y gates vigentes, sin cambios de infraestructura o portal. [Checkpoint](CHECKPOINTS.md#cp-web-081--notificaciones-comerciales-a-dos-destinatarios-2026-12-20).
+
 **Versión del plan:** 3.4 | 2026-12-19 | **CP-WEB-071 — operación LIVE acotada confirmada**
 **Objetivo de producto:** FRACXA Preview v0.4 automatizada (no publicada); CTA nativo independiente publicado.
 **Baseline:** publicación actual 37f40d8, Actions 49132551427 SUCCESS; histórico Forms 328ad50 / CP-WEB-014.
