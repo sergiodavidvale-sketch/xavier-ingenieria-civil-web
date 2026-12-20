@@ -147,10 +147,7 @@ function waAdvance_(z,event,contact,c,save){
   const menu=()=>({type:'buttons',body:'¡Bienvenido a FRACXA Ingeniería Civil! 👋\nSoy el asistente automatizado de recepción.\n\n¿Cómo podemos ayudarte?',options:WA_REASONS});
   const projects=()=>({type:'list',body:'¿Qué tipo de proyecto tienes en mente?',options:WA_OPTIONS});
   if(s.state==='HUMAN_ACTIVE')return null;
-  // Do not interrupt an existing human chat. New conversations or explicit cotizacion can start intake.
-  if(c.mode==='LIVE'&&s.state==='NEW'&&!event.newConversation&&reason?.id!=='motivo_cotizacion'&&text!=='cotizacion'){
-    s.state='HUMAN_ACTIVE';return null;
-  }
+  // WA_Control is authoritative: a NEW session starts intake independently of Kapso's conversation flag.
   // Direct human requests go to the Inbox, without creating a commercial record.
   if(c.mode==='LIVE'&&s.state==='NEW'&&(human||event.type==='unsupported')){
     s.state='HUMAN_ACTIVE';return waText_('Nuestro equipo continuará personalmente contigo por este chat.');
@@ -159,8 +156,7 @@ function waAdvance_(z,event,contact,c,save){
   if(event.type==='unsupported'){return waFinish_(z,s.reason||'asesor','Mensaje requiere atención humana.',contact,c,save);}
   if(s.state==='NEW'){
     s.state='ASK_REASON';s.invalid=0;
-    // Allow explicit first-message intent; privacy link is reserved for the closing response per owner request.
-    if(reason?.id==='motivo_cotizacion'||text==='cotizacion'){s.reason='cotizacion';s.state='ASK_PROJECT';return projects();}
+    // Always show the initial menu for ordinary first contacts; privacy link remains at closing.
     return menu();
   }
   if(s.state==='ASK_REASON'){
