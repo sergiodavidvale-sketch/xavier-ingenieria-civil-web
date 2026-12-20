@@ -1,11 +1,11 @@
 # WEB-009 — Dominio corporativo e infraestructura web
 
-**Plan maestro:** v1.23 | 2026-12-19 | CP-WEB-074 | DEC-WEB-021 / DEC-WEB-022 / DEC-WEB-023 / DEC-WEB-024 / DEC-WEB-025
-**Estado:** IN_PROGRESS — A DONE; B REVIEW; C REVIEW — delegación/Active y DNSSEC PASS en muestra; D DONE; E REVIEW — acceso móvil directo a www FAIL, workers.dev PASS en teléfono y Pages sin carga móvil. QA final pendiente; F IN_PROGRESS www conectado, HTTPS/301 PASS en rutas probadas, aceptación formal pendiente; G PROPOSED. Publicación intermedia operativa, dominio Meta verificado DOM-E84; verificación jurídica diferida. No Production v1.0. DEC-WEB-024/025 vigentes.
-**Rama canónica:** agent/initial-mvp. **Baseline del cierre documental:** 10f0267e7d287c351409b54ebde2df431a91356a (ver HEAD vigente). Último despliegue GitHub Pages acreditado: 4c4bf2a, Actions 49428986501, CP-WEB-042; candidato Cloudflare activo 9024b707, CP-WEB-058.
-**Fuentes de control:** [workflow](WORKFLOW.md), [backlog](BACKLOG.md), [checkpoint vigente](CHECKPOINTS.md#cp-web-074--pausa-y-acceso-móvil-2026-12-19), [DEC-WEB-021](../decision-log.md#dec-web-021--dominio-corporativo-y-organización-web-009-2026-12-15), [DEC-WEB-022](../decision-log.md#dec-web-022--infraestructura-estática-y-publicación-controlada-con-codex-2026-12-15), [DEC-WEB-023](../decision-log.md#dec-web-023--preview-pública-de-ensayo-sin-captación-2026-12-15).
+**Plan maestro:** v1.24 | 2026-12-19 | CP-WEB-075 | DEC-WEB-021 a DEC-WEB-025 y DEC-WEB-027
+**Estado:** IN_PROGRESS. A y D DONE. B, C y E REVIEW. F IN_PROGRESS con publicación intermedia en Cloudflare Pages y acceso móvil PASS en Telcel 5G y AT&T. G PROPOSED. Aceptación formal pendiente. Dominio Meta verificado, verificación jurídica diferida.
+**Rama canónica:** `agent/initial-mvp`. Base documental `edf57a25d5c3bbd002e91999846994dd0a9b3e38`. Sitio oficial en `fracxa-www` por carga directa, contenido de CP-WEB-042. Worker `fracxa-production` de CP-WEB-058 conservado como respaldo. GitHub Pages conserva su flujo independiente.
+**Fuentes de control:** [workflow](WORKFLOW.md), [backlog](BACKLOG.md), [checkpoint vigente](CHECKPOINTS.md#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19), [DEC-WEB-021](../decision-log.md#dec-web-021--dominio-corporativo-y-organización-web-009-2026-12-15), [DEC-WEB-022](../decision-log.md#dec-web-022--infraestructura-estática-y-publicación-controlada-con-codex-2026-12-15), [DEC-WEB-023](../decision-log.md#dec-web-023--preview-pública-de-ensayo-sin-captación-2026-12-15) y [DEC-WEB-027](../decision-log.md#dec-web-027--publicación-de-www-en-cloudflare-pages-2026-12-19).
 
-**Reanudar:** [CP-WEB-074 — pausa y acceso móvil](#cp-web-074--pausa-y-acceso-móvil-2026-12-19). CP-WEB-073 conserva la validación DNSSEC y el diagnóstico TCP. CP-WEB-072 conserva antecedentes de la incidencia; CP-WEB-060 conserva QA y transporte; CP-WEB-061 acredita verificación ante Meta. Instrucciones anteriores históricas cuando difieran del punto vigente. DEC-WEB-025 conserva selección integrada de infraestructura.
+**Reanudar en [CP-WEB-075 — Cloudflare Pages con DNS Only](#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19).** Esta sección prevalece sobre las instrucciones de alojamiento y retorno anteriores. Conservar `www` en Pages y mantener la raíz con proxy. CP-WEB-072 a 074 documentan el incidente inicial. La referencia a Pages en CP-WEB-074 era GitHub Pages.
 
 ## 01. Contexto y alcance
 
@@ -49,6 +49,8 @@ Definir responsable de registro y renovación, contacto de recuperación, segund
 **Actualización CP-WEB-049:** consulta ICANN/RDAP aportada por responsable confirma clientTransferProhibited, NS concordantes, fechas y privacidad. Soporte humano confirmó contacto verificado y ninguna acción adicional. El responsable confirma expresamente custodia privada del recibo original, responsabilidad administrativa/renovación/accesos y acceso privado al respaldo de recuperación. Controles administrativos acordados A DONE; no se inspeccionó el almacén ni se ensayó inicio de sesión o recuperación completa. No se ha designado segundo responsable; revisar continuidad y recuperación operativa antes de cambios críticos y en G, sin presumir titularidad de sociedad. No se cambió configuración.
 
 ## 04. AS-IS — infraestructura vigente
+
+La [tabla de CP-WEB-075](#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19) describe los destinos vigentes. El inventario siguiente y la arquitectura de la sección 05 corresponden a la planificación inicial.
 
 - Lenovo + Codex: desarrollo local, no dependencia de disponibilidad para el portal publicado.
 - GitHub público: React/TypeScript/Vite/CSS, rama agent/initial-mvp, workflow .github/workflows/deploy.yml, dist estático. Base Vite relativa (./).
@@ -132,18 +134,18 @@ Tras hostname definitivo aprobado: canonical, title/description, Open Graph, fav
 | Paquete | Estado al corte | Entregable y gate |
 |---|---|---|
 | WEB-009-A Adquisición/gobernanza | DONE — controles administrativos acordados CP-WEB-049 | Compra, NS/DS, RDAP, privacidad, bloqueo, contacto verificado por soporte, 2FA, custodia recibo y acceso al respaldo declarados, responsable administrativo confirmado; continuidad secundaria y recuperación operativa no ensayadas |
-| WEB-009-B Evaluación | REVIEW — controles técnicos y custodia PASS | CP-WEB-054/056/057/058 custodia remota/persistente, ensayo y destino productivo verificados según Codex; cierre de acceso temporal confirmado DOM-E65; revisión de condiciones aplicables pendiente |
-| WEB-009-C DNS | REVIEW — delegación/Active y DNSSEC PASS en muestra | CP-WEB-074: ventana mínima cumplida, DS nuevo publicado y AD Google DNS; conservar firma y DS; aceptación global no inferida |
-| WEB-009-D Hosting/preview | DONE — alcance de ensayo sin captación | Versión de ensayo activa 100%, QA remoto, HTTPS, integridad, noindex, 404, CTA inertes y retorno/restauración PASS reportados CP-WEB-056; aceptación visual confirmada DOM-E49; preservar Pages |
-| WEB-009-E Validación | REVIEW — QA remoto CP-WEB-058 y transporte DOM-E79 PASS | CP-WEB-074: acceso directo con datos móviles a www FAIL; workers.dev PASS reportado, Pages sin carga móvil. Timeout TCP en www; QA funcional/externo, HTML/robots y aceptación final pendientes; sin envíos reales |
-| WEB-009-F Activación | IN_PROGRESS — web intermedia operativa | Custom Domain www, TLS y 301 PASS en rutas probadas; acceso móvil directo sin resolver CP-WEB-074, excepción DEC-WEB-024, condiciones B/E y aceptación formal pendientes; no Production v1.0 |
+| WEB-009-B Evaluación | REVIEW | Cloudflare Pages elegido para www en DEC-WEB-027. Condiciones aplicables pendientes de cierre. |
+| WEB-009-C DNS | REVIEW | NS y DNSSEC sin cambios desde CP-WEB-073. CNAME de www en DNS Only, raíz con proxy. |
+| WEB-009-D Hosting/preview | DONE | Ensayo sin captación acreditado en CP-WEB-056 y prueba de Pages en CP-WEB-075. Separar ensayo y publicación. |
+| WEB-009-E Validación | REVIEW | CP-WEB-075. HTTPS, contenido, 404 y 301 PASS. Acceso móvil confirmado en Telcel 5G y AT&T. QA final pendiente. |
+| WEB-009-F Activación | IN_PROGRESS | www activo en Cloudflare Pages. Worker conservado para retorno manual. Aceptación formal pendiente dentro de DEC-WEB-024/027. |
 | WEB-009-G Operación | PROPOSED | Renovación, responsables, controles y manual de recuperación; handoff WEB-016, decisiones de correo pendientes |
 
-Orden operativo propuesto al corte: A (controles acordados cerrados) + B (completar preflight) → D (preview aislada con build equivalente) + E (QA previo en preview) → C (preparar zona, comprobar DNSSEC/DS, aprobar y ejecutar delegación si procede) → F (asociación del dominio, TLS, QA final y autorización de publicación) → G (operación y entrega SEO). La selección B está aprobada y el diagnóstico técnico de Codex es favorable condicionado; completar pendientes específicos de cuenta B, sin autorizar ejecución; C puede planearse en paralelo sin cambios efectivos; E se completa también tras vincular el dominio. Si el proveedor exige otra secuencia técnica, documentarla y obtener autorización antes de ejecutarla; no cortar servicio por seguir el orden literal. P3 no se cierra automáticamente. WEB-009 DONE únicamente tras evidencia de sus criterios originales (incluido correo/datos comerciales o aplazamiento explícito), no por haber comprado dominio. Si se autoriza publicación intermedia, mantener etiqueta Preview/alcance vigente y gates de Production v1.0.
+Se mantiene el alcance intermedio acordado en DEC-WEB-024. El cierre de WEB-009 depende de sus criterios originales, incluidos correo y datos comerciales o su aplazamiento explícito. La migración no cierra P3.
 
 ### Continuidad operativa y mínima intervención (actualización CP-WEB-056, 2026-12-16)
 
-- Fuente rectora vigente: WEB-009 v1.23, CP-WEB-074 (CP-WEB-060 para QA y transporte) y DEC-WEB-024; CP-WEB-058 acredita candidato productivo y CP-WEB-059 delegación. Los handoffs de preparación, compilación y custodia son históricos para esas etapas; no reejecutarlos por defecto. Artefacto aceptado y custodia remota comprobada según informe Codex; GitHub privado confirmado. Copia local persistente acreditada DOM-E58; mantener original y no repetir respaldo salvo necesidad real.
+- Fuente vigente para publicación y retorno en [CP-WEB-075](#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19). Las instrucciones de preparación de Workers que siguen se conservan como antecedentes.
 - Creación neutra CP-WEB-055 y acceso Editor CP-WEB-056 acreditados. No repetirlos. Token Admin revocado; token Editor temporal eliminado según responsable (DOM-E50); no ampliar permisos, no usar credenciales del laboratorio.
 - B/D: ensayo desplegado y recuperación verificada según Codex CP-WEB-056; versión de ensayo restaurada por ID al 100% del tráfico. D DONE para el ensayo sin captación tras aceptación visual. B custodia local y remota acreditadas; cierre Editor preview confirmado por responsable; cierre Editor productivo pendiente.
 - Ensayo remoto realizado CP-WEB-056; no repetirlo salvo cambio o fallo relevante. Para migración intermedia, candidato distinto, aviso v1.1 y canales aprobados, WEB-008 DONE o excepción expresa, gates y autorización DNS/hostname/publicación. Snapshot DNS/DS y reversión antes de cambios DNS; no ensayar recuperación sobre producción sin permiso.
@@ -175,6 +177,8 @@ Fuentes verificadas 16/12/2026: [Cloudflare DNSSEC, migración y rollback](https
 
 ## 13. Rollback y criterios de parada
 
+Para el retorno desde Pages consultar [CP-WEB-075](#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19).
+
 Antes de cualquier cambio: exportar/snapshot DNS y configuración autorizada, versión de código y build anterior recuperables, identificar responsable y tiempo esperado de recuperación, verificar mecanismo de reversión oficial. Si falla resolución, TLS, aviso, contacto, integridad de contenido, build o acceso: detener activación, no hacer cambios financieros o de activos por ensayo/error, restaurar configuración previa según procedimiento aprobado y mantener URL GitHub Pages. Propagación y cachés impiden garantizar reversión instantánea. No declarar rollback probado hasta ejercicio controlado y evidencia; no ensayar sobre producción sin permiso.
 
 ## 14. Operación y mantenimiento
@@ -201,6 +205,7 @@ Calendario de renovación basado en vencimiento real, aviso previo a responsable
 | 2026-12-15 | CP-WEB-055 | Worker neutro PASS reportado; revocación PASS; Editor y fixture remoto pendientes; plan v1.12 |
 | 2026-12-16 | CP-WEB-056 | Ensayo remoto/Editor/recuperación PASS reportados; aceptación visual y cierre Editor confirmados; plan v1.13 |
 | 2026-12-16 | CP-WEB-057 | Candidato técnico PASS y preflight público DNS PASS; aceptación, custodia y paneles pendientes; plan v1.15 |
+| 2026-12-19 | CP-WEB-075 / DEC-WEB-027 | www en Cloudflare Pages, DNS Only y respaldo manual en Workers. Plan v1.24. |
 
 Registro sanitizado en [references/web-009/](references/web-009/README.md). Recibo final y capturas revisados; no anexar originales ni identificadores privados. Custodia del comprobante original y acceso privado al material de recuperación confirmados por responsable CP-WEB-049, no auditados. Selección B aprobada; preflight técnico favorable, remanentes B pendientes.
 
@@ -517,7 +522,7 @@ Exigir respuestas válidas sin DS anterior; si DS residual, SERVFAIL, discrepanc
 
 ### CP-WEB-073 — DNSSEC validado y diagnóstico móvil (2026-12-19)
 
-**Histórico — WEB-009 v1.22. Ver CP-WEB-074 antes de retomar.** A DONE; B REVIEW; C REVIEW (delegación y DNSSEC PASS en la muestra); D DONE; E REVIEW — acceso móvil directo a www FAIL; F IN_PROGRESS — publicación intermedia operativa por rutas probadas; G PROPOSED. No aceptación final ni Production v1.0. [Checkpoint](CHECKPOINTS.md#cp-web-073--dnssec-validado-y-diagnóstico-móvil-2026-12-19). Complementa CP-WEB-072 y preserva DEC-WEB-024/025.
+**Histórico — WEB-009 v1.22. Ver CP-WEB-075 antes de retomar.** A DONE; B REVIEW; C REVIEW (delegación y DNSSEC PASS en la muestra); D DONE; E REVIEW — acceso móvil directo a www FAIL; F IN_PROGRESS — publicación intermedia operativa por rutas probadas; G PROPOSED. No aceptación final ni Production v1.0. [Checkpoint](CHECKPOINTS.md#cp-web-073--dnssec-validado-y-diagnóstico-móvil-2026-12-19). Complementa CP-WEB-072 y preserva DEC-WEB-024/025.
 
 **DNSSEC — resultado acreditado (19/12/2026, Monterrey).** Ventana NS mínima completada a las 16:17:21 locales; responsable confirma delegación, ausencia DS anterior y resolución satisfactoria. Ante la incidencia móvil aún abierta, responsable decidió proceder como control de seguridad independiente, tras advertencia de que no era remedio ni garantizaba acceso. Habilitó firma en Cloudflare y publicó únicamente el nuevo DS en Spaceship; sin multi-signer ni multi-provider. Salida de terminal aportada: `dig @a.gtld-servers.net fracxa.com DS +norecurse +noall +answer` devuelve DS TTL 86400, etiqueta 2371, algoritmo 13 ECDSA/SHA-256, tipo 2 SHA-256, digest completo publicado `7646A1AFD26B2A0015F8EEE3C988052D2FE575F5D33DA6FF209014BC73FE0CC8`. `dig @8.8.8.8 www.fracxa.com A +dnssec +noall +comments +answer`: NOERROR, flags qr rd ra ad, dos A y RRSIG; PASS criptográfico para ese resolver, no garantía global. C REVIEW hasta aceptación de controles aplicables; no repetir PASS sin nuevo fallo. No desactivar DNSSEC por la incidencia original.
 
@@ -535,7 +540,7 @@ Exigir respuestas válidas sin DS anterior; si DS residual, SERVFAIL, discrepanc
 
 ### CP-WEB-074 — Pausa y acceso móvil (2026-12-19)
 
-**WEB-009 v1.23 · IN_PROGRESS, en pausa por cuota.** El responsable reportó 9 % disponible al cierre, sin especificar ventana. No inferir saldo futuro. A y D DONE, B/C/E REVIEW, F IN_PROGRESS y G PROPOSED. DNSSEC validado en [CP-WEB-073](#cp-web-073--dnssec-validado-y-diagnóstico-móvil-2026-12-19). La incidencia móvil y la aceptación siguen abiertas. [Checkpoint](CHECKPOINTS.md#cp-web-074--pausa-y-acceso-móvil-2026-12-19).
+**Histórico de WEB-009 v1.23. La pausa terminó en CP-WEB-075.** El responsable reportó 9 % disponible al cierre, sin especificar ventana. No inferir saldo futuro. A y D DONE, B/C/E REVIEW, F IN_PROGRESS y G PROPOSED. DNSSEC validado en [CP-WEB-073](#cp-web-073--dnssec-validado-y-diagnóstico-móvil-2026-12-19). La incidencia móvil y la aceptación siguen abiertas. [Checkpoint](CHECKPOINTS.md#cp-web-074--pausa-y-acceso-móvil-2026-12-19).
 
 | Acceso | Resultado observado |
 |---|---|
@@ -546,3 +551,42 @@ Exigir respuestas válidas sin DS anterior; si DS residual, SERVFAIL, discrepanc
 **Interpretación.** La segunda ruta fallida debilita una explicación exclusiva por bloqueo de IP compartidas de Cloudflare. No consta que ambas incidencias tengan la misma causa. En la misma captura otra conexión a un servicio de Google tardó ~22,35 s en completar TLS tras conectar por TCP. Es una observación aislada en una fase distinta a la de www. La revisión de App.tsx, siteConfig.ts, index.html y vite.config.ts no identificó redirección forzada al dominio corporativo. El registro raíz 192.0.2.0 con proxy se usa para la redirección y no interviene al abrir www directamente. Las IP públicas las asigna Cloudflare. Sin evidencia suficiente para atribuir la causa al operador, IP, dispositivo o configuración.
 
 **Al retomar.** No migrar a Pages con la evidencia actual. Mantener dominio, Worker, DNSSEC y enlaces publicados. Si se necesita acceso inmediato, decidir si compartir el [enlace técnico](https://fracxa-production.fracxa.workers.dev/) puntualmente. No se autorizó sustituir la dirección corporativa. Para resolver www, aprovechar las evidencias de CP-WEB-072/073 y este cierre antes de pedir pruebas. Priorizar evidencia que distinga la conexión del teléfono de la del equipo por hotspot. Evitar repetir consultas DNS, cambios de protocolo o ensayos de alojamiento ya realizados. Sin escalamiento ni cambios externos durante este cierre.
+
+### CP-WEB-075 — Cloudflare Pages con DNS Only (2026-12-19)
+
+**Decisión vigente.** El responsable aprobó publicar la versión oficial en Cloudflare Pages, mover únicamente `www` a DNS Only y conservar el Worker como respaldo. Tras la prueba móvil confirmó mantener esta configuración. [DEC-WEB-027](../decision-log.md#dec-web-027--publicación-de-www-en-cloudflare-pages-2026-12-19) actualiza el alojamiento de DEC-WEB-022 y mantiene el alcance comercial de DEC-WEB-024. [Checkpoint](CHECKPOINTS.md#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19). Fecha y horas de Monterrey, UTC−6.
+
+#### Qué sirve cada dirección
+
+| Dirección o recurso | Configuración al cierre | Uso |
+|---|---|---|
+| [www.fracxa.com](https://www.fracxa.com/) | CNAME `www` → `fracxa-www.pages.dev`, DNS Only, TTL Auto. Pages indica Active y SSL enabled. | Portal oficial. Publicar aquí mediante el proyecto `fracxa-www` de Cloudflare Pages. |
+| [fracxa.com](https://fracxa.com/) | A `@` → `192.0.2.0` con proxy. Regla 301 a HTTPS en `www`. | Conservar el proxy de la raíz. La dirección es un marcador para la redirección. |
+| [prueba.fracxa.com](https://prueba.fracxa.com/) | CNAME `prueba` → `fracxa-acceso-01.pages.dev`, DNS Only. | Ensayo P02 sin captación, con aviso de ejemplo y noindex. |
+| Worker `fracxa-production` | Versión de referencia `9024b707` de CP-WEB-058, activa al 100 % antes del corte. Se retiró solo la asociación de `www`. | Respaldo manual conservado. Sin conmutación automática. |
+
+Spaceship sigue como registrador y Cloudflare como DNS autoritativo. NS, DS, DNSSEC, TXT de Meta, WhatsApp/Kapso, Apps Script y formularios no se modificaron. La validación DNSSEC de CP-WEB-073 corresponde a la muestra previa. El destino externo del CNAME se evalúa por separado. No hubo cambio de plan ni contratación de Firebase.
+
+#### Qué se hizo y qué se comprobó
+
+1. **DOM-E85 · Diagnóstico.** Con datos móviles, WARP conectado permitió cargar la portada. Al desconectarlo reapareció `ERR_CONNECTION_ABORTED`. En CP-WEB-073 se había observado también un timeout TCP previo a HTTP. Con esos resultados se ensayó otra ruta de acceso. No se demostró bloqueo de una IP, fallo exclusivo de IPv6 ni responsabilidad de una operadora.
+2. **DOM-E86 · Ensayo aislado.** P01 cargó por 5G sin WARP primero en `fracxa-acceso-01.pages.dev` y después en `prueba.fracxa.com`. P02 reprodujo el diseño completo desde la base `4c4bf2a` con contacto inerte según DEC-WEB-023. Pasaron `npm run check`, `git diff --check`, navegación, recursos y controles locales a 390, 820 y 1440 px. Se verificaron los 14 archivos y el 404 remoto. El responsable mostró la portada del ensayo completo por 5G a las 22:24.
+3. **DOM-E87 · Paquete oficial.** Se reutilizaron los 14 archivos del portal anterior (HTML, JS, CSS, ocho WebP, logotipo y dos fuentes). Se añadieron `404.html` y `_headers` para Pages. Se preservaron los destinos oficiales de Google Forms y WhatsApp y el aviso integral v1.1. Validación local a 390 y 1440 px, sin enviar datos. Cloudflare recibió 16/16 archivos por carga directa en `fracxa-www`. El primer 522 del dominio técnico fue transitorio. Antes del corte se verificaron 14 archivos y 404, con noindex en la URL técnica.
+4. **DOM-E88 · Cambio autorizado.** El panel no pudo reemplazar directamente el registro administrado por Workers. Se comprobó que la asociación original seguía intacta. Se desvinculó `www` del Worker, se dio de alta en **Custom domains** del proyecto oficial y se cambió exclusivamente el nuevo CNAME de `www` a DNS Only. Durante la verificación se observó 522. Tras la activación se obtuvo HTTPS 200 sin restaurar el Worker. Google DNS devolvió el CNAME y las IPv4 `172.66.47.132` y `172.66.44.124`, frente a `104.21.16.1` y `104.21.32.1` anteriores. Son observaciones temporales. Mantener el CNAME sin fijar IP.
+5. **DOM-E89 · Verificación final.** En `www` se verificaron 14/14 archivos con HTTPS 200, idénticos al contenido oficial, sin noindex, con HSTS de 2 592 000 s y nosniff. Ruta inexistente 404. Desde HTTP en raíz y www y desde HTTPS en raíz con parámetro, un salto 301 a www HTTPS y 200 final. Se conservó el parámetro. A las 22:35 el responsable mostró la portada oficial en 5G en la prueba de Telcel sin WARP. El responsable confirmó también la carga del portal oficial desde un segundo teléfono con datos de AT&T. Incidencia de acceso móvil cerrada en las dos redes probadas. La verificación de AT&T procede del reporte del responsable. No se infiere cobertura universal. No hubo envío de formularios ni conversaciones reales de prueba en esta migración.
+
+**Identificación de los paquetes.** Huellas SHA-256 de los ZIP cargados. Los archivos, credenciales, capturas y NetLog no se incluyen en el repositorio público.
+
+| Paquete | SHA-256 |
+|---|---|
+| `FRACXA_Pages_DNS_Only_P01.zip` | `1434a41dc22b2db652282efe8fd46355c9886526ae2c433942f48a10a43b2b0b` |
+| `FRACXA_Pages_Ensayo_P02.zip` | `86b6e8d19aa9c4240c5012665593d83a3f5dc9249a616191b78d9a0775d212f4` |
+| `FRACXA_Pages_WWW_01.zip` | `0e01514bf29aae9c5537902554c33b25e93456acff3e4c67fdab689c5297ab4d` |
+
+#### Publicación y retorno
+
+- **Próximas versiones.** El workflow de GitHub Actions apunta a GitHub Pages. Un merge no actualiza Cloudflare Pages. Para el dominio oficial usar el proyecto `fracxa-www` con la compilación de publicación aprobada y sus controles de aviso y contacto. Preservar el 404 y las cabeceras. Limitar noindex a las direcciones técnicas de Pages y al ensayo. No promover el paquete P02 al sitio oficial.
+- **Protecciones.** En DNS Only dejan de aplicarse las reglas HTTP de la zona a `www`. Pages administra el certificado, la versión TLS mínima y los cifrados. El resultado TLS mínimo de la arquitectura anterior no se extrapola a la nueva. Véanse [dominios de Pages](https://developers.cloudflare.com/pages/configuration/custom-domains/) y [cabeceras](https://developers.cloudflare.com/pages/configuration/headers/).
+- **Retorno manual si hay una incidencia confirmada.** Con autorización y copia de los registros vigentes, comprobar primero la versión y el contenido de `fracxa-production` en su dirección técnica. Si la versión se quedó atrás, revisar la diferencia antes de volver. Liberar la asociación y el CNAME de `www` en Pages, volver a asociar `www.fracxa.com` como dominio personalizado del Worker y dejar que Cloudflare gestione DNS y certificado. Conservar la raíz y DNSSEC. Validar HTTPS, cabeceras, redirección, contenido, aviso, enlaces y acceso móvil. La propagación puede interrumpir el servicio y el retorno podría reproducir el fallo móvil anterior. No se ensayó la reversión en producción. [Dominios de Workers](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+
+**Reanudación.** Mantener Pages y el respaldo. Dar por cerrada la incidencia móvil en Telcel y AT&T. Si reaparece, registrar red, hora, dirección exacta y error antes de intervenir. Revisar por separado la referencia histórica a GitHub Pages en el aviso v1.1 antes de modificar el texto aprobado. Pendientes la revisión de controles aplicables, QA final y aceptación formal. No repetir controles aprobados salvo incidencia o cambio relevante. No declarar Production v1.0 ni ampliar el piloto comercial.

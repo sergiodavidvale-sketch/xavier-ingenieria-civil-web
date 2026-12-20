@@ -1,12 +1,12 @@
 # Arquitectura y requisitos — propuesta inicial
 
-**Estado operativo vigente:** [Plan maestro v1.23 y reanudación](WEB-009-DOMAIN-HOSTING.md#cp-web-074--pausa-y-acceso-móvil-2026-12-19) — CP-WEB-074. Pausa por cuota. DNSSEC validado. En datos móviles www y GitHub Pages no cargan, workers.dev sí abre. Causa pendiente. Conservar producción, sin migración ni aceptación final. Dominio Meta verificado, verificación jurídica diferida.
+**Estado operativo vigente:** [WEB-009 v1.24 · CP-WEB-075](WEB-009-DOMAIN-HOSTING.md#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19). [www.fracxa.com](https://www.fracxa.com/) se publica en Cloudflare Pages (`fracxa-www`, DNS Only). La raíz conserva el proxy y el 301. Mantener `fracxa-production` como respaldo manual. Acceso móvil confirmado en Telcel 5G y AT&T. Aceptación general pendiente. DNSSEC y canales comerciales sin cambios.
 
-**Fecha:** 2026-12-09. Estado PROPOSED. No hay backend, base de datos relacional, CRM, autenticación o CMS integrados al sitio. Se autorizó piloto externo Google para captación en TEST y pruebas LIVE de control; Preview v0.3 publicada. Proveedor productivo definitivo no seleccionado.
+**Fecha:** 2026-12-09. Estado PROPOSED. No hay backend, base de datos relacional, CRM, autenticación o CMS integrados al sitio. Se autorizó piloto externo Google para captación en TEST y pruebas LIVE de control; Preview v0.3 publicada. La publicación intermedia se rige por DEC-WEB-027.
 
 ## Estado y arquitectura objetivo
 
-Actual: React + TypeScript + Vite, CSS, GitHub Actions y Pages; siteConfig.ts mantiene datos provisionales y App.tsx los textos; publicación estática. Mantener esta base mientras sea adecuada. Evaluar modularización conforme crezcan páginas, componentes y contenido; no hacer refactor general sin necesidad probada.
+El portal utiliza React, TypeScript, Vite y CSS. Cloudflare Pages sirve la versión oficial por carga directa. GitHub Actions mantiene GitHub Pages por separado. Mantener esta base mientras sea adecuada. Evaluar modularización conforme crezcan páginas, componentes y contenido; no hacer refactor general sin necesidad probada.
 
 Objetivo por capas:
 - Sitio público: identidad, oferta, proyectos, contenido multimedia optimizado, CTA y formulario.
