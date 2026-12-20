@@ -1,5 +1,7 @@
 # Product workspace — evolución de la demo XAVA al producto FRACXA
 
+**CP-WEB-083 — simulador guiado (20/12/2026):** [WEB-042 v1.0](WEB-042-BUDGET-SIMULATOR.md) documenta experiencia cerrada, salida comercial y estrategia ensayo primero en `prueba.fracxa.com` (CP-WEB-076). A REVIEW; B prototipo sintético pendiente de autorización, C–F propuestos; sin costos internos, captación real, código, infraestructura ni publicación. Siguiente: aprobar brief y pilotar impermeabilización.
+
 **CP-WEB-082 — propuesta editorial diferida (20/12/2026):** [WEB-041 v1.6 §11](WEB-041-DIGITAL-ECOSYSTEM.md#11-programación-editorial-y-publicación-automatizada--cp-web-082-2026-12-20) mapea banco de ideas, aprobación, calendario lunes/miércoles/viernes y publicación orgánica Facebook/Instagram por API candidata; prioriza capacidades nativas de Meta, estados WhatsApp manuales e IA opcional. D PROPOSED/diferida, incorporación de Francisco Xavier en espera. CP-WEB-081 conserva pendientes de notificación. Sin implementación, permisos, publicación ni gastos.
 
 **WhatsApp — [CP-WEB-071, plan v3.4](WEB-019-WHATSAPP-CAPTURE-MVP.md#37-operación-live-acotada-confirmada--cp-web-071-2026-12-19) (19/12/2026):** WEB-019 IN_PROGRESS / GO acotado autorizado: LIVE configurado en ambos entornos, 40 intentos globales por día UTC; un registro comercial de control, folio recibido, correo localizado y handoff anticipado PASS. WEB-020 REVIEW (E2E LIVE de control PASS); WEB-021 BLOCKED para apertura general/aceptación G3, WEB-021-NATIVE DONE. Aviso abre según responsable; privacidad/retención, dedup/replay real, facturación 20/12 y continuidad S25+ pendientes. WA-INC-004/005 OPEN; no ampliar tope, publicación ni servicios. CP-WEB-071 prevalece; no repetir controles PASS. Estados previos son históricos salvo controles pendientes.
@@ -34,6 +36,7 @@ El repositorio actual es la memoria canónica del producto. El repositorio priva
 | ¿Cómo funciona el piloto privado de captación y qué se probó? | [Lead Capture MVP v0.4](WEB-010-LEAD-CAPTURE-MVP.md) |
 | ¿Cómo se ejecutará el nuevo canal WhatsApp? | [WhatsApp Contact & Lead Capture MVP — WEB-019/020/021](WEB-019-WHATSAPP-CAPTURE-MVP.md) |
 | ¿Cómo se coordinan los activos digitales, perfiles sociales y canales de captación? | [WEB-041 — Ecosistema digital](WEB-041-DIGITAL-ECOSYSTEM.md) |
+| ¿Cómo se diseñará y validará el simulador de presupuestos? | [WEB-042 — Simulador guiado](WEB-042-BUDGET-SIMULATOR.md) |
 
 No duplicar estados en múltiples documentos: project-status es el punto de entrada; el backlog contiene tareas; roadmap los gates; decision-log decisiones; checkpoints evidencia cronológica. Si una decisión cambia, registrar la sustitución y actualizar las referencias.
 
