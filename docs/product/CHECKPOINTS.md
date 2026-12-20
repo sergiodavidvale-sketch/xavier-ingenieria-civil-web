@@ -576,6 +576,9 @@ WEB-019 IN_PROGRESS / GO acotado autorizado: LIVE configurado en ambos entornos,
 
 **Rectificación editorial 19/12/2026 (prevalece):** Apps Script `c96cd9e3` implementado según responsable; aviso al cierre con folio (fallback sin afirmar éxito), ausente en mensajes previos; riesgo de aviso diferido aceptado, revisión jurídica pendiente. PASS focalizado offline, recepción real pendiente. Tres sesiones de control archivadas sin borrar historial, dos no identificadas intactas. Worker, LIVE, tope 40 y gates sin cambios. PR #67 borrador; detalle en plan §37.
 
+
+**Complemento operativo 19/12/2026:** Apps Script `7f4c622d` en PR #67; bienvenida+menú para toda sesión NEW ordinaria sin palabras clave ni flag Kapso, respeta HUMAN_ACTIVE. Respuestas nativas desactivadas según responsable. 18 casos offline PASS; usuario confirma control LIVE completo desde segundo teléfono, folio y aviso solo al cierre; WA_Control: lead registrado, ACEPTADO_API, ENVIADO, sin reserva. PASS funcional del ajuste; no repetir. Worker, 40 diarios, gates restantes y PR de código borrador sin cambios. Ver plan §37.
+
 ## CP-WEB-072 — Incidencia de acceso móvil (2026-12-19)
 
 WEB-009 IN_PROGRESS; E REVIEW, C/F IN_PROGRESS, aceptación formal pendiente. [Plan maestro v1.21 y evidencia agrupada](WEB-009-DOMAIN-HOSTING.md#cp-web-072--incidencia-de-acceso-móvil-2026-12-19): Wi-Fi y Lenovo por hotspot Telcel IPv4/IPv6, HTTPS/301 y certificado PASS en rutas probadas; acceso directo por datos móviles Telcel/AT&T FAIL reportado. TLS 1.2/1.3 y HSTS 30 días verificados; NS/ausencia DS anterior corroborados; causa raíz no establecida. Reanudar después del mínimo 19/12 16:18 Monterrey con comprobación limitada de delegación/DS, eventos de seguridad y acceso directo móvil; DNSSEC pendiente como gate independiente (estabilidad, autorización específica y verificación de cadena). No repetir PASS ni activar DNSSEC como remedio. CP-WEB-060/061 y DEC-WEB-024/025 preservados; sin Production v1.0.
