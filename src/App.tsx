@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import brandLogo from '../docs/product/references/FRACXA_logo_referencia_WEB040.png'
 import survey from './assets/fracxa/topografia.webp'
 import planning from './assets/fracxa/planeacion.webp'
 import hall from './assets/fracxa/nave.webp'
@@ -9,14 +8,7 @@ import drawing from './assets/fracxa/plano.webp'
 import model from './assets/fracxa/modelo.webp'
 import construction from './assets/fracxa/ejecucion.webp'
 import { siteConfig } from './siteConfig'
-
-const navItems = [
-  ['Inicio', 'inicio'],
-  ['Servicios', 'servicios'],
-  ['Proyectos', 'proyectos'],
-  ['Nosotros', 'nosotros'],
-  ['Contacto', 'contacto'],
-] as const
+import { BrandMark, SiteHeader } from './SiteHeader'
 
 const services = [
   {
@@ -139,22 +131,10 @@ function App() {
     window.addEventListener('hashchange', followNoticeHash)
     return () => window.removeEventListener('hashchange', followNoticeHash)
   }, [])
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [paused, setPaused] = useState(false)
   const [heroSequenceEnabled, setHeroSequenceEnabled] = useState(false)
   const [heroAssetsReady, setHeroAssetsReady] = useState(false)
   const [activeHeroScene, setActiveHeroScene] = useState(0)
-  const menuToggleRef = useRef<HTMLButtonElement>(null)
-  const navigationRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const updateHeader = () => setScrolled(window.scrollY > 24)
-    updateHeader()
-    window.addEventListener('scroll', updateHeader, { passive: true })
-    return () => window.removeEventListener('scroll', updateHeader)
-  }, [])
-
   useEffect(() => {
     const sequenceQuery = window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)')
     const updateSequence = () => {
@@ -183,69 +163,9 @@ function App() {
     }
   }, [heroSequenceEnabled, paused])
 
-  useEffect(() => {
-    if (!menuOpen) return
-
-    const previousOverflow = document.body.style.overflow
-    const main = document.querySelector('main')
-    const footer = document.querySelector('footer')
-    const desktopQuery = window.matchMedia('(min-width: 761px)')
-
-    document.body.style.overflow = 'hidden'
-    main?.setAttribute('inert', '')
-    footer?.setAttribute('inert', '')
-    navigationRef.current?.querySelector<HTMLAnchorElement>('a')?.focus()
-
-    const closeMenu = () => setMenuOpen(false)
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      closeMenu()
-      window.requestAnimationFrame(() => menuToggleRef.current?.focus())
-    }
-    const handleViewportChange = (event: MediaQueryListEvent) => {
-      if (event.matches) closeMenu()
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    desktopQuery.addEventListener('change', handleViewportChange)
-
-    return () => {
-      document.body.style.overflow = previousOverflow
-      main?.removeAttribute('inert')
-      footer?.removeAttribute('inert')
-      document.removeEventListener('keydown', handleKeyDown)
-      desktopQuery.removeEventListener('change', handleViewportChange)
-    }
-  }, [menuOpen])
-
   return (
     <>
-      <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
-        <a className="brand" href="#inicio" aria-label="FRACXA Ingeniería Civil, inicio">
-          <BrandMark />
-        </a>
-
-        <button
-          ref={menuToggleRef}
-          className={`menu-toggle${menuOpen ? ' menu-toggle--open' : ''}`}
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="main-navigation"
-          aria-label={menuOpen ? 'Cerrar navegación' : 'Abrir navegación'}
-          onClick={() => setMenuOpen((current) => !current)}
-        >
-          <span className="menu-toggle__line" />
-          <span className="menu-toggle__line" />
-        </button>
-
-        <nav ref={navigationRef} id="main-navigation" className={`nav${menuOpen ? ' nav--open' : ''}`}>
-          {navItems.map(([label, id]) => (
-            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
-              {label}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="hero" id="inicio">
@@ -482,10 +402,6 @@ function App() {
 
 function SectionHeading({ kicker, title, copy }: { kicker: string; title: ReactNode; copy: string }) {
   return <div className="section-heading"><div><p className="eyebrow"><span /> {kicker}</p><h2>{title}</h2></div><p>{copy}</p></div>
-}
-
-function BrandMark() {
-  return <img className="brand-mark" src={brandLogo} width="2172" height="724" alt="" />
 }
 
 function ArrowIcon() {

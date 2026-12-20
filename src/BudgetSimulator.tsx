@@ -227,8 +227,9 @@ export function BudgetSimulator() {
                     <input id="budget-name" type="text" required minLength={2} maxLength={120} pattern=".*[^ ].*" placeholder="Nombre de ejemplo" />
                   </div>
                   <div className="budget-field">
-                    <label htmlFor="budget-phone">Teléfono (opcional)</label>
-                    <input id="budget-phone" type="tel" maxLength={25} placeholder="Número de ejemplo" />
+                    <label htmlFor="budget-phone">Teléfono de contacto *</label>
+                    <input id="budget-phone" type="tel" required maxLength={25} pattern={String.raw`\+?(?:[ \-\(\)]*[0-9]){10,15}[ \-\(\)]*`} title="Teléfono de 10 a 15 dígitos; puede incluir +, espacios, guiones y paréntesis." placeholder="Ej. 000 000 0000" aria-describedby="budget-phone-hint" />
+                    <small id="budget-phone-hint">De 10 a 15 dígitos (usa un número ficticio).</small>
                   </div>
                   <div className="budget-field">
                     <label htmlFor="budget-email">Correo electrónico *</label>
