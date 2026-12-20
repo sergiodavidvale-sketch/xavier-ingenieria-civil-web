@@ -1,6 +1,6 @@
 # Arquitectura y requisitos — propuesta inicial
 
-**Estado operativo vigente:** [Plan maestro v1.22 y reanudación](WEB-009-DOMAIN-HOSTING.md#cp-web-073--dnssec-validado-y-diagnóstico-móvil-2026-12-19) — CP-WEB-073: DNSSEC validado (DS publicado y AD en Google DNS); HTTPS/301 PASS en rutas probadas, PC PASS. Acceso móvil directo a www FAIL; mismo Worker vía workers.dev PASS en el teléfono. NetLog localiza timeout TCP; posible problema de ruta/IP compartidas, causa no confirmada. QA/aceptación pendientes; evaluar GitHub Pages en lectura, sin migración autorizada. Meta verificado CP-WEB-061; verificación jurídica diferida. Estados previos históricos.
+**Estado operativo vigente:** [Plan maestro v1.23 y reanudación](WEB-009-DOMAIN-HOSTING.md#cp-web-074--pausa-y-acceso-móvil-2026-12-19) — CP-WEB-074. Pausa por cuota. DNSSEC validado. En datos móviles www y GitHub Pages no cargan, workers.dev sí abre. Causa pendiente. Conservar producción, sin migración ni aceptación final. Dominio Meta verificado, verificación jurídica diferida.
 
 **Fecha:** 2026-12-09. Estado PROPOSED. No hay backend, base de datos relacional, CRM, autenticación o CMS integrados al sitio. Se autorizó piloto externo Google para captación en TEST y pruebas LIVE de control; Preview v0.3 publicada. Proveedor productivo definitivo no seleccionado.
 
