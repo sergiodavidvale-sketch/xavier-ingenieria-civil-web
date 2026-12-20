@@ -20,7 +20,7 @@ Backlog: PROPOSED → READY → IN_PROGRESS → REVIEW → DONE; BLOCKED si falt
 
 - `agent/initial-mvp`: rama canónica actual y origen del workflow de GitHub Pages. No renombrar ni cambiar su configuración sin decisión.
 - Ramas de trabajo por tarea; los cambios de diseño pueden revisarse localmente o en una preview separada antes de integrarse. No usar Pages público como entorno de datos reales.
-- Antes de comenzar desarrollo productivo, establecer una estrategia de preview/staging y producción, incluyendo cómo preservar la demo y recuperar una versión anterior. Propuesta: entorno de preview/staging separado, gate de aprobación antes de publicar; no implementado.
+- [CP-WEB-076](WEB-009-DOMAIN-HOSTING.md#cp-web-076--publicación-automática-de-ensayo-2026-12-19): ensayo automatizado en `agent/preview` con Actions y Pages `fracxa-acceso-01`. Actualizar esa rama deliberadamente con candidato revisado; no ejecutar código externo/no revisado con secretos. Producción en Pages requiere carga directa aprobada hasta implementar el segundo flujo con gate de aprobación. El workflow histórico de GitHub Pages sigue independiente. Preservar respaldo y posibilidad de recuperación.
 - No activar servicios, planes de pago, dominio, envío de correos reales ni recolección de datos sin autorización expresa y gates correspondientes.
 - Registrar tag/release o commit verificable al congelar una versión. No asignar etiquetas de release que no existan.
 

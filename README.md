@@ -4,7 +4,9 @@
 
 **Estado operativo vigente:** [WEB-009 v1.24 · CP-WEB-075](docs/product/WEB-009-DOMAIN-HOSTING.md#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19). [www.fracxa.com](https://www.fracxa.com/) se publica en Cloudflare Pages (`fracxa-www`, DNS Only). La raíz conserva el proxy y el 301. Mantener `fracxa-production` como respaldo manual. Acceso móvil confirmado en Telcel 5G y AT&T. Aceptación general pendiente. DNSSEC y canales comerciales sin cambios.
 
-**Publicación del portal.** Para actualizar `www`, usar el proyecto `fracxa-www` de Cloudflare Pages. El workflow de GitHub Pages publica otra dirección. `prueba.fracxa.com` corresponde a `fracxa-acceso-01`, con contacto inactivo y aviso de ejemplo.
+**[CP-WEB-076 · WEB-009 v1.25](docs/product/WEB-009-DOMAIN-HOSTING.md#cp-web-076--publicación-automática-de-ensayo-2026-12-19) (19/12/2026):** Automatización de ensayo operativa. GitHub Actions publica `prueba.fracxa.com` al actualizar `agent/preview`; Forms y WhatsApp desactivados, noindex y verificación del commit publicado. Producción `fracxa-www` continúa con carga directa aprobada; automatización productiva y aprobación obligatoria pendientes.
+
+**Publicación del portal.** Para actualizar `www`, usar el proyecto `fracxa-www` de Cloudflare Pages. El workflow de GitHub Pages publica otra dirección. `prueba.fracxa.com` corresponde a `fracxa-acceso-01`, con contacto inactivo y aviso de ejemplo; actualizaciones mediante GitHub Actions.
 
 **Canales digitales:** [CP-WEB-066 — WEB-041 v1.4](docs/product/WEB-041-DIGITAL-ECOSYSTEM.md#10-configuración-y-vinculación-de-instagram--cp-web-066-2026-12-18): Facebook e Instagram profesional @fracxa.mx conectados al portafolio; identidad, datos y enlace de Instagram configurados, app autenticadora ON. QA, sustitución de correo personal provisional por corporativo, permisos/recuperación y privacidad pendientes. WhatsApp/Kapso: formulario automatizado LIVE acotado confirmado (CP-WEB-071), aceptación general pendiente; sin nuevo despliegue del sitio.
 
