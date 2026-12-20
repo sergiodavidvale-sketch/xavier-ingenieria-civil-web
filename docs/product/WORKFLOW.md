@@ -18,9 +18,9 @@ Backlog: PROPOSED → READY → IN_PROGRESS → REVIEW → DONE; BLOCKED si falt
 
 ## Ramas y publicación
 
-- `agent/initial-mvp`: rama canónica actual y origen del workflow de GitHub Pages. No renombrar ni cambiar su configuración sin decisión.
+- `agent/initial-mvp`: rama canónica actual y origen de los workflows manuales de producción y GitHub Pages histórico. No renombrar ni cambiar su configuración sin decisión.
 - Ramas de trabajo por tarea; los cambios de diseño pueden revisarse localmente o en una preview separada antes de integrarse. No usar Pages público como entorno de datos reales.
-- [CP-WEB-076](WEB-009-DOMAIN-HOSTING.md#cp-web-076--publicación-automática-de-ensayo-2026-12-19): ensayo automatizado en `agent/preview` con Actions y Pages `fracxa-acceso-01`. Actualizar esa rama deliberadamente con candidato revisado; no ejecutar código externo/no revisado con secretos. Producción en Pages requiere carga directa aprobada hasta implementar el segundo flujo con gate de aprobación. El workflow histórico de GitHub Pages sigue independiente. Preservar respaldo y posibilidad de recuperación.
+- [CP-WEB-076](WEB-009-DOMAIN-HOSTING.md#cp-web-076--publicación-automática-de-ensayo-2026-12-19): ensayo automatizado en `agent/preview` con Actions y Pages `fracxa-acceso-01`. Actualizar esa rama deliberadamente con candidato revisado; no ejecutar código externo/no revisado con secretos. Producción se regula por [CP-WEB-077](WEB-009-DOMAIN-HOSTING.md#cp-web-077--publicación-controlada-de-producción-2026-12-19): revisión/merge de candidato aprobado, Actions → `FRACXA - Cloudflare production` → `Run workflow` desde `agent/initial-mvp` → validar build/artefacto → `Review deployments` → aprobación expresa del responsable → publicación y verificación. No aprobar gate sin el responsable; no disparar producción por push. GitHub Pages histórico queda manual. Preservar Pages anterior y Worker manual; los cambios funcionales, de privacidad, captación o backend requieren sus propios gates.
 - No activar servicios, planes de pago, dominio, envío de correos reales ni recolección de datos sin autorización expresa y gates correspondientes.
 - Registrar tag/release o commit verificable al congelar una versión. No asignar etiquetas de release que no existan.
 
