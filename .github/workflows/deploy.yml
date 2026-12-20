@@ -1,9 +1,6 @@
-name: Validate and deploy MVP
+name: GitHub Pages historical - manual
 
 on:
-  push:
-    branches:
-      - agent/initial-mvp
   workflow_dispatch:
 
 permissions:
