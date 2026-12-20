@@ -1,11 +1,11 @@
 # WEB-009 — Dominio corporativo e infraestructura web
 
-**Plan maestro:** v1.28 | 2026-12-20 | CP-WEB-079 | DEC-WEB-021 a DEC-WEB-025, DEC-WEB-027 a DEC-WEB-030
-**Estado:** IN_PROGRESS. A y D DONE. B, C y E REVIEW. F IN_PROGRESS con publicación intermedia en Cloudflare Pages y acceso móvil PASS en Telcel 5G y AT&T; QA funcional del responsable PASS, actualización puntual de aviso pendiente de publicar. G REVIEW, mantenimiento consolidado. Aceptación formal pendiente. Dominio Meta verificado, verificación jurídica diferida.
-**Rama canónica:** `agent/initial-mvp`. Base de CP-WEB-079 `b5da2181fcc737c1d3b55b416bfdbee144b7e10a`. Sitio oficial en `fracxa-www`, revisión publicada anterior `1e28496f4b0a968cc0cd6958276fda92a302b0a1`; Worker `fracxa-production` conservado. Aviso v1.2 en configuración; Actions 50639810477 build SUCCESS; deploy WAITING por aprobación manual. GitHub Pages histórico manual.
-**Fuentes de control:** [workflow](WORKFLOW.md), [backlog](BACKLOG.md), [checkpoint vigente](CHECKPOINTS.md#cp-web-079--qa-funcional-y-mantenimiento-operativo-2026-12-20), [DEC-WEB-021](../decision-log.md#dec-web-021--dominio-corporativo-y-organización-web-009-2026-12-15), [DEC-WEB-022](../decision-log.md#dec-web-022--infraestructura-estática-y-publicación-controlada-con-codex-2026-12-15), [DEC-WEB-023](../decision-log.md#dec-web-023--preview-pública-de-ensayo-sin-captación-2026-12-15) y [DEC-WEB-027](../decision-log.md#dec-web-027--publicación-de-www-en-cloudflare-pages-2026-12-19).
+**Plan maestro:** v1.29 | 2026-12-20 | CP-WEB-080 | DEC-WEB-021 a DEC-WEB-025, DEC-WEB-027 a DEC-WEB-031
+**Estado:** DONE — A a G aceptados formalmente por el responsable para alcance WEB-009 de infraestructura y publicación intermedia. Aviso v1.2 actualizado y verificado; CI/CD y QA PASS. Correo corporativo, datos comerciales definitivos y segundo responsable diferidos expresamente. P3, WEB-008, WEB-012/013/016/017/019/021 y Production v1.0 mantienen gates propios. Dominio Meta verificado; verificación jurídica diferida.
+**Rama canónica:** `agent/initial-mvp`. Base de cierre `e105a6837880aad5cf34a358e489354a676eecfa`. Sitio oficial en `fracxa-www`, revisión publicada `b5da2181fcc737c1d3b55b416bfdbee144b7e10a`, despliegue [0867f7c2](https://0867f7c2.fracxa-www.pages.dev), Actions 50639810477 SUCCESS; aviso v1.2. Worker `fracxa-production` conservado, GitHub Pages histórico manual.
+**Fuentes de control:** [workflow](WORKFLOW.md), [backlog](BACKLOG.md), [checkpoint vigente](CHECKPOINTS.md#cp-web-080--aceptación-formal-y-cierre-de-web-009-2026-12-20), [DEC-WEB-021](../decision-log.md#dec-web-021--dominio-corporativo-y-organización-web-009-2026-12-15), [DEC-WEB-022](../decision-log.md#dec-web-022--infraestructura-estática-y-publicación-controlada-con-codex-2026-12-15), [DEC-WEB-023](../decision-log.md#dec-web-023--preview-pública-de-ensayo-sin-captación-2026-12-15) y [DEC-WEB-027](../decision-log.md#dec-web-027--publicación-de-www-en-cloudflare-pages-2026-12-19).
 
-**Reanudar en [CP-WEB-079 — QA funcional y mantenimiento operativo](#cp-web-079--qa-funcional-y-mantenimiento-operativo-2026-12-20).** Verificador PASS en [CP-WEB-078](#cp-web-078--verificación-automática-de-producción-validada-2026-12-20). El procedimiento de publicación controlada y rollback de [CP-WEB-077](#cp-web-077--publicación-controlada-de-producción-2026-12-19) permanece vigente. Para red, alojamiento y retorno de producción sigue vigente [CP-WEB-075](#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19). Esta sección prevalece sobre las instrucciones de alojamiento y retorno anteriores. Conservar `www` en Pages y mantener la raíz con proxy. CP-WEB-072 a 074 documentan el incidente inicial. La referencia a Pages en CP-WEB-074 era GitHub Pages.
+**Cierre vigente: [CP-WEB-080 — Aceptación formal y cierre de WEB-009](#cp-web-080--aceptación-formal-y-cierre-de-web-009-2026-12-20).** [Mantenimiento CP-WEB-079](#cp-web-079--qa-funcional-y-mantenimiento-operativo-2026-12-20) aprobado. Verificador PASS en [CP-WEB-078](#cp-web-078--verificación-automática-de-producción-validada-2026-12-20). El procedimiento de publicación controlada y rollback de [CP-WEB-077](#cp-web-077--publicación-controlada-de-producción-2026-12-19) permanece vigente. Para red, alojamiento y retorno de producción sigue vigente [CP-WEB-075](#cp-web-075--cloudflare-pages-con-dns-only-2026-12-19). Esta sección prevalece sobre las instrucciones de alojamiento y retorno anteriores. Conservar `www` en Pages y mantener la raíz con proxy. CP-WEB-072 a 074 documentan el incidente inicial. La referencia a Pages en CP-WEB-074 era GitHub Pages.
 
 ## 01. Contexto y alcance
 
@@ -134,14 +134,14 @@ Tras hostname definitivo aprobado: canonical, title/description, Open Graph, fav
 | Paquete | Estado al corte | Entregable y gate |
 |---|---|---|
 | WEB-009-A Adquisición/gobernanza | DONE — controles administrativos acordados CP-WEB-049 | Compra, NS/DS, RDAP, privacidad, bloqueo, contacto verificado por soporte, 2FA, custodia recibo y acceso al respaldo declarados, responsable administrativo confirmado; continuidad secundaria y recuperación operativa no ensayadas |
-| WEB-009-B Evaluación | REVIEW | Cloudflare Pages vigente y controles técnicos PASS; condiciones operativas revisadas en CP-WEB-079, aceptación final pendiente. |
-| WEB-009-C DNS | REVIEW | NS y DNSSEC sin cambios desde CP-WEB-073. CNAME de www en DNS Only, raíz con proxy. |
+| WEB-009-B Evaluación | DONE | Cloudflare Pages seleccionado, condiciones operativas revisadas CP-WEB-079 y aceptadas CP-WEB-080 para alcance estático; sin auditoría financiera/jurídica. |
+| WEB-009-C DNS | DONE | Evidencias DNS/DNSSEC CP-WEB-073, www DNS Only y raíz proxied 301 CP-WEB-075 aceptadas CP-WEB-080; sin repetir controles. |
 | WEB-009-D Hosting/preview | DONE | Ensayo sin captación acreditado en CP-WEB-056 y prueba de Pages en CP-WEB-075. Separar ensayo y publicación. |
-| WEB-009-E Validación | REVIEW | CP-WEB-075/078 PASS técnicos; CP-WEB-079 QA funcional PASS según responsable. Solo falta comprobar aviso v1.2 tras publicación. |
-| WEB-009-F Activación | IN_PROGRESS | www activo en Cloudflare Pages. Worker conservado para retorno manual. Aceptación formal pendiente dentro de DEC-WEB-024/027. |
-| WEB-009-G Operación | REVIEW | Procedimiento consolidado CP-WEB-079; aceptación, aplazamiento explícito de correo/datos comerciales y handoff WEB-016 pendientes. |
+| WEB-009-E Validación | DONE | CP-WEB-075/078 PASS técnicos; QA funcional PASS según responsable CP-WEB-079; aviso v1.2 exacto y verificación postpublicación PASS CP-WEB-080. |
+| WEB-009-F Activación | DONE | www en Pages, raíz 301, publicación controlada y verificador PASS; Worker de respaldo manual. Aceptación formal DEC-WEB-031. |
+| WEB-009-G Operación | DONE | Procedimiento CP-WEB-079 aceptado; correo, datos definitivos y segundo responsable diferidos; handoff WEB-016 sin cierre/ejecución automática. |
 
-Se mantiene el alcance intermedio acordado en DEC-WEB-024. El cierre de WEB-009 depende de sus criterios originales, incluidos correo y datos comerciales o su aplazamiento explícito. La migración no cierra P3.
+Se mantiene el alcance intermedio acordado en DEC-WEB-024. El cierre WEB-009 se acredita CP-WEB-080 con aplazamientos explícitos de correo y datos comerciales definitivos; no implica cierre de P3.
 
 ### Continuidad operativa y mínima intervención (actualización CP-WEB-056, 2026-12-16)
 
@@ -670,3 +670,24 @@ Spaceship sigue como registrador y Cloudflare como DNS autoritativo. NS, DS, DNS
 **Revisión B/C:** alojamiento Cloudflare Pages Free elegido y activación técnica acreditada, límites aplicables y disponibilidad de rollback consultados (sin auditoría de facturación ni dictamen legal). Artefacto conocido de 17 archivos, suficiente para el alcance estático; no extrapolar capacidades de datos/backends. DNS y DNSSEC PASS en controles anteriores, www DNS Only, raíz proxied con 301: revisión con evidencias existentes, sin nuevo cambio ni prueba. Costos, condiciones y capacidad se revalidan si el alcance cambia; no activar plan de pago. G queda REVIEW para aceptación de este procedimiento. Las fechas de revisión son sugerencias registradas; no se crearon recordatorios externos.
 
 **Gate siguiente:** confirmar publicación y verificación del único ajuste de aviso; responsable valida v1.2 (sin repetir QA ya aprobada), acepta explícitamente infraestructura y procedimiento, acuerda diferir correo corporativo/datos comerciales pendientes y segundo responsable según necesidad. WEB-016 SEO y demás gates WEB-008/012/013/017/019/021 conservan su propio alcance. Sin declarar Production v1.0 ni apertura general. Por ahora WEB-009 IN_PROGRESS, aceptación final pendiente.
+
+
+### CP-WEB-080 — Aceptación formal y cierre de WEB-009 (2026-12-20)
+
+**DEC-WEB-031 — DONE / aceptación explícita.** El responsable autorizó el despliegue del aviso, confirmó su ejecución y aceptó formalmente el alcance WEB-009 (dominio, DNS, alojamiento en Pages, ensayo/producción, CI/CD, QA y mantenimiento), el 20/12/2026. A–G DONE dentro del alcance de infraestructura. La versión de portal sigue siendo publicación intermedia DEC-WEB-024; no es Production v1.0 ni habilita otros gates.
+
+| Control | Resultado / referencia |
+|---|---|
+| Dominio, administración y custodia | CP-WEB-049: Spaceship, titularidad individual reportada, renovación, privacidad RDAP, contacto/bloqueo, MFA y custodia declarada. Controles aceptados; no se ensayó recuperación integral. |
+| DNS/DNSSEC y acceso móvil | CP-WEB-073/075: DNSSEC validado en la muestra, www DNS Only, raíz proxied 301, Telcel 5G y AT&T PASS; causa original no acreditada, sin repetir pruebas. |
+| Ensayo | CP-WEB-076: `agent/preview`, Pages `fracxa-acceso-01`, automatización PASS, sin captación/noindex. |
+| Producción controlada | CP-WEB-077/078: gate manual, artefacto inmutable, tokens separados, verificador corregido en modo lectura PASS. |
+| QA funcional | CP-WEB-079: Sergio confirmó ordenador y móvil solo datos, navegación, botones/enlaces, acceso Forms/WhatsApp, aviso, metadatos. No nuevos envíos reales. |
+| Aviso v1.2 / segunda publicación | [Actions 50639810477](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/actions/runs/50639810477) SUCCESS: build, aprobación manual, publicación y verificador PASS (15 archivos públicos, hashes, HTTPS/cabeceras y 404); aviso v1.2 coincide exactamente con los 15 bloques autorizados, enlace canónico vigente. Revisión `b5da2181fcc737c1d3b55b416bfdbee144b7e10a`, [Pages 0867f7c2](https://0867f7c2.fracxa-www.pages.dev); Wrangler subió 3 archivos, 13 ya presentes. Navegador confirmó sección abierta, 15 bloques exactos, encabezado v1.2/20-12-2026 y enlace antiguo ausente. |
+| Mantenimiento | Procedimiento [CP-WEB-079](#cp-web-079--qa-funcional-y-mantenimiento-operativo-2026-12-20) aceptado: renovación y credenciales, Actions, lectura sin publicar, custodia y retorno. No se probaron rollback productivo ni recuperación de cuenta; no se crearon recordatorios. |
+
+**Aplazamientos expresos:** correo corporativo, datos comerciales definitivos (hasta verificación y necesidad), segundo responsable (custodia/administración actual de Sergio; recuperación/continuidad según necesidad). Vencimientos y mantenimiento CP-WEB-079 vigentes. No se cancela su tratamiento futuro. Dominio Meta verificado separado de verificación jurídica diferida. Mantener permisos, proveedores y alcance comercial vigentes.
+
+**Handoff:** WEB-016 recibe la base canónica HTTPS para SEO; no se ejecuta ni declara DONE. WEB-008/P3, WEB-012/013/017, WEB-019/020/021, P4/P5, apertura comercial y Production v1.0 conservan estados y dependencias. Simuladores y demás módulos por tarea propia y entorno de ensayo. No hay pendiente técnico de WEB-009 que obligue a otra migración, DNS, despliegue o auditoría; reabrir ante incidencia, cambio o mantenimiento. Ajuste de enlace del aviso no certifica cumplimiento legal general ni modifica otros canales.
+
+**Persistencia:** base `e105a6837880aad5cf34a358e489354a676eecfa`; documentación únicamente, sin cambios de código, credenciales, DNS, Pages ni otros servicios. Versión pública no cambia por merge [skip ci]. Globales Lenovo no disponibles; AGENTS.md y flujo versionado aplicados. Pruebas locales no repetidas (solo Markdown); evidencia jobs SUCCESS y observación de aviso. Sin texto íntegro del aviso ni datos personales en Git.

@@ -286,3 +286,8 @@ La raíz conserva la redirección con proxy. Pages gestiona TLS de www y las reg
 ## DEC-WEB-030 — Actualización puntual del aviso y mantenimiento operativo (2026-12-20)
 
 **APPROVED — modificación puntual del aviso y consolidación del mantenimiento, publicación sujeta a aprobación manual.** El responsable confirma QA funcional de portal en ordenador y móvil con datos. Autoriza exclusivamente cambiar URL histórica del apartado «Cambios al aviso» a `https://www.fracxa.com/#aviso-de-privacidad` y encabezado v1.2 con fecha 20/12/2026, sin otras cláusulas. Conserva infraestructura, tokens, alcance de captación, gates y Worker. Procedimiento de mantenimiento consolidado para revisión y aceptación formal posterior, sin contratar correo ni otros servicios. [CP-WEB-079](product/WEB-009-DOMAIN-HOSTING.md#cp-web-079--qa-funcional-y-mantenimiento-operativo-2026-12-20).
+
+
+## DEC-WEB-031 — Aceptación formal y cierre de WEB-009 (2026-12-20)
+
+**APPROVED — DONE, alcance dominio, infraestructura y publicación controlada.** Sergio aprueba expresamente cierre A–G, QA funcional, aviso v1.2 publicado/verificado y mantenimiento CP-WEB-079, conservación del Worker y aplazamiento de correo corporativo, datos comerciales definitivos y segundo responsable hasta que sean necesarios. DEC-WEB-024 continúa como alcance intermedio; no cierra P3/WEB-008, WEB-012/013/016/017/019/021 ni Production v1.0. Sin nuevos servicios, gastos o cambios comerciales. [Actions 50639810477](https://github.com/sergiodavidvale-sketch/xavier-ingenieria-civil-web/actions/runs/50639810477) SUCCESS y [CP-WEB-080](product/WEB-009-DOMAIN-HOSTING.md#cp-web-080--aceptación-formal-y-cierre-de-web-009-2026-12-20).
