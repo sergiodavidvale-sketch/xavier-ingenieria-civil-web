@@ -2,6 +2,12 @@ name: FRACXA - Cloudflare production
 
 on:
   workflow_dispatch:
+    inputs:
+      verify_run_id:
+        description: 'ID de ejecución anterior para verificar sin publicar (vacío = publicar con aprobación)'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -12,7 +18,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/agent/initial-mvp'
+    if: github.ref == 'refs/heads/agent/initial-mvp' && inputs.verify_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -56,7 +62,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/agent/initial-mvp'
+    if: github.ref == 'refs/heads/agent/initial-mvp' && inputs.verify_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -70,6 +76,10 @@ jobs:
         with:
           name: fracxa-production
           path: release
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: verifier-source
       - name: Verify immutable artifact
         run: |
           cd release/dist
@@ -85,29 +95,41 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
           "$RUNNER_TEMP/fracxa-wrangler/node_modules/.bin/wrangler" pages deploy release/dist --project-name=fracxa-www --branch=main --commit-hash="$GITHUB_SHA"
       - name: Verify published revision and files
+        run: python3 verifier-source/deploy/cloudflare/production/verify.py release/dist "$GITHUB_SHA"
+
+  verify-existing:
+    if: inputs.verify_run_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate source run
+        id: source
+        env:
+          RUN_ID: ${{ inputs.verify_run_id }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python - <<'PY'
-          import hashlib, json, os, pathlib, urllib.request, urllib.error
-          base = "https://www.fracxa.com"
-          root = pathlib.Path("release/dist")
-          version = json.loads((root / "version.json").read_text())
-          assert version == {"commit": os.environ["GITHUB_SHA"], "environment": "production"}
-          files = [p for p in root.rglob("*") if p.is_file() and p.name not in {"_headers", "404.html"}]
-          for path in files:
-              relative = path.relative_to(root).as_posix()
-              url = base + ("/" if relative == "index.html" else "/" + relative)
-              req = urllib.request.Request(url + "?commit=" + version["commit"], headers={"Accept-Encoding": "identity"})
-              with urllib.request.urlopen(req, timeout=20) as response:
-                  assert response.status == 200
-                  assert hashlib.sha256(response.read()).digest() == hashlib.sha256(path.read_bytes()).digest(), relative
-                  if relative == "index.html":
-                      assert "noindex" not in response.headers.get("X-Robots-Tag", "").lower()
-                      assert "max-age=2592000" in response.headers.get("Strict-Transport-Security", "")
-                      assert response.headers.get("X-Content-Type-Options", "").lower() == "nosniff"
-          try:
-              urllib.request.urlopen(base + "/__fracxa_missing_" + version["commit"], timeout=20)
-              raise AssertionError("Expected HTTP 404")
-          except urllib.error.HTTPError as error:
-              assert error.code == 404
-          print(f"PASS {len(files)} published files, HTTPS headers and 404")
-          PY
+          [[ "$RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          revision=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq 'select(.path == ".github/workflows/cloudflare-production.yml" and .head_branch == "agent/initial-mvp" and .event == "workflow_dispatch" and .status == "completed") | .head_sha')
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "Verifying existing production artifact: run $RUN_ID, revision $revision"
+      - uses: actions/download-artifact@v4
+        with:
+          name: fracxa-production
+          path: release
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.verify_run_id }}
+      - name: Verify original artifact
+        run: |
+          cd release/dist
+          sha256sum --check ../manifest.sha256
+      - name: Verify published revision and files (read only)
+        env:
+          EXPECTED_REVISION: ${{ steps.source.outputs.revision }}
+        run: python3 deploy/cloudflare/production/verify.py release/dist "$EXPECTED_REVISION"
