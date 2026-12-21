@@ -21,7 +21,7 @@ export default defineConfig(({ command, mode }) => {
   }
   return {
     base: './',
-    build: staging ? { rolldownOptions: { input: { main: 'index.html', budget: 'presupuestos/index.html', admin: 'administracion/index.html' } } } : undefined,
+    build: staging ? { rolldownOptions: { input: { main: 'index.html', budget: 'presupuestos/index.html', admin: 'administracion/index.html', projects: 'proyectos/index.html' } } } : undefined,
     plugins: [
       react(),
       {
@@ -41,3 +41,4 @@ export default defineConfig(({ command, mode }) => {
     },
   }
 })
+

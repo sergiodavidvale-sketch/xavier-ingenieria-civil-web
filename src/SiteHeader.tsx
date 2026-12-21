@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import brandLogo from '../docs/product/references/FRACXA_logo_referencia_WEB040.png'
 
-type PortalPage = 'home' | 'budget'
+type PortalPage = 'home' | 'budget' | 'projects'
 
 // Catálogo de navegación compartido. Cada módulo se habilita aquí, no por página.
 const portalModules = [
@@ -91,11 +91,13 @@ export function SiteHeader({ page = 'home' }: { page?: PortalPage }) {
       <nav ref={navigationRef} id="main-navigation" aria-label="Navegación principal" className={`nav${menuOpen && compact ? ' nav--open' : ''}`}>
         {portalModules.map(module => {
           const budget = module.section === 'simulador'
-          const current = budget && page === 'budget'
-          const href = budget ? (current ? '#simulador' : './presupuestos/') : `${homePrefix}#${module.section}`
+          const projects = __STAGING__ && module.section === 'proyectos'
+          const current = (budget && page === 'budget') || (projects && page === 'projects')
+          const href = budget ? (current ? '#simulador' : '/presupuestos/') : projects ? '/proyectos/' : `${homePrefix}#${module.section}`
           return <a key={module.section} href={href} aria-current={current ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{module.label}</a>
         })}
       </nav>
     </header>
   )
 }
+

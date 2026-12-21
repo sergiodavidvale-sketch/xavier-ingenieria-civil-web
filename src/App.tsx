@@ -9,6 +9,8 @@ import model from './assets/fracxa/modelo.webp'
 import construction from './assets/fracxa/ejecucion.webp'
 import { siteConfig } from './siteConfig'
 import { BrandMark, SiteHeader } from './SiteHeader'
+import { FeaturedProjects } from './ProjectPortfolio'
+import './projects.css'
 
 const services = [
   {
@@ -226,11 +228,11 @@ function App() {
         <section className="projects section" id="proyectos">
           <div className="container">
             <SectionHeading
-              kicker="Proyectos demostrativos"
+              kicker={__STAGING__ ? "Proyectos destacados · ensayo" : "Proyectos demostrativos"}
               title={<>Ideas técnicas que toman<br /><span>forma y dirección.</span></>}
-              copy="Escenarios conceptuales. Sectores de aplicación: industrial, comercial, residencial, edificación, urbanización, infraestructura y remodelaciones."
+              copy={__STAGING__ ? "Explora las fichas provisionales y sus recursos demostrativos. Las fotografías reales están pendientes." : "Escenarios conceptuales. Sectores de aplicación: industrial, comercial, residencial, edificación, urbanización, infraestructura y remodelaciones."}
             />
-            <div className="projects__editorial">
+            {__STAGING__ ? <FeaturedProjects /> : <div className="projects__editorial">
               {featuredProjects.map((project) => (
                 <article className={`project-card ${project.variant}`} key={project.title}>
                   <div className="project-card__visual" aria-hidden="true">
@@ -245,7 +247,7 @@ function App() {
                   </div>
                 </article>
               ))}
-            </div>
+            </div>}
           </div>
         </section>
 
@@ -447,3 +449,4 @@ function DocumentationCapabilityIcon() {
 }
 
 export default App
+

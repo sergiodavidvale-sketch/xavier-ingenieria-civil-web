@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { BrandMark } from './SiteHeader'
+import { ProjectAdmin, ProjectLibrary } from './ProjectAdmin'
+import './projects.css'
 import { adopted, approve, calculateApu, demoDate, groups, initialConcepts, initialServices, newConcept, parameterInfo, restore, revise, saveDraft, sendReview, evaluateAdminDemo, value, type Apu, type Concept, type Resource, type Service, type Unit, type Value } from './adminDemo'
 
 const money=(n:number)=>Number.isFinite(n)?new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(n):'—'
 const num=(n:number|null)=>n===null||!Number.isFinite(n)?'—':new Intl.NumberFormat('es-MX',{maximumFractionDigits:6}).format(n)
-const modules=['Catálogo de precios','Reglas de cálculo','Configurador de servicios'] as const
+const modules=['Catálogo de precios','Reglas de cálculo','Configurador de servicios','Proyectos','Biblioteca multimedia'] as const
 type Module=typeof modules[number]
 const units:Unit[]=['m²','m','pza']
 const key=()=>crypto.randomUUID()
@@ -60,11 +62,13 @@ export function AdminPrototype(){
   return <div className="admin-demo">
     <header className="admin-header"><a href="../" className="admin-brand" aria-label="FRACXA, volver al portal"><BrandMark/></a><div className="admin-header-links"><a href="../presupuestos/">Ver simulador público</a><a href="../">Volver al portal</a></div></header>
     <div className="admin-shell">
-      <aside className="admin-sidebar"><p className="admin-sidebar-title">Presupuestos</p><nav aria-label="Módulos administrativos">{modules.map((m,i)=><button key={m} className={section===m?'admin-nav active':'admin-nav'} aria-current={section===m?'page':undefined} onClick={()=>go(m)}><span>{['▤','ƒ','≡'][i]}</span>{m}</button>)}</nav><div className="admin-sidebar-note">Gestión comercial<br/><strong>Google Sheets existente</strong><small>Sin conexión en este ensayo.</small></div></aside>
+      <aside className="admin-sidebar"><p className="admin-sidebar-title">Administración FRACXA</p><nav aria-label="Módulos administrativos">{modules.map((m,i)=><button key={m} className={section===m?'admin-nav active':'admin-nav'} aria-current={section===m?'page':undefined} onClick={()=>go(m)}><span>{['▤','ƒ','≡','▣','▧'][i]}</span>{m}</button>)}</nav><div className="admin-sidebar-note">Gestión comercial<br/><strong>Google Sheets existente</strong><small>Sin conexión en este ensayo.</small></div></aside>
       <main className="admin-main">
-        <div className="admin-page-heading"><div><p className="admin-eyebrow">Administración de presupuestos · V02</p><h1>{section}</h1></div><button className="admin-secondary" onClick={reset}>Restablecer ejemplo</button></div>
-        <div className="admin-notice"><strong>Prototipo de ensayo · acceso por enlace</strong><span>Sin autenticación ni persistencia. Datos ficticios; no introducir información real. Los cambios se pierden al recargar.</span></div>
+        <div className="admin-page-heading"><div><p className="admin-eyebrow">Administración unificada · Ensayo</p><h1>{section}</h1></div>{section!==modules[3]&&section!==modules[4]&&<button className="admin-secondary" onClick={reset}>Restablecer ejemplo</button>}</div>
+        <div className="admin-notice"><strong>Prototipo de ensayo · acceso por enlace</strong><span>Sin autenticación. Solo datos ficticios. {section===modules[3]||section===modules[4]?"Proyectos: guardado local de prueba en este navegador; no es publicación remota.":"Presupuestos: los cambios se pierden al recargar."}</span></div>
         <p className="admin-status" role="status">{status}</p>
+        {section===modules[3]&&<ProjectAdmin/>}
+        {section===modules[4]&&<ProjectLibrary/>}
         {section===modules[0]&&<>
           <div className="admin-metrics"><div><span>Conceptos de ejemplo</span><strong>{concepts.length}</strong></div><div><span>Vigentes y activos</span><strong>{concepts.filter(c=>c.published?.apu.enabled).length}</strong></div><div><span>Borradores / revisión</span><strong>{concepts.filter(c=>c.phase!=='aprobado').length}</strong></div></div>
           <section className="admin-panel">
@@ -119,3 +123,4 @@ export function AdminPrototype(){
     </div>
   </div>
 }
+
