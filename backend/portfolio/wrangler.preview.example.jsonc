@@ -1,0 +1,27 @@
+// Template ONLY. Make a private copy outside Git, supply real D1 UUID and
+// provision Access settings privately. Do not deploy or add routes before gate.
+{
+  "name": "fracxa-portfolio-preview",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "ENVIRONMENT": "preview",
+    "MEDIA_LIMIT_BYTES": "500000000"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fracxa-portfolio-db-preview",
+      "database_id": "REPLACE_WITH_VERIFIED_PREVIEW_UUID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "fracxa-portfolio-media-preview"
+    }
+  ]
+}
