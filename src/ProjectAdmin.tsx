@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
 import { mediaLimit, readMedia, uploadLocalImages, type MediaItem } from './projectMedia'
-import { canPublish, createProject, emptyProject, photo, projectHref, publicationChecklist, publishProject, readProjects, retireProject, saveProject, writeProjects, type Construction, type MediaId, type Project, type RecordDemo } from './projectDemo'
+import { attachPhotos, catalogKey, mergeCatalogOptions, readCatalogs, writeCatalogs, type Catalogs, canPublish, createProject, emptyProject, photo, projectHref, publicationChecklist, publishProject, readProjects, retireProject, saveProject, writeProjects, type Construction, type MediaId, type Project, type RecordDemo } from './projectDemo'
 
 type Library=ReturnType<typeof readMedia>
 const stepNames=['Información','Descripción','Fotografías','Vista previa','Publicación'] as const
@@ -32,20 +32,34 @@ function MediaUpload({onUploaded,library}:{onUploaded:(items:MediaItem[])=>void;
     {message&&<p className="project-upload-message" role="status">{message}</p>}
   </div>
 }
-export function ProjectLibrary(){
+export function ProjectLibrary({onReturn}:{onReturn?:()=>void}){
   const [library,setLibrary]=useState(readMedia)
-  return <section className="admin-panel project-admin-panel"><div className="admin-panel-head"><h2>Biblioteca multimedia</h2><span className="admin-pill draft">{Object.keys(library).length} recursos</span></div><p>Usa esta biblioteca para incorporar recursos de prueba y reutilizarlos en las fichas. La biblioteca definitiva con almacenamiento privado queda pendiente.</p><MediaUpload library={library} onUploaded={()=>setLibrary(readMedia())}/><div className="project-media-grid">{Object.values(library).map(item=><figure key={item.id}><img src={item.src} alt={item.name}/><figcaption>{item.name}<small>{item.local?'Local · solo este navegador':'Recurso demostrativo existente'}</small></figcaption></figure>)}</div></section>
+  return <section className="admin-panel project-admin-panel"><div className="admin-panel-head"><h2>Biblioteca multimedia</h2><span className="admin-pill draft">{Object.keys(library).length} recursos</span></div>{onReturn&&<button type="button" className="admin-secondary" onClick={onReturn}>← Volver al proyecto</button>}<p>Usa esta biblioteca para incorporar recursos de prueba y reutilizarlos en las fichas. La biblioteca definitiva con almacenamiento privado queda pendiente.</p><MediaUpload library={library} onUploaded={()=>setLibrary(readMedia())}/><div className="project-media-grid">{Object.values(library).map(item=><figure key={item.id}><img src={item.src} alt={item.name}/><figcaption>{item.name}<small>{item.local?'Local · solo este navegador':'Recurso demostrativo existente'}</small></figcaption></figure>)}</div></section>
 }
 
-export function ProjectAdmin(){
+function CatalogField({label,value,options,onSelect,onAdd}:{label:string;value:string;options:string[];onSelect:(v:string)=>void;onAdd:(v:string)=>boolean}){
+  const [adding,setAdding]=useState(false)
+  const [name,setName]=useState('')
+  const [error,setError]=useState('')
+  const selected=options.find(x=>catalogKey(x)===catalogKey(value))||''
+  return <div className="project-catalog-field">
+    <label>{label} <small>Recomendado</small><select value={adding?'__new__':selected} onChange={e=>{if(e.target.value==='__new__'){setAdding(true);setName('');setError('')}else{setAdding(false);onSelect(e.target.value)}}}><option value="">Sin confirmar</option>{options.map(v=><option key={v} value={v}>{v}</option>)}<option value="__new__">+ Agregar nueva opción…</option></select></label>
+    {adding&&<div className="project-catalog-add"><label>Nueva opción de {label.toLowerCase()}<input autoFocus maxLength={80} value={name} placeholder="Escribe una opción" onChange={e=>{setName(e.target.value);setError('')}}/></label><div className="apu-actions"><button type="button" className="admin-secondary" disabled={!name.trim()||name.trim()==='__new__'} onClick={()=>{if(onAdd(name.trim())){setAdding(false);setName('')}else setError('No se pudo guardar la opción en este navegador.')}}>Agregar opción</button><button type="button" className="admin-text-button" onClick={()=>{setAdding(false);setError('')}}>Cancelar</button></div>{error&&<p role="alert">{error}</p>}</div>}
+  </div>
+}
+const years=Array.from({length:201},(_,i)=>String(2100-i))
+export function ProjectAdmin({resumeId,onOpenLibrary}:{resumeId:string|null;onOpenLibrary:(id:string)=>void}){
   const [rows,setRows]=useState(readProjects)
-  const [selected,setSelected]=useState(rows[0]?.id||'')
-  const [draft,setDraft]=useState<Project>(()=>structuredClone(rows[0]?.draft||emptyProject()))
-  const [step,setStep]=useState(0)
+  const initial=rows.find(r=>r.id===resumeId)||rows[0]
+  const [selected,setSelected]=useState(initial?.id||'')
+  const [draft,setDraft]=useState<Project>(()=>structuredClone(initial?.draft||emptyProject()))
+  const [step,setStep]=useState(initial?.id===resumeId?2:0)
   const [message,setMessage]=useState('')
   const [query,setQuery]=useState('')
-  const [library,setLibrary]=useState(readMedia)
-  const [chosenMedia,setChosenMedia]=useState<MediaId>('nave')
+  const [library]=useState(readMedia)
+  const [pendingMedia,setPendingMedia]=useState<MediaId[]>([])
+  const [mediaSearch,setMediaSearch]=useState('')
+  const [catalogs,setCatalogs]=useState(readCatalogs)
   const row=rows.find(r=>r.id===selected)
   const dirty=JSON.stringify(draft)!==JSON.stringify(row?.draft)
   const available=(id:MediaId)=>Boolean(library[id])
@@ -71,7 +85,7 @@ export function ProjectAdmin(){
   function select(r:RecordDemo){
     if(r.id===selected)return
     if(dirty&&row&&!save())return
-    setSelected(r.id);setDraft(structuredClone(r.draft));setStep(0);setMessage('')
+    setSelected(r.id);setDraft(structuredClone(r.draft));setStep(0);setPendingMedia([]);setMediaSearch('');setMessage('')
   }
   function create(){
     if(dirty&&row&&!save())return
@@ -79,20 +93,24 @@ export function ProjectAdmin(){
     // Preserve previously saved edit when creating another row.
     const updated=dirty&&row?rows.map(x=>x.id===row.id?saveProject(row,draft):x):rows
     if(persist([...updated,r],'Nuevo proyecto de ensayo creado. Completa los campos siguiendo los pasos.')){
-      setSelected(r.id);setDraft(r.draft);setStep(0)
+      setSelected(r.id);setDraft(r.draft);setStep(0);setPendingMedia([]);setMediaSearch('')
     }
   }
-  function addPhoto(id:MediaId){
-    if(draft.photos.some(p=>p.id===id)||!library[id])return
-    patch({photos:[...draft.photos,{...photo(id),alt:library[id].local?'':library[id].name}],cover:draft.cover||id})
+  const catalogOptions=(key:keyof Catalogs)=>mergeCatalogOptions(catalogs[key],rows.map(r=>r.draft[key]),[draft[key]])
+  function addCatalog(key:keyof Catalogs,value:string){
+    const existing=catalogOptions(key).find(x=>catalogKey(x)===catalogKey(value))
+    const chosen=existing||value
+    const next={...catalogs,[key]:mergeCatalogOptions(catalogs[key],[chosen])}
+    if(!writeCatalogs(next))return false
+    setCatalogs(next);patch({[key]:chosen});return true
   }
-  function upload(items:MediaItem[]){
-    setLibrary(readMedia())
-    if(items.length){
-      const existing=new Set(draft.photos.map(p=>p.id))
-      const additions=items.filter(i=>!existing.has(i.id)).map(i=>({...photo(i.id),alt:''}))
-      patch({photos:[...draft.photos,...additions],cover:draft.cover||additions[0]?.id||''})
-    }
+  const selectedMedia=pendingMedia.filter(id=>available(id)&&!draft.photos.some(p=>p.id===id))
+  function addSelectedPhotos(){
+    setDraft(d=>attachPhotos(d,selectedMedia.map(id=>({...photo(id),alt:library[id].local?'':library[id].name}))))
+    setPendingMedia([])
+  }
+  function openLibrary(){
+    if(row&&(!dirty||save()))onOpenLibrary(row.id)
   }
   function movePhoto(index:number,delta:number){
     const photos=[...draft.photos];const target=index+delta
@@ -103,7 +121,7 @@ export function ProjectAdmin(){
     patch({photos:draft.photos.filter(x=>x.id!==id),cover:draft.cover===id?'':draft.cover,before:draft.before===id?'':draft.before,after:draft.after===id?'':draft.after,stages:draft.stages.map(s=>s.photo===id?{...s,photo:''}:s)})
   }
   function changePhoto(id:MediaId,p:Partial<Project['photos'][number]>){
-    patch({photos:draft.photos.map(x=>x.id===id?{...x,...p}:x)})
+    patch({photos:draft.photos.map(x=>x.id===id?{...x,...p}:x),...(p.approved===false&&draft.cover===id?{cover:'' as const}:{})})
   }
   const approvedOptions=()=>draft.photos.filter(p=>p.approved&&available(p.id)).map(p=><option key={p.id} value={p.id}>{library[p.id].name}</option>)
   const previewUrl=row?projectHref(row.id,true):''
@@ -129,12 +147,23 @@ export function ProjectAdmin(){
       <div className="project-wizard-heading"><div><p className="admin-eyebrow">Editar proyecto</p><h2>{draft.title||'Nuevo proyecto'}</h2></div><span className={'admin-pill '+(dirty?'reviewing':row.published?'enabled':'draft')}>{dirty?'Sin guardar':row.editorial==='En revisión'?'Borrador':row.editorial}</span></div>
       <nav className="project-steps" aria-label="Pasos del formulario">{stepNames.map((name,i)=><button key={name} type="button" onClick={()=>go(i)} aria-current={step===i?'step':undefined} className={step===i?'current':step>i?'complete':''}><span>{i+1}</span><strong>{name}</strong></button>)}</nav>
       <div className="project-step-heading"><p className="admin-eyebrow">Paso {step+1} de {stepNames.length}</p><h3>{stepNames[step]}</h3><p>{stepDescriptions[step]}</p></div>
-      {step===0&&<div className="project-form-grid"><label className="project-full">Nombre público <span className="project-required">Obligatorio</span><input value={draft.title} onChange={e=>patch({title:e.target.value})} placeholder="Ej. Remodelación de vivienda" required/></label><label>Categoría <small>Recomendada</small><input value={draft.category} onChange={e=>patch({category:e.target.value})} placeholder="Ej. Industrial, residencial…"/></label><label>Servicio <small>Recomendado</small><input value={draft.service} onChange={e=>patch({service:e.target.value})} placeholder="Ej. Construcción, supervisión…"/></label><label>Estado constructivo <small>Opcional</small><select value={draft.construction} onChange={e=>patch({construction:e.target.value as Construction})}><option value="">Sin confirmar</option><option>En ejecución</option><option>Finalizado</option><option>En pausa</option></select></label><label>Año <small>Opcional</small><input type="number" min="1900" max="2100" value={draft.year} onChange={e=>patch({year:e.target.value})} placeholder="Ej. 2026"/></label></div>}
+      {step===0&&<div className="project-form-grid"><label className="project-full">Nombre público <span className="project-required">Obligatorio</span><input value={draft.title} onChange={e=>patch({title:e.target.value})} placeholder="Ej. Remodelación de vivienda" required/></label><CatalogField key={selected+'-category'} label="Categoría" value={draft.category} options={catalogOptions('category')} onSelect={category=>patch({category})} onAdd={v=>addCatalog('category',v)}/><CatalogField key={selected+'-service'} label="Servicio" value={draft.service} options={catalogOptions('service')} onSelect={service=>patch({service})} onAdd={v=>addCatalog('service',v)}/><label>Estado constructivo <small>Opcional</small><select value={draft.construction} onChange={e=>patch({construction:e.target.value as Construction})}><option value="">Sin confirmar</option><option>En ejecución</option><option>Finalizado</option><option>En pausa</option></select></label><label>Año <small>Opcional</small><select value={draft.year} onChange={e=>patch({year:e.target.value})}><option value="">Sin confirmar</option>{draft.year&&!years.includes(draft.year)&&<option value={draft.year}>{draft.year} (revisar)</option>}{years.filter(y=>Number(y)<=new Date().getFullYear()||y===draft.year).map(y=><option key={y}>{y}</option>)}</select></label></div>}
       {step===1&&<div className="project-form-grid"><label className="project-full">Descripción breve<textarea rows={3} value={draft.summary} onChange={e=>patch({summary:e.target.value})} placeholder="Resume en una o dos frases de qué trata el proyecto."/></label><label className="project-full">Historia del proyecto<textarea rows={4} value={draft.story} onChange={e=>patch({story:e.target.value})} placeholder="Contexto, necesidad y evolución, si están confirmados."/></label><label className="project-full">Alcance de FRACXA<textarea rows={4} value={draft.scope} onChange={e=>patch({scope:e.target.value})} placeholder="¿Qué servicios o trabajos realizó FRACXA?"/></label></div>}
       {step===2&&<div className="project-wizard-fields">
-        <MediaUpload library={library} onUploaded={upload}/>
-        <h3>1. Agrega recursos a la ficha</h3><div className="project-media-picker"><label>Seleccionar de la biblioteca<select value={chosenMedia} onChange={e=>setChosenMedia(e.target.value as MediaId)}>{Object.values(library).map(i=><option key={i.id} value={i.id}>{i.name}</option>)}</select></label><button type="button" className="admin-secondary" disabled={draft.photos.some(p=>p.id===chosenMedia)} onClick={()=>addPhoto(chosenMedia)}>Agregar imagen</button></div>
-        <h3>2. Elige una portada <span className="project-required">Obligatoria</span></h3><label>Imagen principal<select value={draft.cover} onChange={e=>patch({cover:e.target.value as MediaId|''})}><option value="">Selecciona una imagen autorizada</option>{approvedOptions()}</select></label>
+        <div className="project-library-link"><div><strong>¿Necesitas incorporar nuevas fotografías?</strong><p>Sube archivos en la biblioteca multimedia y regresa aquí para seleccionarlos. Tu borrador se guardará.</p></div><button type="button" className="admin-secondary" onClick={openLibrary}>Ir a biblioteca multimedia →</button></div>
+        <h3>1. Agrega recursos a la ficha</h3>
+        <label>Buscar imágenes<input placeholder="Buscar por nombre…" value={mediaSearch} onChange={e=>setMediaSearch(e.target.value)}/></label>
+        <div className="project-thumbnail-grid" aria-label="Imágenes de la biblioteca">{Object.values(library).filter(i=>catalogKey(i.name).includes(catalogKey(mediaSearch))).map(i=>{
+          const attached=draft.photos.some(p=>p.id===i.id)
+          const marked=selectedMedia.includes(i.id)
+          return <button type="button" key={i.id} className={'project-thumbnail '+(marked?'marked':'')+(attached?' attached':'')} aria-pressed={attached||marked} disabled={attached} onClick={()=>setPendingMedia(ids=>ids.includes(i.id)?ids.filter(id=>id!==i.id):[...ids,i.id])}><img src={i.src} alt=""/><span>{i.name}</span><small>{attached?'✓ En ficha':marked?'✓ Seleccionada':'Seleccionar'}</small></button>
+        })}</div>
+        {!Object.values(library).some(i=>catalogKey(i.name).includes(catalogKey(mediaSearch)))&&<p className="portfolio-muted">No hay imágenes que coincidan con la búsqueda.</p>}
+        <div className="project-selection-bar"><span>{selectedMedia.length} seleccionada(s)</span><button type="button" className="admin-primary" disabled={!selectedMedia.length} onClick={addSelectedPhotos}>Agregar imágenes seleccionadas ({selectedMedia.length})</button></div>
+        <h3>2. Elige una portada <span className="project-required">Obligatoria</span></h3>
+        <p className="portfolio-muted">Selecciona una de las fotografías autorizadas de esta ficha.</p>
+        <div className="project-thumbnail-grid" role="radiogroup" aria-label="Imagen principal">{draft.photos.filter(p=>p.approved&&available(p.id)).map(p=><label className={'project-thumbnail project-cover-choice '+(draft.cover===p.id?'marked':'')} key={p.id}><img src={library[p.id].src} alt=""/><span>{library[p.id].name}</span><small><input type="radio" name="project-cover" checked={draft.cover===p.id} onChange={()=>patch({cover:p.id})}/> {draft.cover===p.id?'Portada actual':'Elegir portada'}</small></label>)}</div>
+        {!draft.photos.some(p=>p.approved&&available(p.id))&&<p className="portfolio-muted">Agrega o autoriza una imagen para elegir la portada.</p>}
         {draft.cover&&library[draft.cover]&&<div className="project-cover-preview"><figure><img src={library[draft.cover].src} alt="Recorte de escritorio"/><figcaption>Escritorio</figcaption></figure><figure><img src={library[draft.cover].src} alt="Recorte móvil"/><figcaption>Móvil</figcaption></figure></div>}
         <h3>3. Revisa tu galería ({draft.photos.length})</h3><p className="portfolio-muted">Escribe un texto alternativo breve para cada imagen autorizada. Comprueba que no muestre información privada.</p>
         <div className="project-media-edit">{draft.photos.map((p,i)=><article key={p.id}>{library[p.id]?<img src={library[p.id].src} alt={p.alt}/>:<span>Imagen no disponible</span>}<div><strong>{library[p.id]?.name||'Recurso no disponible'}</strong><label>Texto alternativo<input value={p.alt} onChange={e=>changePhoto(p.id,{alt:e.target.value})} placeholder="Describe lo que se ve"/></label><label>Pie de imagen <small>Opcional</small><input value={p.caption} onChange={e=>changePhoto(p.id,{caption:e.target.value})} placeholder="Contexto de la fotografía"/></label><label className="project-checkbox"><input type="checkbox" checked={p.approved} onChange={e=>changePhoto(p.id,{approved:e.target.checked})}/> Autorizada para la publicación local de ensayo</label><div className="apu-actions"><button type="button" className="admin-secondary" disabled={i===0} onClick={()=>movePhoto(i,-1)}>↑ Subir</button><button type="button" className="admin-secondary" disabled={i===draft.photos.length-1} onClick={()=>movePhoto(i,1)}>↓ Bajar</button><button type="button" className="admin-secondary" onClick={()=>removePhoto(p.id)}>Retirar de ficha</button></div></div></article>)}</div>
@@ -154,3 +183,4 @@ export function ProjectAdmin(){
     </div>
   </div>
 }
+

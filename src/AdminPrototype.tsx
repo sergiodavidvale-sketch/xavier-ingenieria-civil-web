@@ -26,6 +26,7 @@ export function AdminPrototype(){
   const [concepts,setConcepts]=useState(initialConcepts)
   const [services,setServices]=useState(initialServices)
   const [section,setSection]=useState<Module>(modules[0])
+  const [projectReturn,setProjectReturn]=useState<string|null>(null)
   const [conceptId,setConceptId]=useState(initialConcepts[0].id)
   const [serviceId,setServiceId]=useState(initialServices[0].id)
   const [amount,setAmount]=useState('100')
@@ -42,7 +43,7 @@ export function AdminPrototype(){
   const approvedPrice=published?calculateApu(published.apu).price:undefined
   const service=services.find(s=>s.id===serviceId)!
   const result=evaluateAdminDemo(service,concepts,Number(amount),answers)
-  const go=(m:Module)=>{setSection(m);setStatus('')}
+  const go=(m:Module)=>{setSection(m);setStatus('');setProjectReturn(null)}
   const selectConcept=(id:string)=>{setConceptId(id);setReason('');setStatus('')}
   const setConcept=(next:Concept,msg:string)=>{setConcepts(list=>list.map(c=>c.id===next.id?next:c));setStatus(msg)}
   const updateApu=(patch:Partial<Apu>)=>setConcept(revise(concept,patch),'Cambio en borrador; la versión aprobada permanece intacta.')
@@ -67,8 +68,8 @@ export function AdminPrototype(){
         <div className="admin-page-heading"><div><p className="admin-eyebrow">Administración unificada · Ensayo</p><h1>{section}</h1></div>{section!==modules[3]&&section!==modules[4]&&<button className="admin-secondary" onClick={reset}>Restablecer ejemplo</button>}</div>
         <div className="admin-notice"><strong>Prototipo de ensayo · acceso por enlace</strong><span>Sin autenticación. Solo datos ficticios. {section===modules[3]||section===modules[4]?"Proyectos: administrador único de ensayo. Guardado local; no publicar datos reales.":"Presupuestos: los cambios se pierden al recargar."}</span></div>
         <p className="admin-status" role="status">{status}</p>
-        {section===modules[3]&&<ProjectAdmin/>}
-        {section===modules[4]&&<ProjectLibrary/>}
+        {section===modules[3]&&<ProjectAdmin resumeId={projectReturn} onOpenLibrary={id=>{setProjectReturn(id);setSection(modules[4]);setStatus('')}}/>}
+        {section===modules[4]&&<ProjectLibrary onReturn={projectReturn?()=>{setSection(modules[3]);setStatus('')}:undefined}/>}
         {section===modules[0]&&<>
           <div className="admin-metrics"><div><span>Conceptos de ejemplo</span><strong>{concepts.length}</strong></div><div><span>Vigentes y activos</span><strong>{concepts.filter(c=>c.published?.apu.enabled).length}</strong></div><div><span>Borradores / revisión</span><strong>{concepts.filter(c=>c.phase!=='aprobado').length}</strong></div></div>
           <section className="admin-panel">
@@ -123,5 +124,6 @@ export function AdminPrototype(){
     </div>
   </div>
 }
+
 
 

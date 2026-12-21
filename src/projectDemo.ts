@@ -9,6 +9,30 @@ export type Project = { title: string; category: string; service: string; constr
 export type RecordDemo = { id: string; editorial: Editorial; draft: Project; published: Project | null; history: Project[] }
 export const emptyProject = (): Project => ({title:'',category:'',service:'',construction:'',year:'',summary:'',story:'',scope:'',cover:'',photos:[],stages:[],before:'',after:'',featured:false,order:10})
 export const photo = (id: MediaId): Photo => ({id,alt:'Imagen conceptual de ensayo',caption:'',approved:true})
+export type Catalogs = {category:string[];service:string[]}
+export const catalogStorageKey='fracxa-preview-taxonomy-v1'
+export const defaultCatalogs:Catalogs={category:['Industrial','Residencial','Comercial','Infraestructura'],service:['Proyectos','Supervisión','Construcción','Remodelación']}
+export const catalogKey=(value:string)=>value.trim().toLocaleLowerCase('es')
+export function mergeCatalogOptions(...groups:string[][]):string[]{
+  const options=new Map<string,string>()
+  for(const value of groups.flat()){const name=value.trim();if(name&&!options.has(catalogKey(name)))options.set(catalogKey(name),name)}
+  return [...options.values()]
+}
+export function readCatalogs():Catalogs{
+  try{
+    const raw=JSON.parse(localStorage.getItem(catalogStorageKey)||'{}')
+    const values=(key:keyof Catalogs):string[]=>Array.isArray(raw[key])?raw[key].filter((v:unknown)=>typeof v==='string'):[]
+    return {category:mergeCatalogOptions(defaultCatalogs.category,values('category')),service:mergeCatalogOptions(defaultCatalogs.service,values('service'))}
+  }catch{return structuredClone(defaultCatalogs)}
+}
+export function writeCatalogs(c:Catalogs):boolean{
+  try{localStorage.setItem(catalogStorageKey,JSON.stringify(c));return true}catch{return false}
+}
+export function attachPhotos(project:Project,items:Photo[]):Project{
+  const photos=[...project.photos]
+  for(const item of items)if(!photos.some(p=>p.id===item.id))photos.push(item)
+  return {...project,photos,cover:project.cover||photos.find(p=>p.approved)?.id||''}
+}
 const seed = (id:string,title:string,cover:MediaId,order:number): RecordDemo => {
   const draft = {...emptyProject(),title,cover,photos:[photo(cover)],featured:true,order}
   return {id,editorial:'Publicado',draft,published:structuredClone(draft),history:[]}
@@ -70,4 +94,5 @@ export function retireProject(row:RecordDemo,archive=false):RecordDemo {
   return {...row,editorial:archive?'Archivado':'Borrador',published:null,history:row.published?[structuredClone(row.published),...row.history].slice(0,5):row.history}
 }
 export const projectHref=(id:string,preview=false)=>'/proyectos/?'+new URLSearchParams({proyecto:id,...(preview?{vista:'borrador'}:{})}).toString()
+
 

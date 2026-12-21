@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { initialProjects, createProject, featuredProjects, publicProjects, saveProject, publishProject, retireProject, photo, canPublish, publicationChecklist, projectHref, readProjects, storageKey } from '../src/projectDemo.ts'
+import { attachPhotos, mergeCatalogOptions, readCatalogs, writeCatalogs, catalogStorageKey, initialProjects, createProject, featuredProjects, publicProjects, saveProject, publishProject, retireProject, photo, canPublish, publicationChecklist, projectHref, readProjects, storageKey } from '../src/projectDemo.ts'
 
 test('only three published provisional projects, ordered independently of drafts',()=>{
  assert.equal(publicProjects(initialProjects).length,3)
@@ -59,5 +59,31 @@ test('legacy review state is loaded as draft without affecting published content
   assert.equal(loaded.editorial,'Borrador')
   assert.equal(loaded.draft.title,'Cambio no publicado')
   assert.equal(loaded.published.title,'Nave industrial')
+ }finally{Object.defineProperty(globalThis,'localStorage',{configurable:true,value:original})}
+})
+
+
+test('attach multiple photos without duplicates or replacing an existing cover',()=>{
+ const p=initialProjects[0].draft
+ const next=attachPhotos(p,[photo('nave'),photo('calle'),photo('topografia'),photo('calle')])
+ assert.deepEqual(next.photos.map(p=>p.id),['nave','plano','modelo','calle','topografia'])
+ assert.equal(next.cover,'nave')
+ assert.deepEqual(next.photos[0],p.photos[0])
+ const empty=createProject('new').draft
+ assert.equal(attachPhotos(empty,[{...photo('plano'),approved:false},photo('modelo')]).cover,'modelo')
+})
+test('catalogues reuse custom options and avoid case-insensitive duplicates',()=>{
+ assert.deepEqual(mergeCatalogOptions(['Industrial'],[' industrial ','Obra civil','obra civil']),['Industrial','Obra civil'])
+ const original=globalThis.localStorage
+ const memory=new Map()
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:key=>memory.get(key)||null,setItem:(key,value)=>memory.set(key,value)}})
+ try{
+  const defaults=readCatalogs()
+  assert.ok(defaults.category.includes('Industrial'))
+  assert.ok(writeCatalogs({category:[...defaults.category,'Obra civil'],service:[...defaults.service,'Topografía']}))
+  assert.ok(memory.has(catalogStorageKey))
+  assert.ok(readCatalogs().category.includes('Obra civil'))
+  assert.ok(readCatalogs().service.includes('Topografía'))
+  assert.equal(memory.has(storageKey),false)
  }finally{Object.defineProperty(globalThis,'localStorage',{configurable:true,value:original})}
 })
