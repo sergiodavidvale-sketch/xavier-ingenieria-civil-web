@@ -186,3 +186,39 @@
 .project-library-grid .project-thumbnail>small{margin-top:0;padding-bottom:4px;line-height:1.35;}
 .project-library-grid .project-thumbnail>small:last-child{padding-bottom:8px;}
 @media(max-width:600px){.project-media-controls,.project-classification-tools{grid-template-columns:1fr;}.project-picker-header button{width:100%;}.project-media-pagination .apu-actions{width:100%;justify-content:space-between;}}
+
+/* V5: folders are navigational, and each gallery photograph has one editor. */
+.project-folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;}
+.project-folder{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px;border:1px solid var(--steel-150);border-radius:8px;background:white;text-align:left;color:var(--navy-900);font:inherit;cursor:pointer;min-width:0;}
+.project-folder:hover{border-color:var(--cyan-dark);background:#f5faf9;}
+.project-folder:focus-visible{outline:2px solid var(--cyan-dark);outline-offset:2px;}
+.project-folder-icon{display:grid;place-items:center;background:#f3e9df;color:#a45a2d;width:46px;height:46px;border-radius:7px;}
+.project-folder strong,.project-folder small{display:block;overflow-wrap:anywhere;}
+.project-folder small{color:var(--steel-700);font-size:12px;margin-top:4px;}
+.project-folder>span:last-child{font-size:24px;color:var(--steel-700);}
+.project-folder-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:9px;color:var(--steel-700);font-size:13px;overflow-wrap:anywhere;}
+.project-folder-head,.project-gallery-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.project-folder-head h3,.project-gallery-heading h3{margin:0;color:var(--navy-950);overflow-wrap:anywhere;}
+.project-folder-head p,.project-gallery-heading p{margin:5px 0 0;}
+.project-gallery-panel{display:grid;gap:14px;min-width:0;border:1px solid var(--steel-150);border-radius:8px;padding:14px;background:white;}
+.project-gallery-grid .project-thumbnail>small{margin-top:0;padding-bottom:5px;}
+.project-gallery-missing{display:grid;place-items:center;aspect-ratio:4/3;background:var(--off-white);font-size:12px;text-align:center;}
+.project-gallery-empty{background:var(--off-white);border:1px dashed var(--steel-300);padding:24px 12px;border-radius:6px;text-align:center;color:var(--steel-700);}
+.project-gallery-empty p{margin:5px 0 0;font-size:13px;}
+.project-photo-config{display:grid;gap:13px;padding:15px;background:#f5faf9;border:1px solid #b7dcdd;border-radius:7px;min-width:0;}
+.project-photo-config .admin-eyebrow{margin:0 0 4px;}
+.project-photo-config>p{margin:0;}
+.project-photo-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.project-advanced .project-optional{margin-top:10px;}
+/* Public trial: titles have their own row, and long words cannot overlap images. */
+.portfolio-detail-heading{min-width:0;margin-bottom:20px;}
+.portfolio-detail-heading h1,.portfolio-card-copy h2,.portfolio-featured .project-card__body h3{min-width:0;max-width:100%;overflow-wrap:anywhere;hyphens:auto;word-break:normal;}
+.portfolio-detail-hero>.portfolio-detail-copy,.portfolio-detail-hero>figure,.portfolio-card-copy{min-width:0;overflow-wrap:anywhere;}
+.portfolio-detail-hero:has(>figure){align-items:start;}
+.portfolio-detail-hero:not(:has(>figure)){grid-template-columns:minmax(0,1fr);}
+.portfolio-featured .project-card{grid-template-rows:minmax(140px,1fr) auto;min-width:0;background:var(--navy-950);}
+.portfolio-featured .project-card__visual{position:relative;min-width:0;overflow:hidden;}
+.portfolio-featured .project-card__visual img{position:absolute;inset:0;}
+.portfolio-featured .project-card__visual::after{background:linear-gradient(0deg,rgb(4 20 38 / 15%),transparent 60%);}
+.portfolio-featured .project-card__body{min-width:0;align-self:stretch;padding:clamp(16px,2vw,26px);background:var(--navy-950);}
+@media(max-width:600px){.project-folder-grid{grid-template-columns:1fr;}.project-folder-head>button,.project-picker-header .apu-actions,.project-picker-header .apu-actions>button{width:100%;}.project-gallery-panel,.project-photo-config{padding:10px;}.portfolio-detail-heading h1{font-size:clamp(32px,8vw,46px);}}
