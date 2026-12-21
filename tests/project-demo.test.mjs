@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { initialProjects, createProject, featuredProjects, publicProjects, saveProject, publishProject, retireProject, photo, canPublish, projectHref } from '../src/projectDemo.ts'
+import { initialProjects, createProject, featuredProjects, publicProjects, saveProject, publishProject, retireProject, photo, canPublish, publicationChecklist, projectHref, readProjects, storageKey } from '../src/projectDemo.ts'
 
 test('only three published provisional projects, ordered independently of drafts',()=>{
  assert.equal(publicProjects(initialProjects).length,3)
@@ -9,15 +9,14 @@ test('only three published provisional projects, ordered independently of drafts
  assert.equal(publicProjects([updated])[0].project.title,'Nave industrial')
  assert.equal(featuredProjects([updated]).length,1)
 })
-test('new, validation, review, publish, retire, version history',()=>{
+test('new, validation, direct publication by sole administrator, retire, version history',()=>{
  const r=createProject('demo-test')
  assert.equal(canPublish(r.draft),false)
  assert.equal(publicProjects([r]).length,0)
  const draft={...r.draft,title:'Ejemplo',cover:'nave',photos:[photo('nave')],featured:true,order:1}
  const saved=saveProject(r,draft)
  assert.equal(canPublish(saved.draft),true)
- assert.equal(publishProject(saved),saved)
- const published=publishProject({...saved,editorial:'En revisión'})
+ const published=publishProject(saved)
  assert.equal(publicProjects([published])[0].project.title,'Ejemplo')
  const retired=retireProject(published,true)
  assert.equal(publicProjects([retired]).length,0)
@@ -28,7 +27,7 @@ test('unapproved photo cannot serve as cover or appear in public collections',()
  const bad=saveProject(r,{...r.draft,photos:r.draft.photos.map(p=>({...p,approved:false}))})
  assert.equal(canPublish(bad.draft),false)
  const draft={...r.draft,photos:r.draft.photos.map(p=>p.id==='nave'?p:{...p,approved:false})}
- const result=publishProject({...r,draft,editorial:'En revisión'})
+ const result=publishProject(saveProject(r,draft))
  assert.deepEqual(result.published.photos.map(p=>p.id),['nave'])
  assert.equal(result.published.before,'')
  assert.equal(result.published.after,'')
@@ -37,4 +36,28 @@ test('unapproved photo cannot serve as cover or appear in public collections',()
 test('routes share one static entry and percent encode identifier',()=>{
  assert.equal(projectHref('demo a'),'/proyectos/?proyecto=demo+a')
  assert.equal(projectHref('demo',true),'/proyectos/?proyecto=demo&vista=borrador')
+})
+
+
+test('checklist permits optional fields, rejects invalid year, missing local media and empty approved alt',()=>{
+ const p=initialProjects[0].draft
+ assert.ok(publicationChecklist(p).every(x=>x.ok))
+ assert.equal(canPublish({...p,year:'2200'}),false)
+ assert.equal(canPublish({...p,year:'2026'}),true)
+ const missing={...p,cover:'local-test',photos:[{...photo('local-test'),alt:'Vista local de prueba'}]}
+ assert.equal(canPublish(missing,id=>id!=='local-test'),false)
+ assert.equal(canPublish({...missing,photos:[{...photo('local-test'),alt:''}]}),false)
+ assert.equal(canPublish(missing),true)
+})
+test('legacy review state is loaded as draft without affecting published content',()=>{
+ const prior=initialProjects[0]
+ const local={...prior,editorial:'En revisión',draft:{...prior.draft,title:'Cambio no publicado'}}
+ const original=globalThis.localStorage
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:key=>key===storageKey?JSON.stringify([local]):null}})
+ try{
+  const loaded=readProjects()[0]
+  assert.equal(loaded.editorial,'Borrador')
+  assert.equal(loaded.draft.title,'Cambio no publicado')
+  assert.equal(loaded.published.title,'Nave industrial')
+ }finally{Object.defineProperty(globalThis,'localStorage',{configurable:true,value:original})}
 })

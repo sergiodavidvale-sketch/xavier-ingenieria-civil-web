@@ -312,3 +312,6 @@ La raíz conserva la redirección con proxy. Pages gestiona TLS de www y las reg
 
 ## DEC-WEB-033 — Portafolio y administrador modular (2026-12-21)
 **Estado:** propuesta de arquitectura; prototipo de ensayo autorizado, backend no autorizado. Reutilizar V02 de WEB-042, Pages y sistema comercial actual, ID de proyecto estable y snapshots publicados. Proponer API Worker/D1/R2/Access tras gate, sin datos reales ni exposición de precios; costos y controles en [WEB-043](product/WEB-043-PROJECT-PORTFOLIO.md). Sin afectar producción.
+
+## DEC-WEB-034 — Administrador único y simplificación de WEB-043 (2026-12-21)
+**Estado: aprobado por responsable para el alcance actual.** Sergio administra globalmente y publica directamente, sin enviar a revisión. Roles/editor/aprobador, Francisco Xavier como usuario, notificaciones y flujo de revisión por terceros son evolución futura, no requisitos del desarrollo actual. Conservar borradores, snapshots públicos y futuro aislamiento de acceso. La demo local no incorpora autenticación real ni backend; la protección efectiva es requisito previo a datos reales. [WEB-043 v1.1](product/WEB-043-PROJECT-PORTFOLIO.md).

@@ -1,38 +1,98 @@
-import { useState } from 'react'
-import { media } from './projectMedia'
-import { canPublish, createProject, emptyProject, mediaIds, photo, projectHref, publishProject, readProjects, retireProject, saveProject, writeProjects, type Construction, type MediaId, type Project, type RecordDemo } from './projectDemo'
+import { useState, type ChangeEvent } from 'react'
+import { mediaLimit, readMedia, uploadLocalImages, type MediaItem } from './projectMedia'
+import { canPublish, createProject, emptyProject, photo, projectHref, publicationChecklist, publishProject, readProjects, retireProject, saveProject, writeProjects, type Construction, type MediaId, type Project, type RecordDemo } from './projectDemo'
 
-export function ProjectLibrary(){
-  return <section className="admin-panel project-admin-panel"><div className="admin-panel-head"><h2>Biblioteca multimedia de ensayo</h2><span className="admin-pill draft">{mediaIds.length} recursos</span></div><p>Estos son los recursos conceptuales ya existentes. Selecciónalos y configura su autorización, texto alternativo y recorte en la ficha de cada proyecto. No se cargan archivos reales ni se almacenan originales en esta demo.</p><div className="project-media-grid">{mediaIds.map(id=><figure key={id}><img src={media[id].src} alt={media[id].name}/><figcaption>{media[id].name}</figcaption></figure>)}</div></section>
+type Library=ReturnType<typeof readMedia>
+const stepNames=['Información','Descripción','Fotografías','Vista previa','Publicación'] as const
+const stepDescriptions=[
+  'Define cómo se identificará el proyecto en el portal. El nombre es obligatorio; completa los datos confirmados.',
+  'Describe el trabajo de FRACXA. Los apartados son opcionales y los vacíos no aparecen en la ficha pública.',
+  'Elige una portada y las imágenes autorizadas de la galería. Las etapas y el comparador son opcionales.',
+  'Comprueba el nombre, el contenido y la portada antes de abrir la ficha completa.',
+  'Revisa los requisitos y publica directamente como administrador global.'
+]
+function MediaUpload({onUploaded,library}:{onUploaded:(items:MediaItem[])=>void;library:Library}){
+  const [busy,setBusy]=useState(false)
+  const [message,setMessage]=useState('')
+  const count=Object.values(library).filter(x=>x.local).length
+  async function loadFiles(e:ChangeEvent<HTMLInputElement>){
+    const files=Array.from(e.target.files||[])
+    e.target.value=''
+    if(!files.length)return
+    setBusy(true);setMessage('Preparando imágenes…')
+    try{
+      const result=await uploadLocalImages(files)
+      onUploaded(result.added)
+      setMessage([result.added.length?result.added.length+' imagen(es) guardadas en este navegador.':'',...result.errors].filter(Boolean).join(' '))
+    }finally{setBusy(false)}
+  }
+  return <div className="project-upload">
+    <div><strong>Subir imágenes desde tu equipo</strong><p>JPG, PNG o WebP · máximo 10 MB por archivo · {count}/{mediaLimit} imágenes locales.</p><p>La demo guarda una copia optimizada sin metadatos originales en este navegador. No se envía a GitHub, R2 ni a otros usuarios. Utiliza solo imágenes de prueba no confidenciales.</p></div>
+    <label className="project-file-label">Seleccionar fotografías<input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={busy||count>=mediaLimit} onChange={loadFiles}/></label>
+    {message&&<p className="project-upload-message" role="status">{message}</p>}
+  </div>
 }
-const tabs=['Información general','Descripción y alcance','Fotografías','Evolución','Antes y después','Publicación'] as const
+export function ProjectLibrary(){
+  const [library,setLibrary]=useState(readMedia)
+  return <section className="admin-panel project-admin-panel"><div className="admin-panel-head"><h2>Biblioteca multimedia</h2><span className="admin-pill draft">{Object.keys(library).length} recursos</span></div><p>Usa esta biblioteca para incorporar recursos de prueba y reutilizarlos en las fichas. La biblioteca definitiva con almacenamiento privado queda pendiente.</p><MediaUpload library={library} onUploaded={()=>setLibrary(readMedia())}/><div className="project-media-grid">{Object.values(library).map(item=><figure key={item.id}><img src={item.src} alt={item.name}/><figcaption>{item.name}<small>{item.local?'Local · solo este navegador':'Recurso demostrativo existente'}</small></figcaption></figure>)}</div></section>
+}
+
 export function ProjectAdmin(){
   const [rows,setRows]=useState(readProjects)
   const [selected,setSelected]=useState(rows[0]?.id||'')
   const [draft,setDraft]=useState<Project>(()=>structuredClone(rows[0]?.draft||emptyProject()))
-  const [tab,setTab]=useState<typeof tabs[number]>(tabs[0])
+  const [step,setStep]=useState(0)
   const [message,setMessage]=useState('')
   const [query,setQuery]=useState('')
+  const [library,setLibrary]=useState(readMedia)
   const [chosenMedia,setChosenMedia]=useState<MediaId>('nave')
   const row=rows.find(r=>r.id===selected)
   const dirty=JSON.stringify(draft)!==JSON.stringify(row?.draft)
+  const available=(id:MediaId)=>Boolean(library[id])
+  const checklist=publicationChecklist(draft,available)
+  const requiredOk=checklist.every(c=>c.ok)
   const patch=(p:Partial<Project>)=>setDraft(d=>({...d,...p}))
   function persist(next:RecordDemo[],msg:string){
-    setRows(next);setMessage(writeProjects(next)?msg:msg+' No se pudo guardar en este navegador; la vista pública no se actualizará.')
+    if(!writeProjects(next)){setMessage('No se pudo guardar. El almacenamiento del navegador no está disponible o está lleno. Tus modificaciones siguen en la ficha abierta.');return false}
+    setRows(next);setMessage(msg);return true
+  }
+  function update(next:RecordDemo,msg:string){
+    const ok=persist(rows.map(r=>r.id===next.id?next:r),msg)
+    if(ok)setDraft(structuredClone(next.draft))
+    return ok
+  }
+  function save(){
+    return row?update(saveProject(row,draft),'Borrador guardado. La versión publicada no cambia.'):false
+  }
+  function go(next:number){
+    if(dirty&&!save())return
+    setStep(next)
   }
   function select(r:RecordDemo){
-    if(dirty&&row&&!window.confirm('¿Descartar los cambios no guardados?'))return
-    setSelected(r.id);setDraft(structuredClone(r.draft));setTab(tabs[0]);setMessage('')
+    if(r.id===selected)return
+    if(dirty&&row&&!save())return
+    setSelected(r.id);setDraft(structuredClone(r.draft));setStep(0);setMessage('')
   }
   function create(){
-    if(dirty&&row&&!window.confirm('¿Descartar los cambios no guardados?'))return
+    if(dirty&&row&&!save())return
     const r=createProject('demo-'+crypto.randomUUID())
-    persist([...rows,r],'Nuevo borrador de ensayo creado.');setSelected(r.id);setDraft(r.draft);setTab(tabs[0])
+    // Preserve previously saved edit when creating another row.
+    const updated=dirty&&row?rows.map(x=>x.id===row.id?saveProject(row,draft):x):rows
+    if(persist([...updated,r],'Nuevo proyecto de ensayo creado. Completa los campos siguiendo los pasos.')){
+      setSelected(r.id);setDraft(r.draft);setStep(0)
+    }
   }
-  function update(next:RecordDemo,msg:string){persist(rows.map(r=>r.id===next.id?next:r),msg);setDraft(structuredClone(next.draft))}
   function addPhoto(id:MediaId){
-    if(draft.photos.some(p=>p.id===id))return
-    patch({photos:[...draft.photos,photo(id)],cover:draft.cover||id})
+    if(draft.photos.some(p=>p.id===id)||!library[id])return
+    patch({photos:[...draft.photos,{...photo(id),alt:library[id].local?'':library[id].name}],cover:draft.cover||id})
+  }
+  function upload(items:MediaItem[]){
+    setLibrary(readMedia())
+    if(items.length){
+      const existing=new Set(draft.photos.map(p=>p.id))
+      const additions=items.filter(i=>!existing.has(i.id)).map(i=>({...photo(i.id),alt:''}))
+      patch({photos:[...draft.photos,...additions],cover:draft.cover||additions[0]?.id||''})
+    }
   }
   function movePhoto(index:number,delta:number){
     const photos=[...draft.photos];const target=index+delta
@@ -42,20 +102,55 @@ export function ProjectAdmin(){
   function removePhoto(id:MediaId){
     patch({photos:draft.photos.filter(x=>x.id!==id),cover:draft.cover===id?'':draft.cover,before:draft.before===id?'':draft.before,after:draft.after===id?'':draft.after,stages:draft.stages.map(s=>s.photo===id?{...s,photo:''}:s)})
   }
-  function approvedOptions(){return draft.photos.filter(p=>p.approved).map(p=><option key={p.id} value={p.id}>{media[p.id].name}</option>)}
-  return <div className="project-admin"><div className="admin-metrics"><div><span>Registros de ensayo</span><strong>{rows.length}</strong></div><div><span>Visibles en este navegador</span><strong>{rows.filter(r=>r.published).length}</strong></div><div><span>Destacados publicados</span><strong>{Math.min(3,rows.filter(r=>r.published?.featured).length)}</strong></div></div>
-    <div className="admin-panel project-admin-panel"><div className="admin-panel-head"><h2>Proyectos registrados</h2><button type="button" className="admin-primary" onClick={create}>+ Crear proyecto</button></div><label>Buscar proyecto<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Nombre público"/></label><div className="project-admin-list">{rows.filter(r=>(r.draft.title+' '+r.editorial).toLowerCase().includes(query.toLowerCase())).map(r=><button key={r.id} type="button" className={'project-admin-row '+(selected===r.id?'selected':'')} onClick={()=>select(r)}><strong>{r.draft.title||'Proyecto sin nombre'}</strong><span>{r.editorial}{r.published&&r.editorial!=='Publicado'?' · versión anterior visible':''}</span><span>{r.published?.featured?'★ Destacado':r.published?'Visible':'No visible'}</span></button>)}</div></div>
-    <p className="admin-status" role="status">{message}</p>
-    {row&&<section className="admin-panel project-admin-panel"><div className="admin-panel-head"><div><p className="admin-eyebrow">Ficha editable</p><h2>{draft.title||'Proyecto sin nombre'}</h2></div><span className="admin-pill draft">{dirty?'Cambios sin guardar':row.editorial}</span></div>
-      <div className="project-admin-tabs" aria-label="Secciones de la ficha">{tabs.map(t=><button key={t} type="button" className={t===tab?'admin-nav active':'admin-nav'} aria-pressed={t===tab} onClick={()=>setTab(t)}>{t}</button>)}</div>
-      {tab===tabs[0]&&<div className="project-form-grid"><label>Nombre público<input value={draft.title} onChange={e=>patch({title:e.target.value})}/></label><label>Categoría<input value={draft.category} onChange={e=>patch({category:e.target.value})} placeholder="Sin confirmar"/></label><label>Servicio<input value={draft.service} onChange={e=>patch({service:e.target.value})} placeholder="Sin confirmar"/></label><label>Estado constructivo<select value={draft.construction} onChange={e=>patch({construction:e.target.value as Construction})}><option value="">Sin confirmar</option><option>En ejecución</option><option>Finalizado</option><option>En pausa</option></select></label><label>Año (opcional)<input type="number" min="1900" max="2100" value={draft.year} onChange={e=>patch({year:e.target.value})}/></label></div>}
-      {tab===tabs[1]&&<div className="project-form-grid"><label className="project-full">Descripción breve<textarea rows={3} value={draft.summary} onChange={e=>patch({summary:e.target.value})}/></label><label className="project-full">Historia del proyecto<textarea rows={5} value={draft.story} onChange={e=>patch({story:e.target.value})}/></label><label className="project-full">Alcance de FRACXA<textarea rows={5} value={draft.scope} onChange={e=>patch({scope:e.target.value})}/></label></div>}
-      {tab===tabs[2]&&<><p>Selecciona recursos demostrativos de la biblioteca. No cargues datos ni fotografías reales. Puedes editar su descripción, ordenar y autorizar cada asociación.</p><div className="apu-actions"><select aria-label="Recurso de biblioteca" value={chosenMedia} onChange={e=>setChosenMedia(e.target.value as MediaId)}>{mediaIds.map(id=><option key={id} value={id}>{media[id].name}</option>)}</select><button type="button" className="admin-secondary" onClick={()=>addPhoto(chosenMedia)} disabled={draft.photos.some(p=>p.id===chosenMedia)}>Agregar imagen</button></div><label>Portada<select value={draft.cover} onChange={e=>patch({cover:e.target.value as MediaId|''})}><option value="">Sin portada</option>{approvedOptions()}</select></label>{draft.cover&&<div className="project-cover-preview"><figure><img src={media[draft.cover].src} alt="Recorte de escritorio"/><figcaption>Escritorio</figcaption></figure><figure><img src={media[draft.cover].src} alt="Recorte de móvil"/><figcaption>Móvil</figcaption></figure></div>}<div className="project-media-edit">{draft.photos.map((p,i)=><article key={p.id}><img src={media[p.id].src} alt={p.alt}/><div><strong>{media[p.id].name}</strong><label>Texto alternativo<input value={p.alt} onChange={e=>patch({photos:draft.photos.map(x=>x.id===p.id?{...x,alt:e.target.value}:x)})}/></label><label>Descripción<input value={p.caption} onChange={e=>patch({photos:draft.photos.map(x=>x.id===p.id?{...x,caption:e.target.value}:x)})}/></label><label className="project-checkbox"><input type="checkbox" checked={p.approved} onChange={e=>patch({photos:draft.photos.map(x=>x.id===p.id?{...x,approved:e.target.checked}:x)})}/> Autorizada para ensayo</label><div className="apu-actions"><button type="button" className="admin-secondary" disabled={i===0} onClick={()=>movePhoto(i,-1)}>↑ Subir</button><button type="button" className="admin-secondary" disabled={i===draft.photos.length-1} onClick={()=>movePhoto(i,1)}>↓ Bajar</button><button type="button" className="admin-secondary" onClick={()=>removePhoto(p.id)}>Retirar</button></div></div></article>)}</div></>}
-      {tab===tabs[3]&&<><p>Agrega etapas opcionales en el orden de ejecución. Solo datos ficticios.</p><button type="button" className="admin-secondary" onClick={()=>patch({stages:[...draft.stages,{id:crypto.randomUUID(),title:'',description:'',photo:''}]})}>+ Agregar etapa</button>{draft.stages.map((s,i)=><fieldset className="apu-resource" key={s.id}><legend>Etapa {i+1}</legend><label>Nombre<input value={s.title} onChange={e=>patch({stages:draft.stages.map(x=>x.id===s.id?{...x,title:e.target.value}:x)})}/></label><label>Descripción<textarea value={s.description} onChange={e=>patch({stages:draft.stages.map(x=>x.id===s.id?{...x,description:e.target.value}:x)})}/></label><label>Recurso asociado<select value={s.photo} onChange={e=>patch({stages:draft.stages.map(x=>x.id===s.id?{...x,photo:e.target.value as MediaId|''}:x)})}><option value="">Sin imagen</option>{approvedOptions()}</select></label><button type="button" className="admin-secondary" onClick={()=>patch({stages:draft.stages.filter(x=>x.id!==s.id)})}>Retirar etapa</button></fieldset>)}</>}
-      {tab===tabs[4]&&<><p>El comparador es opcional. Selecciona dos imágenes autorizadas de la ficha; en ensayo no documentan una evolución real.</p><div className="project-form-grid"><label>Antes<select value={draft.before} onChange={e=>patch({before:e.target.value as MediaId|''})}><option value="">Sin imagen</option>{approvedOptions()}</select></label><label>Después<select value={draft.after} onChange={e=>patch({after:e.target.value as MediaId|''})}><option value="">Sin imagen</option>{approvedOptions()}</select></label></div></>}
-      {tab===tabs[5]&&<><label className="project-checkbox"><input type="checkbox" checked={draft.featured} onChange={e=>patch({featured:e.target.checked})}/> Destacar en la página principal</label><label>Orden (menor aparece primero)<input type="number" min="1" value={draft.order} onChange={e=>patch({order:Math.max(1,Number(e.target.value)||1)})}/></label><p>Se muestran hasta tres destacados publicados. El borrador y la versión pública son independientes.</p>{row.history.length>0&&<><h3>Historial local de versiones publicadas</h3>{row.history.map((p,i)=><div className="apu-history" key={i}><span>{p.title} · versión previa {i+1}</span><button type="button" className="admin-secondary" onClick={()=>{if(!dirty||window.confirm('¿Descartar los cambios no guardados?')){setDraft(structuredClone(p));setMessage('Versión anterior recuperada como edición sin guardar.')}}}>Recuperar</button></div>)}</>}</>}
-      <div className="project-admin-actions"><button type="button" className="admin-primary" onClick={()=>update(saveProject(row,draft),'Borrador guardado en este navegador.')}>Guardar borrador</button><a className="admin-secondary" href={projectHref(row.id,true)} target="_blank" rel="noreferrer" onClick={e=>{if(dirty){e.preventDefault();setMessage('Guarda el borrador para abrir su vista previa.')}}}>Vista previa ↗</a><button type="button" className="admin-secondary" disabled={dirty||!canPublish(draft)||row.editorial==='Archivado'||row.editorial==='Publicado'} onClick={()=>update({...row,editorial:'En revisión'},'Borrador en revisión.')}>Enviar a revisión</button><button type="button" className="admin-primary" disabled={dirty||row.editorial!=='En revisión'||!canPublish(draft)} onClick={()=>update(publishProject(row),'Versión de ensayo publicada en este navegador.')}>Publicar en demo</button>{row.published&&<button type="button" className="admin-secondary" disabled={dirty} onClick={()=>update(retireProject(row),'Publicación retirada.')}>Retirar publicación</button>}<button type="button" className="admin-secondary" disabled={dirty||row.editorial==='Archivado'} onClick={()=>{if(window.confirm('¿Archivar este proyecto y retirarlo del catálogo de ensayo?'))update(retireProject(row,true),'Proyecto archivado.')}}>Archivar</button></div>
-      {!canPublish(draft)&&<p className="portfolio-muted">Para publicar, completa el nombre y selecciona una portada autorizada.</p>}{row.published&&<a href={projectHref(row.id)} target="_blank" rel="noreferrer">Abrir ficha publicada ↗</a>}
-    </section>}
+  function changePhoto(id:MediaId,p:Partial<Project['photos'][number]>){
+    patch({photos:draft.photos.map(x=>x.id===id?{...x,...p}:x)})
+  }
+  const approvedOptions=()=>draft.photos.filter(p=>p.approved&&available(p.id)).map(p=><option key={p.id} value={p.id}>{library[p.id].name}</option>)
+  const previewUrl=row?projectHref(row.id,true):''
+  function publish(){
+    if(!row||!canPublish(draft,available))return
+    const candidate=publishProject(saveProject(row,draft))
+    update(candidate,'Proyecto publicado en la demo de este navegador.')
+  }
+  return <div className="project-admin-v2">
+    <div className="project-management-note"><strong>Administrador global · Sergio</strong><span>Publicación directa, sin revisión ni perfiles adicionales. Los cambios son locales; acceso sin autenticación en esta demo.</span></div>
+    <div className="project-workspace">
+    <aside className="admin-panel project-records" aria-label="Seleccionar proyecto">
+      <div className="admin-panel-head"><h2>Proyectos</h2><span className="admin-pill draft">{rows.length}</span></div>
+      <button type="button" className="admin-primary" onClick={create}>+ Crear proyecto</button>
+      <label>Buscar<input placeholder="Buscar por nombre…" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+      <p className="portfolio-muted">{rows.filter(r=>r.published).length} publicados · {rows.filter(r=>!r.published&&r.editorial!=='Archivado').length} borradores</p>
+      <div className="project-record-list">{rows.filter(r=>(r.draft.title+' '+r.editorial).toLowerCase().includes(query.toLowerCase())).map(r=><button key={r.id} type="button" className={'project-record '+(selected===r.id?'selected':'')} aria-current={selected===r.id?'true':undefined} onClick={()=>select(r)}>
+        {r.draft.cover&&library[r.draft.cover]?<img src={library[r.draft.cover].src} alt=""/>:<span className="project-record-placeholder" aria-hidden="true">▧</span>}
+        <span><strong>{r.draft.title||'Proyecto sin nombre'}</strong><small>{r.editorial==='En revisión'?'Borrador':r.editorial}{r.published&&r.editorial!=='Publicado'?' · versión visible':''}{r.published?.featured?' · ★':''}</small></span>
+      </button>)}</div>
+    </aside>
+    {row?<section className="admin-panel project-wizard">
+      <div className="project-wizard-heading"><div><p className="admin-eyebrow">Editar proyecto</p><h2>{draft.title||'Nuevo proyecto'}</h2></div><span className={'admin-pill '+(dirty?'reviewing':row.published?'enabled':'draft')}>{dirty?'Sin guardar':row.editorial==='En revisión'?'Borrador':row.editorial}</span></div>
+      <nav className="project-steps" aria-label="Pasos del formulario">{stepNames.map((name,i)=><button key={name} type="button" onClick={()=>go(i)} aria-current={step===i?'step':undefined} className={step===i?'current':step>i?'complete':''}><span>{i+1}</span><strong>{name}</strong></button>)}</nav>
+      <div className="project-step-heading"><p className="admin-eyebrow">Paso {step+1} de {stepNames.length}</p><h3>{stepNames[step]}</h3><p>{stepDescriptions[step]}</p></div>
+      {step===0&&<div className="project-form-grid"><label className="project-full">Nombre público <span className="project-required">Obligatorio</span><input value={draft.title} onChange={e=>patch({title:e.target.value})} placeholder="Ej. Remodelación de vivienda" required/></label><label>Categoría <small>Recomendada</small><input value={draft.category} onChange={e=>patch({category:e.target.value})} placeholder="Ej. Industrial, residencial…"/></label><label>Servicio <small>Recomendado</small><input value={draft.service} onChange={e=>patch({service:e.target.value})} placeholder="Ej. Construcción, supervisión…"/></label><label>Estado constructivo <small>Opcional</small><select value={draft.construction} onChange={e=>patch({construction:e.target.value as Construction})}><option value="">Sin confirmar</option><option>En ejecución</option><option>Finalizado</option><option>En pausa</option></select></label><label>Año <small>Opcional</small><input type="number" min="1900" max="2100" value={draft.year} onChange={e=>patch({year:e.target.value})} placeholder="Ej. 2026"/></label></div>}
+      {step===1&&<div className="project-form-grid"><label className="project-full">Descripción breve<textarea rows={3} value={draft.summary} onChange={e=>patch({summary:e.target.value})} placeholder="Resume en una o dos frases de qué trata el proyecto."/></label><label className="project-full">Historia del proyecto<textarea rows={4} value={draft.story} onChange={e=>patch({story:e.target.value})} placeholder="Contexto, necesidad y evolución, si están confirmados."/></label><label className="project-full">Alcance de FRACXA<textarea rows={4} value={draft.scope} onChange={e=>patch({scope:e.target.value})} placeholder="¿Qué servicios o trabajos realizó FRACXA?"/></label></div>}
+      {step===2&&<div className="project-wizard-fields">
+        <MediaUpload library={library} onUploaded={upload}/>
+        <h3>1. Agrega recursos a la ficha</h3><div className="project-media-picker"><label>Seleccionar de la biblioteca<select value={chosenMedia} onChange={e=>setChosenMedia(e.target.value as MediaId)}>{Object.values(library).map(i=><option key={i.id} value={i.id}>{i.name}</option>)}</select></label><button type="button" className="admin-secondary" disabled={draft.photos.some(p=>p.id===chosenMedia)} onClick={()=>addPhoto(chosenMedia)}>Agregar imagen</button></div>
+        <h3>2. Elige una portada <span className="project-required">Obligatoria</span></h3><label>Imagen principal<select value={draft.cover} onChange={e=>patch({cover:e.target.value as MediaId|''})}><option value="">Selecciona una imagen autorizada</option>{approvedOptions()}</select></label>
+        {draft.cover&&library[draft.cover]&&<div className="project-cover-preview"><figure><img src={library[draft.cover].src} alt="Recorte de escritorio"/><figcaption>Escritorio</figcaption></figure><figure><img src={library[draft.cover].src} alt="Recorte móvil"/><figcaption>Móvil</figcaption></figure></div>}
+        <h3>3. Revisa tu galería ({draft.photos.length})</h3><p className="portfolio-muted">Escribe un texto alternativo breve para cada imagen autorizada. Comprueba que no muestre información privada.</p>
+        <div className="project-media-edit">{draft.photos.map((p,i)=><article key={p.id}>{library[p.id]?<img src={library[p.id].src} alt={p.alt}/>:<span>Imagen no disponible</span>}<div><strong>{library[p.id]?.name||'Recurso no disponible'}</strong><label>Texto alternativo<input value={p.alt} onChange={e=>changePhoto(p.id,{alt:e.target.value})} placeholder="Describe lo que se ve"/></label><label>Pie de imagen <small>Opcional</small><input value={p.caption} onChange={e=>changePhoto(p.id,{caption:e.target.value})} placeholder="Contexto de la fotografía"/></label><label className="project-checkbox"><input type="checkbox" checked={p.approved} onChange={e=>changePhoto(p.id,{approved:e.target.checked})}/> Autorizada para la publicación local de ensayo</label><div className="apu-actions"><button type="button" className="admin-secondary" disabled={i===0} onClick={()=>movePhoto(i,-1)}>↑ Subir</button><button type="button" className="admin-secondary" disabled={i===draft.photos.length-1} onClick={()=>movePhoto(i,1)}>↓ Bajar</button><button type="button" className="admin-secondary" onClick={()=>removePhoto(p.id)}>Retirar de ficha</button></div></div></article>)}</div>
+        <details className="project-optional"><summary>Evolución de la obra · opcional ({draft.stages.length})</summary><p>Registra etapas en el orden que quieras presentar.</p><button type="button" className="admin-secondary" onClick={()=>patch({stages:[...draft.stages,{id:crypto.randomUUID(),title:'',description:'',photo:''}]})}>+ Agregar etapa</button>{draft.stages.map((s,i)=><fieldset className="apu-resource" key={s.id}><legend>Etapa {i+1}</legend><label>Nombre<input value={s.title} onChange={e=>patch({stages:draft.stages.map(x=>x.id===s.id?{...x,title:e.target.value}:x)})}/></label><label>Descripción<textarea value={s.description} onChange={e=>patch({stages:draft.stages.map(x=>x.id===s.id?{...x,description:e.target.value}:x)})}/></label><label>Imagen asociada<select value={s.photo} onChange={e=>patch({stages:draft.stages.map(x=>x.id===s.id?{...x,photo:e.target.value as MediaId|''}:x)})}><option value="">Sin imagen</option>{approvedOptions()}</select></label><button type="button" className="admin-secondary" onClick={()=>patch({stages:draft.stages.filter(x=>x.id!==s.id)})}>Retirar etapa</button></fieldset>)}</details>
+        <details className="project-optional"><summary>Antes y después · opcional</summary><p>Selecciona dos imágenes autorizadas. En ensayo es una comparación ilustrativa.</p><div className="project-form-grid"><label>Antes<select value={draft.before} onChange={e=>patch({before:e.target.value as MediaId|''})}><option value="">Sin imagen</option>{approvedOptions()}</select></label><label>Después<select value={draft.after} onChange={e=>patch({after:e.target.value as MediaId|''})}><option value="">Sin imagen</option>{approvedOptions()}</select></label></div></details>
+      </div>}
+      {step===3&&<div className="project-wizard-fields"><div className="project-preview-card">{draft.cover&&library[draft.cover]?<img src={library[draft.cover].src} alt="Vista previa de portada"/>:<div className="project-preview-empty">Selecciona una portada en Fotografías.</div>}<div><p className="admin-eyebrow">Ficha de ensayo</p><h3>{draft.title||'Proyecto sin nombre'}</h3><p>{[draft.category,draft.service,draft.construction,draft.year].filter(Boolean).join(' · ')}</p>{draft.summary&&<p>{draft.summary}</p>}<small>{draft.photos.filter(p=>p.approved).length} imágenes autorizadas · {draft.stages.filter(x=>x.title.trim()).length} etapas</small></div></div><a className="admin-primary project-open-preview" href={previewUrl} target="_blank" rel="noreferrer" onClick={e=>{if(dirty&&!save())e.preventDefault()}}>Abrir vista previa completa ↗</a><p className="portfolio-muted">La vista previa es un borrador visible únicamente en este navegador. Puedes regresar a cualquier paso para ajustar la información.</p></div>}
+      {step===4&&<div className="project-wizard-fields"><div className="project-checklist"><div className="admin-panel-head"><h3>Requisitos para publicar</h3><span className={'admin-pill '+(requiredOk?'enabled':'reviewing')}>{checklist.filter(c=>c.ok).length}/{checklist.length} completos</span></div>{checklist.map(c=><div key={c.id} className={c.ok?'done':'pending'}><span aria-hidden="true">{c.ok?'✓':'○'}</span><span>{c.label}</span>{!c.ok&&<button type="button" className="admin-text-button" onClick={()=>go(c.id==='title'||c.id==='year'?0:2)}>Completar</button>}</div>)}</div>
+        <div className="project-publish-settings"><h3>Presentación en el portal</h3><label className="project-checkbox"><input type="checkbox" checked={draft.featured} onChange={e=>patch({featured:e.target.checked})}/> Mostrar entre los proyectos destacados</label><label>Orden de presentación <small>Un número menor aparece primero.</small><input type="number" min="1" value={draft.order} onChange={e=>patch({order:Math.max(1,Number(e.target.value)||1)})}/></label><p className="portfolio-muted">El inicio muestra hasta tres destacados. El resto aparece en el catálogo.</p></div>
+        <div className="project-publish"><div><strong>{row.published?'Actualizar publicación':'Publicar proyecto'}</strong><p>Publicación directa en la demo de este navegador. No hay revisión por otro usuario.</p></div><button type="button" className="admin-primary" disabled={!requiredOk||(!dirty&&row.editorial==='Publicado')} onClick={publish}>{row.published?'Publicar cambios':'Publicar en demo'}</button></div>
+        {row.published&&<a href={projectHref(row.id)} target="_blank" rel="noreferrer">Abrir ficha publicada ↗</a>}
+        <details className="project-optional"><summary>Historial y administración avanzada</summary>{row.history.length>0?row.history.map((p,i)=><div className="apu-history" key={i}><span>{p.title} · versión previa {i+1}</span><button type="button" className="admin-secondary" onClick={()=>{if(!dirty||window.confirm('¿Descartar cambios sin guardar?')){setDraft(structuredClone(p));setMessage('Versión anterior recuperada como borrador sin guardar.')}}}>Recuperar</button></div>):<p>No existen versiones previas.</p>}<div className="apu-actions">{row.published&&<button type="button" className="admin-secondary" disabled={dirty} onClick={()=>update(retireProject(row),'Publicación retirada.')}>Retirar publicación</button>}<button type="button" className="admin-secondary" disabled={dirty||row.editorial==='Archivado'} onClick={()=>{if(window.confirm('¿Archivar este proyecto y retirarlo del catálogo de ensayo?'))update(retireProject(row,true),'Proyecto archivado.')}}>Archivar</button></div></details>
+      </div>}
+      <p className="project-save-status" role="status">{message|| (dirty?'Cambios sin guardar. Se guardan como borrador al cambiar de paso.':'Cambios guardados en este navegador.')}</p>
+      <div className="project-wizard-footer"><button type="button" className="admin-secondary" disabled={step===0} onClick={()=>go(step-1)}>← Anterior</button><button type="button" className="admin-secondary" disabled={!dirty} onClick={save}>Guardar borrador</button>{step<4&&<button type="button" className="admin-primary" onClick={()=>go(step+1)}>Siguiente →</button>}</div>
+    </section>:<section className="admin-panel"><h2>Empieza tu portafolio</h2><p>Crea el primer proyecto para abrir el asistente.</p><button type="button" className="admin-primary" onClick={create}>Crear proyecto</button></section>}
+    </div>
   </div>
 }

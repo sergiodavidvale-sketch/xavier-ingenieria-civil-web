@@ -1,5 +1,6 @@
 export const mediaIds = ['nave','supervision','ejecucion','plano','modelo','planeacion','topografia','calle'] as const
-export type MediaId = typeof mediaIds[number]
+export type BuiltinMediaId = typeof mediaIds[number]
+export type MediaId = BuiltinMediaId | `local-${string}`
 export type Editorial = 'Borrador' | 'En revisión' | 'Publicado' | 'Archivado'
 export type Construction = '' | 'En ejecución' | 'Finalizado' | 'En pausa'
 export type Photo = { id: MediaId; alt: string; caption: string; approved: boolean }
@@ -26,7 +27,7 @@ export const storageKey = 'fracxa-preview-projects-v1'
 export function readProjects():RecordDemo[] {
   try {
     const raw=localStorage.getItem(storageKey)
-    if(raw){const rows:unknown=JSON.parse(raw);if(Array.isArray(rows)&&rows.every(r=>r&&typeof r.id==='string'&&r.draft&&Array.isArray(r.history)))return rows as RecordDemo[]}
+    if(raw){const rows:unknown=JSON.parse(raw);if(Array.isArray(rows)&&rows.every(r=>r&&typeof r.id==='string'&&r.draft&&Array.isArray(r.history)))return (rows as RecordDemo[]).map(r=>r.editorial==='En revisión'?{...r,editorial:'Borrador'}:r)}
   } catch { /* storage unavailable; seed is safe */ }
   return structuredClone(initialProjects)
 }
@@ -45,8 +46,16 @@ export function featuredProjects(rows:RecordDemo[]) {
 export function saveProject(row:RecordDemo,draft:Project):RecordDemo {
   return {...row,editorial:'Borrador',draft:structuredClone(draft)}
 }
-export function canPublish(p:Project) {
-  return Boolean(p.title.trim() && p.cover && p.photos.some(x=>x.id===p.cover&&x.approved))
+export function publicationChecklist(p:Project, available:(id:MediaId)=>boolean=()=>true) {
+  return [
+    {id:'title',label:'Nombre público del proyecto',ok:Boolean(p.title.trim())},
+    {id:'cover',label:'Portada seleccionada y autorizada',ok:Boolean(p.cover&&p.photos.some(x=>x.id===p.cover&&x.approved)&&available(p.cover))},
+    {id:'alt',label:'Texto alternativo de las imágenes autorizadas',ok:p.photos.filter(x=>x.approved).every(x=>x.alt.trim()&&available(x.id))},
+    {id:'year',label:'Año válido si se proporciona (1900–2100)',ok:!p.year||(/^\d{4}$/.test(p.year)&&Number(p.year)>=1900&&Number(p.year)<=2100)},
+  ]
+}
+export function canPublish(p:Project,available:(id:MediaId)=>boolean=()=>true) {
+  return publicationChecklist(p,available).every(c=>c.ok)
 }
 export function approvedContent(p:Project):Project {
   const photos=p.photos.filter(x=>x.approved)
@@ -54,10 +63,11 @@ export function approvedContent(p:Project):Project {
   return {...structuredClone(p),photos,cover:allowed(p.cover)?p.cover:'',before:allowed(p.before)?p.before:'',after:allowed(p.after)?p.after:'',stages:p.stages.filter(s=>s.title.trim()).map(s=>({...s,photo:allowed(s.photo)?s.photo:''}))}
 }
 export function publishProject(row:RecordDemo):RecordDemo {
-  if(!canPublish(row.draft)||row.editorial!=='En revisión')return row
+  if(!canPublish(row.draft))return row
   return {...row,editorial:'Publicado',published:approvedContent(row.draft),history:row.published?[structuredClone(row.published),...row.history].slice(0,5):row.history}
 }
 export function retireProject(row:RecordDemo,archive=false):RecordDemo {
   return {...row,editorial:archive?'Archivado':'Borrador',published:null,history:row.published?[structuredClone(row.published),...row.history].slice(0,5):row.history}
 }
 export const projectHref=(id:string,preview=false)=>'/proyectos/?'+new URLSearchParams({proyecto:id,...(preview?{vista:'borrador'}:{})}).toString()
+

@@ -65,7 +65,7 @@ export function AdminPrototype(){
       <aside className="admin-sidebar"><p className="admin-sidebar-title">Administración FRACXA</p><nav aria-label="Módulos administrativos">{modules.map((m,i)=><button key={m} className={section===m?'admin-nav active':'admin-nav'} aria-current={section===m?'page':undefined} onClick={()=>go(m)}><span>{['▤','ƒ','≡','▣','▧'][i]}</span>{m}</button>)}</nav><div className="admin-sidebar-note">Gestión comercial<br/><strong>Google Sheets existente</strong><small>Sin conexión en este ensayo.</small></div></aside>
       <main className="admin-main">
         <div className="admin-page-heading"><div><p className="admin-eyebrow">Administración unificada · Ensayo</p><h1>{section}</h1></div>{section!==modules[3]&&section!==modules[4]&&<button className="admin-secondary" onClick={reset}>Restablecer ejemplo</button>}</div>
-        <div className="admin-notice"><strong>Prototipo de ensayo · acceso por enlace</strong><span>Sin autenticación. Solo datos ficticios. {section===modules[3]||section===modules[4]?"Proyectos: guardado local de prueba en este navegador; no es publicación remota.":"Presupuestos: los cambios se pierden al recargar."}</span></div>
+        <div className="admin-notice"><strong>Prototipo de ensayo · acceso por enlace</strong><span>Sin autenticación. Solo datos ficticios. {section===modules[3]||section===modules[4]?"Proyectos: administrador único de ensayo. Guardado local; no publicar datos reales.":"Presupuestos: los cambios se pierden al recargar."}</span></div>
         <p className="admin-status" role="status">{status}</p>
         {section===modules[3]&&<ProjectAdmin/>}
         {section===modules[4]&&<ProjectLibrary/>}
@@ -123,4 +123,5 @@ export function AdminPrototype(){
     </div>
   </div>
 }
+
 

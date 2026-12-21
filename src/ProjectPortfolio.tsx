@@ -1,31 +1,34 @@
 import { useRef, useState } from 'react'
 import { BrandMark, SiteHeader } from './SiteHeader'
-import { media } from './projectMedia'
+import { readMedia } from './projectMedia'
 import { approvedContent, featuredProjects, projectHref, publicProjects, readProjects, type MediaId, type Project } from './projectDemo'
 
 export function FeaturedProjects() {
+  const [media]=useState(readMedia)
   const [rows]=useState(readProjects)
   const featured=featuredProjects(rows)
   return <><div className="projects__editorial portfolio-featured">{featured.map(({id,project},i)=><a className={'project-card '+(i===0?'project-card--featured':'')} key={id} href={projectHref(id)}>
-    <div className="project-card__visual" aria-hidden="true">{project.cover&&<img src={media[project.cover].src} alt="" loading="lazy" decoding="async"/>}<span className="demo-label">Recurso demostrativo</span></div>
+    <div className="project-card__visual" aria-hidden="true">{project.cover&&media[project.cover]&&<img src={media[project.cover].src} alt="" loading="lazy" decoding="async"/>}<span className="demo-label">Recurso demostrativo</span></div>
     <div className="project-card__body">{project.category&&<p>{project.category}</p>}<h3>{project.title}</h3><span>Ver proyecto <span aria-hidden="true">↗</span></span></div>
   </a>)}</div><div className="portfolio-more"><a className="button button--primary" href="/proyectos/">Explorar todos los proyectos <span aria-hidden="true">→</span></a></div></>
 }
 function CatalogCard({id,project}:{id:string;project:Project}) {
+  const [media]=useState(readMedia)
   return <a className="portfolio-card" href={projectHref(id)}>
-    <div className="portfolio-card-image">{project.cover&&<img src={media[project.cover].src} alt="" loading="lazy"/>}<span>Imagen demostrativa</span></div>
+    <div className="portfolio-card-image">{project.cover&&media[project.cover]&&<img src={media[project.cover].src} alt="" loading="lazy"/>}<span>Imagen demostrativa</span></div>
     <div className="portfolio-card-copy">{project.category&&<p>{project.category}</p>}<h2>{project.title}</h2><div className="portfolio-meta">{[project.service,project.construction,project.year].filter(Boolean).join(' · ')}</div><strong>Ver proyecto →</strong></div>
   </a>
 }
 function Gallery({project}:{project:Project}) {
+  const [media]=useState(readMedia)
   const [index,setIndex]=useState(0)
   const dialog=useRef<HTMLDialogElement>(null)
   const touch=useRef<number|null>(null)
-  const photos=project.photos
+  const photos=project.photos.filter(p=>Boolean(media[p.id]))
   const active=photos[index]
   function go(delta:number){setIndex(i=>(i+delta+photos.length)%photos.length)}
   if(!photos.length)return null
-  return <section className="portfolio-section"><h2>Galería fotográfica</h2><p className="portfolio-muted">Recursos conceptuales; no son fotografías de esta obra.</p>
+  return <section className="portfolio-section"><h2>Galería fotográfica</h2><p className="portfolio-muted">Recursos de ensayo (conceptuales o cargados localmente); no acreditan la ejecución real de la obra.</p>
     <div className="portfolio-gallery">{photos.map((p,i)=><button key={p.id} type="button" onClick={()=>{setIndex(i);dialog.current?.showModal()}} aria-label={'Ampliar '+(p.alt||media[p.id].name)}><img src={media[p.id].src} alt={p.alt} loading="lazy"/><span>{p.caption||'Ampliar imagen'}</span></button>)}</div>
     <dialog ref={dialog} className="portfolio-lightbox" aria-label="Galería ampliada" onKeyDown={e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)}} onTouchStart={e=>{touch.current=e.touches[0].clientX}} onTouchEnd={e=>{const x=touch.current;if(x!==null&&Math.abs(e.changedTouches[0].clientX-x)>45)go(e.changedTouches[0].clientX<x?1:-1);touch.current=null}}>
       {active&&<><button className="portfolio-close" type="button" onClick={()=>dialog.current?.close()} aria-label="Cerrar galería">×</button><img src={media[active.id].src} alt={active.alt}/><div className="portfolio-lightbox-controls"><button type="button" disabled={photos.length<2} onClick={()=>go(-1)} aria-label="Imagen anterior">←</button><p aria-live="polite">{index+1} / {photos.length} · {active.caption||active.alt}</p><button type="button" disabled={photos.length<2} onClick={()=>go(1)} aria-label="Imagen siguiente">→</button></div></>}
@@ -33,19 +36,21 @@ function Gallery({project}:{project:Project}) {
   </section>
 }
 function Comparison({before,after}:{before:MediaId;after:MediaId}) {
+  const [media]=useState(readMedia)
   const [position,setPosition]=useState(50)
   return <section className="portfolio-section"><h2>Comparador visual</h2><p className="portfolio-muted">Demostración del control; no documenta un antes y después real.</p><div className="portfolio-compare"><img src={media[after].src} alt="Ejemplo posterior"/><img src={media[before].src} alt="Ejemplo anterior" style={{clipPath:'inset(0 '+(100-position)+'% 0 0)'}}/><span style={{left:position+'%'}} className="portfolio-compare-line"/></div><label className="portfolio-range">Antes <input type="range" min="0" max="100" value={position} aria-label="Deslizar comparador" onChange={e=>setPosition(Number(e.target.value))}/> Después</label></section>
 }
 function Detail({project,id,preview}:{project:Project;id:string;preview:boolean}) {
+  const [media]=useState(readMedia)
   const p=preview?project:approvedContent(project)
   const related=publicProjects(readProjects()).filter(r=>r.id!==id&&(!p.category||r.project.category===p.category)).slice(0,3)
   return <><a className="portfolio-back" href="/proyectos/">← Todos los proyectos</a>
-    <div className="portfolio-detail-hero"><div><p className="portfolio-kicker">{preview?'Vista previa de borrador':'Proyecto · ensayo'}</p><h1>{p.title||'Proyecto sin nombre'}</h1><p className="portfolio-meta">{[p.category,p.service,p.construction,p.year].filter(Boolean).join(' · ')}</p>{p.summary&&<p>{p.summary}</p>}<p className="portfolio-muted">Ficha provisional. Información y fotografías reales pendientes de validación.</p></div>{p.cover&&<figure><img src={media[p.cover].src} alt="Portada conceptual de ensayo"/><figcaption>Imagen demostrativa</figcaption></figure>}</div>
+    <div className="portfolio-detail-hero"><div><p className="portfolio-kicker">{preview?'Vista previa de borrador':'Proyecto · ensayo'}</p><h1>{p.title||'Proyecto sin nombre'}</h1><p className="portfolio-meta">{[p.category,p.service,p.construction,p.year].filter(Boolean).join(' · ')}</p>{p.summary&&<p>{p.summary}</p>}<p className="portfolio-muted">Ficha provisional. Información y fotografías reales pendientes de validación.</p></div>{p.cover&&media[p.cover]&&<figure><img src={media[p.cover].src} alt="Portada conceptual de ensayo"/><figcaption>Imagen demostrativa</figcaption></figure>}</div>
     {p.story&&<section className="portfolio-section"><h2>Historia del proyecto</h2><p>{p.story}</p></section>}
     {p.scope&&<section className="portfolio-section"><h2>Alcance de FRACXA</h2><p>{p.scope}</p></section>}
     <Gallery project={p}/>
-    {p.stages.length>0&&<section className="portfolio-section"><h2>Evolución de la obra</h2><p className="portfolio-muted">Etapas de ensayo, pendientes de validación.</p><div className="portfolio-timeline">{p.stages.map(s=><article key={s.id}>{s.photo&&<img src={media[s.photo].src} alt="Recurso conceptual de la etapa"/>}<div><h3>{s.title}</h3>{s.description&&<p>{s.description}</p>}</div></article>)}</div></section>}
-    {p.before&&p.after&&p.before!==p.after&&<Comparison before={p.before} after={p.after}/>}
+    {p.stages.length>0&&<section className="portfolio-section"><h2>Evolución de la obra</h2><p className="portfolio-muted">Etapas de ensayo, pendientes de validación.</p><div className="portfolio-timeline">{p.stages.map(s=><article key={s.id}>{s.photo&&media[s.photo]&&<img src={media[s.photo].src} alt="Recurso conceptual de la etapa"/>}<div><h3>{s.title}</h3>{s.description&&<p>{s.description}</p>}</div></article>)}</div></section>}
+    {p.before&&p.after&&media[p.before]&&media[p.after]&&p.before!==p.after&&<Comparison before={p.before} after={p.after}/>}
     {related.length>0&&<section className="portfolio-section"><h2>Otros proyectos</h2><div className="portfolio-grid">{related.map(r=><CatalogCard key={r.id} {...r}/>)}</div></section>}
     <section className="portfolio-contact"><div><h2>¿Tienes un proyecto similar?</h2><p>Los canales comerciales se mantienen deshabilitados en ensayo.</p></div><a className="button button--primary" href="/#contacto">Solicitar cotización</a><a className="button portfolio-outline" href="/#contacto">Contacto por WhatsApp</a></section>
   </>
@@ -69,3 +74,4 @@ export function ProjectPortfolio() {
     </>}
   </main><footer className="footer"><div className="container footer__main"><a className="brand brand--footer" href="/#inicio" aria-label="FRACXA Ingeniería Civil, inicio"><BrandMark/></a><p>Proyectos · Supervisión · Construcción</p><a href="/#contacto">Contacto</a></div><div className="container footer__bottom"><span>© {new Date().getFullYear()} FRACXA Ingeniería Civil</span><a href="/#aviso-de-privacidad">Aviso de privacidad</a><span>Entorno de prueba · Contacto deshabilitado</span></div></footer></div>
 }
+
