@@ -1,6 +1,8 @@
 import { useState, type ChangeEvent } from 'react'
-import { mediaLimit, readMedia, uploadLocalImages, type MediaItem } from './projectMedia'
+import { deleteUnusedLocalImages, mediaLimit, readMedia, uploadLocalImages, type MediaItem } from './projectMedia'
 import { attachPhotos, catalogKey, mergeCatalogOptions, readCatalogs, writeCatalogs, type Catalogs, canPublish, createProject, emptyProject, photo, projectHref, publicationChecklist, publishProject, readProjects, retireProject, saveProject, writeProjects, type Construction, type MediaId, type Project, type RecordDemo } from './projectDemo'
+
+import { classifyMedia, filterMedia, mediaClassification, mediaDeletionPlan, mediaPage, projectFilter, readMediaCatalog, referencesToMedia, writeMediaCatalog, type MediaFilter } from './mediaCatalog'
 
 type Library=ReturnType<typeof readMedia>
 const stepNames=['Información','Descripción','Fotografías','Vista previa','Publicación'] as const
@@ -11,30 +13,88 @@ const stepDescriptions=[
   'Comprueba el nombre, el contenido y la portada antes de abrir la ficha completa.',
   'Revisa los requisitos y publica directamente como administrador global.'
 ]
-function MediaUpload({onUploaded,library}:{onUploaded:(items:MediaItem[])=>void;library:Library}){
-  const [busy,setBusy]=useState(false)
+function MediaFilterOptions({rows,all=true}:{rows:RecordDemo[];all?:boolean}){
+  return <>{all&&<option value="all">Toda la biblioteca</option>}<option value="general">Recursos generales</option><option value="unassigned">Imágenes sin asignar</option>{rows.map(r=><option key={r.id} value={projectFilter(r.id)}>{r.draft.title||'Proyecto sin nombre'}{r.editorial==='Archivado'?' (archivado)':''}</option>)}</>
+}
+function MediaPager({page,onChange}:{page:ReturnType<typeof mediaPage>;onChange:(n:number)=>void}){
+  return <div className="project-media-pagination"><span>{page.total} recurso(s) · Página {page.index+1} de {page.pages}</span><div className="apu-actions"><button type="button" className="admin-secondary" disabled={page.index===0} onClick={()=>onChange(page.index-1)}>← Anterior</button><button type="button" className="admin-secondary" disabled={page.index>=page.pages-1} onClick={()=>onChange(page.index+1)}>Siguiente →</button></div></div>
+}
+function MediaUpload({onUploaded,library,rows,initialDestination,busy,onBusy}:{onUploaded:(items:MediaItem[],destination:MediaFilter)=>void;library:Library;rows:RecordDemo[];initialDestination:MediaFilter;busy:boolean;onBusy:(value:boolean)=>void}){
+  const [destination,setDestination]=useState(initialDestination)
+
   const [message,setMessage]=useState('')
   const count=Object.values(library).filter(x=>x.local).length
   async function loadFiles(e:ChangeEvent<HTMLInputElement>){
     const files=Array.from(e.target.files||[])
     e.target.value=''
     if(!files.length)return
-    setBusy(true);setMessage('Preparando imágenes…')
+    onBusy(true);setMessage('Preparando imágenes…')
     try{
-      const result=await uploadLocalImages(files)
-      onUploaded(result.added)
+      const result=await uploadLocalImages(files,destination)
+      onUploaded(result.added,destination)
       setMessage([result.added.length?result.added.length+' imagen(es) guardadas en este navegador.':'',...result.errors].filter(Boolean).join(' '))
-    }finally{setBusy(false)}
+    }finally{onBusy(false)}
   }
   return <div className="project-upload">
     <div><strong>Subir imágenes desde tu equipo</strong><p>JPG, PNG o WebP · máximo 10 MB por archivo · {count}/{mediaLimit} imágenes locales.</p><p>La demo guarda una copia optimizada sin metadatos originales en este navegador. No se envía a GitHub, R2 ni a otros usuarios. Utiliza solo imágenes de prueba no confidenciales.</p></div>
+    <label>Clasificar al cargar<select value={destination} disabled={busy} onChange={e=>setDestination(e.target.value as MediaFilter)}><MediaFilterOptions rows={rows} all={false}/></select></label>
     <label className="project-file-label">Seleccionar fotografías<input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={busy||count>=mediaLimit} onChange={loadFiles}/></label>
     {message&&<p className="project-upload-message" role="status">{message}</p>}
   </div>
 }
-export function ProjectLibrary({onReturn}:{onReturn?:()=>void}){
+export function ProjectLibrary({onReturn,resumeId}:{onReturn?:()=>void;resumeId:string|null}){
   const [library,setLibrary]=useState(readMedia)
-  return <section className="admin-panel project-admin-panel"><div className="admin-panel-head"><h2>Biblioteca multimedia</h2><span className="admin-pill draft">{Object.keys(library).length} recursos</span></div>{onReturn&&<button type="button" className="admin-secondary" onClick={onReturn}>← Volver al proyecto</button>}<p>Usa esta biblioteca para incorporar recursos de prueba y reutilizarlos en las fichas. La biblioteca definitiva con almacenamiento privado queda pendiente.</p><MediaUpload library={library} onUploaded={()=>setLibrary(readMedia())}/><div className="project-media-grid">{Object.values(library).map(item=><figure key={item.id}><img src={item.src} alt={item.name}/><figcaption>{item.name}<small>{item.local?'Local · solo este navegador':'Recurso demostrativo existente'}</small></figcaption></figure>)}</div></section>
+  const [rows,setRows]=useState(readProjects)
+  const [catalog,setCatalog]=useState(readMediaCatalog)
+  const [filter,setFilter]=useState<MediaFilter>(resumeId?projectFilter(resumeId):'all')
+  const [destination,setDestination]=useState<MediaFilter>(resumeId?projectFilter(resumeId):'general')
+  const [query,setQuery]=useState('')
+  const [page,setPage]=useState(0)
+  const [chosen,setChosen]=useState<MediaId[]>([])
+  const [message,setMessage]=useState('')
+  const [busy,setBusy]=useState(false)
+  const all=Object.values(library)
+  const selected=all.filter(i=>chosen.includes(i.id))
+  const plan=mediaDeletionPlan(all,rows,chosen)
+  const filtered=filterMedia(all,catalog,rows,filter,query)
+  const visible=mediaPage(filtered,page)
+  function refresh(){setLibrary(readMedia());setCatalog(readMediaCatalog());setRows(readProjects())}
+  function applyClassification(replace:boolean){
+    if(!selected.length||busy)return
+    const next=classifyMedia(readMediaCatalog(),selected,destination,replace)
+    if(!writeMediaCatalog(next)){setMessage('No se pudo guardar la clasificación.');return}
+    setCatalog(next);setMessage('Clasificación actualizada. Las imágenes utilizadas en una ficha conservan su vínculo con ella.');setChosen([]);setPage(0)
+  }
+  function remove(){
+    if(busy||!plan.removable.length)return
+    if(!window.confirm('¿Eliminar definitivamente '+plan.removable.length+' imagen(es) locales sin uso? Esta acción no se puede deshacer.'))return
+    const result=deleteUnusedLocalImages(plan.removable.map(i=>i.id))
+    refresh()
+    setChosen(ids=>ids.filter(id=>!result.removed.includes(id)));setPage(0)
+    setMessage(result.error||result.removed.length+' imagen(es) eliminadas.'+(result.blocked?' '+result.blocked+' protegidas porque ahora están en uso.':''))
+  }
+  return <section className="admin-panel project-admin-panel">
+    <div className="admin-panel-head"><h2>Biblioteca multimedia</h2><span className="admin-pill draft">{all.length} recursos</span></div>
+    {onReturn&&<button type="button" className="admin-secondary" disabled={busy} onClick={onReturn}>← Volver al proyecto</button>}
+    <p>Una sola biblioteca. Clasifica los archivos por proyecto o como recursos generales, sin duplicar imágenes. Los archivos siguen siendo de prueba y locales a este navegador.</p>
+    <MediaUpload library={library} rows={rows} initialDestination={resumeId?projectFilter(resumeId):'unassigned'} busy={busy} onBusy={setBusy} onUploaded={(items,target)=>{refresh();if(items.length){setFilter(target);setQuery('');setPage(0);setChosen([])}}}/>
+    <div className="project-media-controls"><label>Filtrar por proyecto<select value={filter} onChange={e=>{setFilter(e.target.value as MediaFilter);setPage(0)}}><MediaFilterOptions rows={rows}/></select></label><label>Buscar imágenes<input value={query} placeholder="Buscar por nombre…" onChange={e=>{setQuery(e.target.value);setPage(0)}}/></label></div>
+    <div className="project-media-actions"><div><strong>{selected.length} seleccionada(s)</strong>{selected.length>0&&<button type="button" className="admin-text-button" onClick={()=>setChosen([])}>Limpiar selección</button>}</div>
+      <div className="apu-actions"><button type="button" className="admin-secondary" disabled={!visible.items.length||busy} onClick={()=>setChosen(ids=>[...new Set([...ids,...visible.items.map(i=>i.id)])])}>Seleccionar página</button><button type="button" className="project-delete-button" disabled={busy||!plan.removable.length} onClick={remove}>Eliminar sin uso ({plan.removable.length})</button></div>
+    </div>
+    {selected.length>0&&<div className="project-classification-tools"><label>Clasificar selección en<select value={destination} disabled={busy} onChange={e=>setDestination(e.target.value as MediaFilter)}><MediaFilterOptions rows={rows} all={false}/></select></label><div className="apu-actions"><button type="button" className="admin-secondary" disabled={busy||destination==='unassigned'} onClick={()=>applyClassification(false)}>Añadir clasificación</button><button type="button" className="admin-secondary" disabled={busy} onClick={()=>applyClassification(true)}>Reasignar</button></div><p className="portfolio-muted">Añadir conserva las clasificaciones anteriores. Reasignar sustituye las manuales; los vínculos con fichas se conservan. {plan.protected.length>0&&plan.protected.length+' recurso(s) protegido(s) no se eliminarán.'}</p></div>}
+    <div className="project-thumbnail-grid project-library-grid" aria-label="Recursos de la biblioteca">{visible.items.map(item=>{
+      const classification=mediaClassification(item,catalog,rows)
+      const refs=referencesToMedia(rows,item.id)
+      const labels=[...(classification.general?['General']:[]),...classification.projects.map(id=>rows.find(r=>r.id===id)?.draft.title||'Proyecto sin nombre')]
+      const marked=chosen.includes(item.id)
+      const reason=!item.local?'Recurso del portal · protegido':refs.length?'En uso · protegido':'Sin uso · se puede eliminar'
+      return <button key={item.id} type="button" aria-pressed={marked} className={'project-thumbnail '+(marked?'marked':'')} onClick={()=>setChosen(ids=>ids.includes(item.id)?ids.filter(id=>id!==item.id):[...ids,item.id])}><img src={item.src} alt="" loading="lazy"/><span>{item.name}</span><small>{labels.join(' · ')||'Sin asignar'}</small><small>{reason}{marked?' · ✓ Seleccionada':''}</small>{refs.length>0&&<small>{refs.some(r=>r.published)?'Publicada':refs.some(r=>r.draft)?'Borrador':'Historial'}</small>}</button>
+    })}</div>
+    {!visible.total&&<p className="portfolio-muted">No hay imágenes que coincidan con este filtro.</p>}
+    <MediaPager page={visible} onChange={setPage}/>
+    <p role="status" className="project-save-status">{message||'Solo se eliminan archivos locales que no estén referenciados por borradores, publicaciones o historial. Los recursos de demostración del portal están protegidos.'}</p>
+  </section>
 }
 
 function CatalogField({label,value,options,onSelect,onAdd}:{label:string;value:string;options:string[];onSelect:(v:string)=>void;onAdd:(v:string)=>boolean}){
@@ -59,6 +119,11 @@ export function ProjectAdmin({resumeId,onOpenLibrary}:{resumeId:string|null;onOp
   const [library]=useState(readMedia)
   const [pendingMedia,setPendingMedia]=useState<MediaId[]>([])
   const [mediaSearch,setMediaSearch]=useState('')
+  const [mediaCatalog]=useState(readMediaCatalog)
+  const [mediaFilter,setMediaFilter]=useState<MediaFilter>(initial?projectFilter(initial.id):'all')
+  const [mediaPageIndex,setMediaPageIndex]=useState(0)
+  const [pickerOpen,setPickerOpen]=useState(false)
+  const [coverPageIndex,setCoverPageIndex]=useState(0)
   const [catalogs,setCatalogs]=useState(readCatalogs)
   const row=rows.find(r=>r.id===selected)
   const dirty=JSON.stringify(draft)!==JSON.stringify(row?.draft)
@@ -80,12 +145,12 @@ export function ProjectAdmin({resumeId,onOpenLibrary}:{resumeId:string|null;onOp
   }
   function go(next:number){
     if(dirty&&!save())return
-    setStep(next)
+    setStep(next);if(next!==2)setPickerOpen(false)
   }
   function select(r:RecordDemo){
     if(r.id===selected)return
     if(dirty&&row&&!save())return
-    setSelected(r.id);setDraft(structuredClone(r.draft));setStep(0);setPendingMedia([]);setMediaSearch('');setMessage('')
+    setSelected(r.id);setDraft(structuredClone(r.draft));setStep(0);setPendingMedia([]);setMediaSearch('');setMediaFilter(projectFilter(r.id));setMediaPageIndex(0);setCoverPageIndex(0);setPickerOpen(false);setMessage('')
   }
   function create(){
     if(dirty&&row&&!save())return
@@ -93,7 +158,7 @@ export function ProjectAdmin({resumeId,onOpenLibrary}:{resumeId:string|null;onOp
     // Preserve previously saved edit when creating another row.
     const updated=dirty&&row?rows.map(x=>x.id===row.id?saveProject(row,draft):x):rows
     if(persist([...updated,r],'Nuevo proyecto de ensayo creado. Completa los campos siguiendo los pasos.')){
-      setSelected(r.id);setDraft(r.draft);setStep(0);setPendingMedia([]);setMediaSearch('')
+      setSelected(r.id);setDraft(r.draft);setStep(0);setPendingMedia([]);setMediaSearch('');setMediaFilter(projectFilter(r.id));setMediaPageIndex(0);setCoverPageIndex(0);setPickerOpen(false)
     }
   }
   const catalogOptions=(key:keyof Catalogs)=>mergeCatalogOptions(catalogs[key],rows.map(r=>r.draft[key]),[draft[key]])
@@ -104,6 +169,9 @@ export function ProjectAdmin({resumeId,onOpenLibrary}:{resumeId:string|null;onOp
     if(!writeCatalogs(next))return false
     setCatalogs(next);patch({[key]:chosen});return true
   }
+  const currentRows=rows.map(r=>r.id===selected?{...r,draft}:r)
+  const pickerPage=mediaPage(filterMedia(Object.values(library),mediaCatalog,currentRows,mediaFilter,mediaSearch),mediaPageIndex)
+  const coverPage=mediaPage(draft.photos.filter(p=>p.approved&&available(p.id)),coverPageIndex)
   const selectedMedia=pendingMedia.filter(id=>available(id)&&!draft.photos.some(p=>p.id===id))
   function addSelectedPhotos(){
     setDraft(d=>attachPhotos(d,selectedMedia.map(id=>({...photo(id),alt:library[id].local?'':library[id].name}))))
@@ -151,22 +219,26 @@ export function ProjectAdmin({resumeId,onOpenLibrary}:{resumeId:string|null;onOp
       {step===1&&<div className="project-form-grid"><label className="project-full">Descripción breve<textarea rows={3} value={draft.summary} onChange={e=>patch({summary:e.target.value})} placeholder="Resume en una o dos frases de qué trata el proyecto."/></label><label className="project-full">Historia del proyecto<textarea rows={4} value={draft.story} onChange={e=>patch({story:e.target.value})} placeholder="Contexto, necesidad y evolución, si están confirmados."/></label><label className="project-full">Alcance de FRACXA<textarea rows={4} value={draft.scope} onChange={e=>patch({scope:e.target.value})} placeholder="¿Qué servicios o trabajos realizó FRACXA?"/></label></div>}
       {step===2&&<div className="project-wizard-fields">
         <div className="project-library-link"><div><strong>¿Necesitas incorporar nuevas fotografías?</strong><p>Sube archivos en la biblioteca multimedia y regresa aquí para seleccionarlos. Tu borrador se guardará.</p></div><button type="button" className="admin-secondary" onClick={openLibrary}>Ir a biblioteca multimedia →</button></div>
-        <h3>1. Agrega recursos a la ficha</h3>
-        <label>Buscar imágenes<input placeholder="Buscar por nombre…" value={mediaSearch} onChange={e=>setMediaSearch(e.target.value)}/></label>
-        <div className="project-thumbnail-grid" aria-label="Imágenes de la biblioteca">{Object.values(library).filter(i=>catalogKey(i.name).includes(catalogKey(mediaSearch))).map(i=>{
-          const attached=draft.photos.some(p=>p.id===i.id)
-          const marked=selectedMedia.includes(i.id)
-          return <button type="button" key={i.id} className={'project-thumbnail '+(marked?'marked':'')+(attached?' attached':'')} aria-pressed={attached||marked} disabled={attached} onClick={()=>setPendingMedia(ids=>ids.includes(i.id)?ids.filter(id=>id!==i.id):[...ids,i.id])}><img src={i.src} alt=""/><span>{i.name}</span><small>{attached?'✓ En ficha':marked?'✓ Seleccionada':'Seleccionar'}</small></button>
-        })}</div>
-        {!Object.values(library).some(i=>catalogKey(i.name).includes(catalogKey(mediaSearch)))&&<p className="portfolio-muted">No hay imágenes que coincidan con la búsqueda.</p>}
-        <div className="project-selection-bar"><span>{selectedMedia.length} seleccionada(s)</span><button type="button" className="admin-primary" disabled={!selectedMedia.length} onClick={addSelectedPhotos}>Agregar imágenes seleccionadas ({selectedMedia.length})</button></div>
+        <div className="project-picker"><div className="project-picker-header"><div><h3>1. Agrega recursos a la ficha</h3><p className="portfolio-muted">Por defecto, consulta solo las imágenes de este proyecto.{selectedMedia.length>0?' '+selectedMedia.length+' seleccionada(s).':''}</p></div><button type="button" className="admin-secondary" aria-expanded={pickerOpen} aria-controls="project-visual-picker" onClick={()=>setPickerOpen(x=>!x)}>{pickerOpen?'Ocultar biblioteca ↑':'Seleccionar fotografías ↓'}</button></div>
+        {pickerOpen&&<div id="project-visual-picker" className="project-picker-content">
+          <div className="project-media-controls"><label>Filtrar imágenes<select value={mediaFilter} onChange={e=>{setMediaFilter(e.target.value as MediaFilter);setMediaPageIndex(0)}}><MediaFilterOptions rows={rows}/></select></label><label>Buscar imágenes<input placeholder="Buscar por nombre…" value={mediaSearch} onChange={e=>{setMediaSearch(e.target.value);setMediaPageIndex(0)}}/></label></div>
+          <div className="project-thumbnail-grid" aria-label="Imágenes de la biblioteca">{pickerPage.items.map(i=>{
+            const attached=draft.photos.some(p=>p.id===i.id)
+            const marked=selectedMedia.includes(i.id)
+            return <button type="button" key={i.id} className={'project-thumbnail '+(marked?'marked':'')+(attached?' attached':'')} aria-pressed={attached||marked} disabled={attached} onClick={()=>setPendingMedia(ids=>ids.includes(i.id)?ids.filter(id=>id!==i.id):[...ids,i.id])}><img src={i.src} alt="" loading="lazy"/><span>{i.name}</span><small>{attached?'✓ En ficha':marked?'✓ Seleccionada':'Seleccionar'}</small></button>
+          })}</div>
+          {!pickerPage.total&&<p className="portfolio-muted">Sin imágenes en este filtro. Selecciona Toda la biblioteca o carga imágenes clasificadas en este proyecto.</p>}
+          <MediaPager page={pickerPage} onChange={setMediaPageIndex}/>
+          <div className="project-selection-bar"><span>{selectedMedia.length} seleccionada(s)</span><div className="apu-actions"><button type="button" className="admin-text-button" disabled={!selectedMedia.length} onClick={()=>setPendingMedia([])}>Limpiar</button><button type="button" className="admin-primary" disabled={!selectedMedia.length} onClick={addSelectedPhotos}>Agregar imágenes seleccionadas ({selectedMedia.length})</button></div></div>
+        </div>}</div>
         <h3>2. Elige una portada <span className="project-required">Obligatoria</span></h3>
         <p className="portfolio-muted">Selecciona una de las fotografías autorizadas de esta ficha.</p>
-        <div className="project-thumbnail-grid" role="radiogroup" aria-label="Imagen principal">{draft.photos.filter(p=>p.approved&&available(p.id)).map(p=><label className={'project-thumbnail project-cover-choice '+(draft.cover===p.id?'marked':'')} key={p.id}><img src={library[p.id].src} alt=""/><span>{library[p.id].name}</span><small><input type="radio" name="project-cover" checked={draft.cover===p.id} onChange={()=>patch({cover:p.id})}/> {draft.cover===p.id?'Portada actual':'Elegir portada'}</small></label>)}</div>
+        <div className="project-thumbnail-grid" role="radiogroup" aria-label="Imagen principal">{coverPage.items.map(p=><label className={'project-thumbnail project-cover-choice '+(draft.cover===p.id?'marked':'')} key={p.id}><img src={library[p.id].src} alt="" loading="lazy"/><span>{library[p.id].name}</span><small><input type="radio" name="project-cover" checked={draft.cover===p.id} onChange={()=>patch({cover:p.id})}/> {draft.cover===p.id?'Portada actual':'Elegir portada'}</small></label>)}</div>
+        {coverPage.pages>1&&<MediaPager page={coverPage} onChange={setCoverPageIndex}/>}
         {!draft.photos.some(p=>p.approved&&available(p.id))&&<p className="portfolio-muted">Agrega o autoriza una imagen para elegir la portada.</p>}
         {draft.cover&&library[draft.cover]&&<div className="project-cover-preview"><figure><img src={library[draft.cover].src} alt="Recorte de escritorio"/><figcaption>Escritorio</figcaption></figure><figure><img src={library[draft.cover].src} alt="Recorte móvil"/><figcaption>Móvil</figcaption></figure></div>}
         <h3>3. Revisa tu galería ({draft.photos.length})</h3><p className="portfolio-muted">Escribe un texto alternativo breve para cada imagen autorizada. Comprueba que no muestre información privada.</p>
-        <div className="project-media-edit">{draft.photos.map((p,i)=><article key={p.id}>{library[p.id]?<img src={library[p.id].src} alt={p.alt}/>:<span>Imagen no disponible</span>}<div><strong>{library[p.id]?.name||'Recurso no disponible'}</strong><label>Texto alternativo<input value={p.alt} onChange={e=>changePhoto(p.id,{alt:e.target.value})} placeholder="Describe lo que se ve"/></label><label>Pie de imagen <small>Opcional</small><input value={p.caption} onChange={e=>changePhoto(p.id,{caption:e.target.value})} placeholder="Contexto de la fotografía"/></label><label className="project-checkbox"><input type="checkbox" checked={p.approved} onChange={e=>changePhoto(p.id,{approved:e.target.checked})}/> Autorizada para la publicación local de ensayo</label><div className="apu-actions"><button type="button" className="admin-secondary" disabled={i===0} onClick={()=>movePhoto(i,-1)}>↑ Subir</button><button type="button" className="admin-secondary" disabled={i===draft.photos.length-1} onClick={()=>movePhoto(i,1)}>↓ Bajar</button><button type="button" className="admin-secondary" onClick={()=>removePhoto(p.id)}>Retirar de ficha</button></div></div></article>)}</div>
+        <div className="project-media-edit">{draft.photos.map((p,i)=><article key={p.id}>{library[p.id]?<img src={library[p.id].src} alt={p.alt} loading="lazy"/>:<span>Imagen no disponible</span>}<div><strong>{library[p.id]?.name||'Recurso no disponible'}</strong><label>Texto alternativo<input value={p.alt} onChange={e=>changePhoto(p.id,{alt:e.target.value})} placeholder="Describe lo que se ve"/></label><label>Pie de imagen <small>Opcional</small><input value={p.caption} onChange={e=>changePhoto(p.id,{caption:e.target.value})} placeholder="Contexto de la fotografía"/></label><label className="project-checkbox"><input type="checkbox" checked={p.approved} onChange={e=>changePhoto(p.id,{approved:e.target.checked})}/> Autorizada para la publicación local de ensayo</label><div className="apu-actions"><button type="button" className="admin-secondary" disabled={i===0} onClick={()=>movePhoto(i,-1)}>↑ Subir</button><button type="button" className="admin-secondary" disabled={i===draft.photos.length-1} onClick={()=>movePhoto(i,1)}>↓ Bajar</button><button type="button" className="admin-secondary" onClick={()=>removePhoto(p.id)}>Retirar de ficha</button></div></div></article>)}</div>
         <details className="project-optional"><summary>Evolución de la obra · opcional ({draft.stages.length})</summary><p>Registra etapas en el orden que quieras presentar.</p><button type="button" className="admin-secondary" onClick={()=>patch({stages:[...draft.stages,{id:crypto.randomUUID(),title:'',description:'',photo:''}]})}>+ Agregar etapa</button>{draft.stages.map((s,i)=><fieldset className="apu-resource" key={s.id}><legend>Etapa {i+1}</legend><label>Nombre<input value={s.title} onChange={e=>patch({stages:draft.stages.map(x=>x.id===s.id?{...x,title:e.target.value}:x)})}/></label><label>Descripción<textarea value={s.description} onChange={e=>patch({stages:draft.stages.map(x=>x.id===s.id?{...x,description:e.target.value}:x)})}/></label><label>Imagen asociada<select value={s.photo} onChange={e=>patch({stages:draft.stages.map(x=>x.id===s.id?{...x,photo:e.target.value as MediaId|''}:x)})}><option value="">Sin imagen</option>{approvedOptions()}</select></label><button type="button" className="admin-secondary" onClick={()=>patch({stages:draft.stages.filter(x=>x.id!==s.id)})}>Retirar etapa</button></fieldset>)}</details>
         <details className="project-optional"><summary>Antes y después · opcional</summary><p>Selecciona dos imágenes autorizadas. En ensayo es una comparación ilustrativa.</p><div className="project-form-grid"><label>Antes<select value={draft.before} onChange={e=>patch({before:e.target.value as MediaId|''})}><option value="">Sin imagen</option>{approvedOptions()}</select></label><label>Después<select value={draft.after} onChange={e=>patch({after:e.target.value as MediaId|''})}><option value="">Sin imagen</option>{approvedOptions()}</select></label></div></details>
       </div>}

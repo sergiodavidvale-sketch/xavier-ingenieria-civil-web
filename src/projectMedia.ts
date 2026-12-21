@@ -6,7 +6,8 @@ import modelo from './assets/fracxa/modelo.webp'
 import planeacion from './assets/fracxa/planeacion.webp'
 import topografia from './assets/fracxa/topografia.webp'
 import calle from './assets/fracxa/calle.webp'
-import type { BuiltinMediaId, MediaId } from './projectDemo'
+import { readProjectsForDeletion, type BuiltinMediaId, type MediaId } from './projectDemo'
+import { classifyMedia, deleteMediaRecords, readMediaCatalog, writeMediaCatalog, type MediaFilter } from './mediaCatalog'
 
 export type MediaItem = {id:MediaId;src:string;name:string;local:boolean}
 const base:Record<BuiltinMediaId,string> = {nave,supervision,ejecucion,plano,modelo,planeacion,topografia,calle}
@@ -48,20 +49,40 @@ async function optimize(file:File):Promise<string>{
   }finally{bitmap.close()}
 }
 
-export async function uploadLocalImages(files:File[]):Promise<{added:MediaItem[];errors:string[]}>{
-  const current=Object.values(readMedia()).filter(i=>i.local)
+export async function uploadLocalImages(files:File[],destination:MediaFilter='unassigned'):Promise<{added:MediaItem[];errors:string[]}>{
   const added:MediaItem[]=[]
   const errors:string[]=[]
   for(const file of files){
-    if(current.length+added.length>=mediaLimit){errors.push('Límite de 10 imágenes locales de prueba alcanzado.');break}
     try{
       const src=await optimize(file)
-      if([...current,...added].some(i=>i.src===src)){errors.push('Una imagen ya existe en la biblioteca.');continue}
+      const current=Object.values(readMedia()).filter(i=>i.local)
+      if(current.length>=mediaLimit){errors.push('Límite de 10 imágenes locales de prueba alcanzado.');break}
+      if(current.some(i=>i.src===src)){errors.push('Una imagen ya existe en la biblioteca.');continue}
       const id=`local-${crypto.randomUUID()}` as const
-      const item:MediaItem={id,src,name:'Imagen local '+String(current.length+added.length+1).padStart(2,'0'),local:true}
-      localStorage.setItem(libraryKey,JSON.stringify([...current,...added,item]))
+      const usedNames=new Set(current.map(i=>i.name))
+      let number=1
+      while(usedNames.has('Imagen local '+String(number).padStart(2,'0')))number++
+      const item:MediaItem={id,src,name:'Imagen local '+String(number).padStart(2,'0'),local:true}
+      localStorage.setItem(libraryKey,JSON.stringify([...current,item]))
       added.push(item)
     }catch(e){errors.push(e instanceof Error?e.message:'No se pudo cargar la imagen local.')}
   }
+  if(added.length&&destination!=='unassigned'&&!writeMediaCatalog(classifyMedia(readMediaCatalog(),added,destination,true)))errors.push('Las imágenes se guardaron sin asignar; no se pudo guardar la clasificación.')
   return {added,errors}
+}
+export function deleteUnusedLocalImages(ids:MediaId[]):{removed:MediaId[];blocked:number;error?:string}{
+  // Re-read persisted projects and media immediately before deletion, never trust the UI selection.
+  const current=Object.values(readMedia())
+  const result=deleteMediaRecords(current,readProjectsForDeletion(),ids,remaining=>{
+    const raw=JSON.parse(localStorage.getItem(libraryKey)||'[]')
+    if(!Array.isArray(raw)||raw.length!==current.filter(i=>i.local).length)return false
+    localStorage.setItem(libraryKey,JSON.stringify(remaining));return true
+  })
+  if(result.removed.length){
+    // Stale metadata cannot affect another image because local IDs are unique.
+    const metadata=readMediaCatalog()
+    for(const id of result.removed)delete metadata[id]
+    writeMediaCatalog(metadata)
+  }
+  return result
 }

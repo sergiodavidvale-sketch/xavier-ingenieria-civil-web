@@ -55,6 +55,17 @@ export function readProjects():RecordDemo[] {
   } catch { /* storage unavailable; seed is safe */ }
   return structuredClone(initialProjects)
 }
+// Deletion must fail closed if the saved project store cannot be read safely.
+export function readProjectsForDeletion():RecordDemo[]|null{
+  try{
+    const raw=localStorage.getItem(storageKey)
+    if(raw===null)return structuredClone(initialProjects)
+    const rows=JSON.parse(raw)
+    const valid=(p:unknown):p is Project=>!!p&&typeof p==='object'&&Array.isArray((p as Project).photos)&&Array.isArray((p as Project).stages)&&(p as Project).photos.every(x=>x&&typeof x.id==='string')&&(p as Project).stages.every(x=>x&&typeof x.photo==='string')
+    if(!Array.isArray(rows)||!rows.every(r=>r&&typeof r.id==='string'&&valid(r.draft)&&(r.published===null||valid(r.published))&&Array.isArray(r.history)&&r.history.every(valid)))return null
+    return rows
+  }catch{return null}
+}
 export function writeProjects(rows:RecordDemo[]):boolean {
   try {localStorage.setItem(storageKey,JSON.stringify(rows));return true} catch {return false}
 }

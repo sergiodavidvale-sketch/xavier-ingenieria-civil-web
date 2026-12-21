@@ -167,3 +167,22 @@
 .project-catalog-field{display:grid;gap:8px;min-width:0;align-content:start;}
 .project-catalog-add{border:1px solid #b7dcdd;background:#f5faf9;border-radius:6px;padding:10px;display:grid;gap:8px;}
 @media(max-width:520px){.project-thumbnail-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.project-selection-bar button,.project-library-link button{width:100%;}}
+
+/* V4 multimedia library: classification, pages, protected deletion and on-demand selection. */
+.project-media-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
+.project-picker{border:1px solid var(--steel-150);border-radius:7px;background:white;padding:14px;min-width:0;}
+.project-picker-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.project-picker-header h3,.project-picker-header p{margin:0;}
+.project-picker-header p{margin-top:5px;font-size:13px;}
+.project-picker-content{display:grid;gap:12px;margin-top:14px;min-width:0;}
+.project-media-pagination,.project-media-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--steel-700);}
+.project-media-pagination{padding:8px 0;border-top:1px solid var(--steel-150);}
+.project-media-actions{padding:10px;background:var(--off-white);border-radius:6px;}
+.project-media-actions>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:12px;}
+.project-classification-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;padding:12px;border:1px solid #b7dcdd;border-radius:6px;background:#f5faf9;}
+.project-classification-tools p{grid-column:1/-1;margin:0;font-size:12px;}
+.project-delete-button{border:1px solid #a64b3d;background:white;color:#a34232;border-radius:5px;font:inherit;font-weight:700;padding:9px 12px;cursor:pointer;}
+.project-delete-button:disabled{opacity:.45;cursor:not-allowed;}
+.project-library-grid .project-thumbnail>small{margin-top:0;padding-bottom:4px;line-height:1.35;}
+.project-library-grid .project-thumbnail>small:last-child{padding-bottom:8px;}
+@media(max-width:600px){.project-media-controls,.project-classification-tools{grid-template-columns:1fr;}.project-picker-header button{width:100%;}.project-media-pagination .apu-actions{width:100%;justify-content:space-between;}}

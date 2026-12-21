@@ -69,7 +69,7 @@ export function AdminPrototype(){
         <div className="admin-notice"><strong>Prototipo de ensayo · acceso por enlace</strong><span>Sin autenticación. Solo datos ficticios. {section===modules[3]||section===modules[4]?"Proyectos: administrador único de ensayo. Guardado local; no publicar datos reales.":"Presupuestos: los cambios se pierden al recargar."}</span></div>
         <p className="admin-status" role="status">{status}</p>
         {section===modules[3]&&<ProjectAdmin resumeId={projectReturn} onOpenLibrary={id=>{setProjectReturn(id);setSection(modules[4]);setStatus('')}}/>}
-        {section===modules[4]&&<ProjectLibrary onReturn={projectReturn?()=>{setSection(modules[3]);setStatus('')}:undefined}/>}
+        {section===modules[4]&&<ProjectLibrary resumeId={projectReturn} onReturn={projectReturn?()=>{setSection(modules[3]);setStatus('')}:undefined}/>}
         {section===modules[0]&&<>
           <div className="admin-metrics"><div><span>Conceptos de ejemplo</span><strong>{concepts.length}</strong></div><div><span>Vigentes y activos</span><strong>{concepts.filter(c=>c.published?.apu.enabled).length}</strong></div><div><span>Borradores / revisión</span><strong>{concepts.filter(c=>c.phase!=='aprobado').length}</strong></div></div>
           <section className="admin-panel">
