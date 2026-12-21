@@ -1,6 +1,6 @@
 # Backlog inicial — producto digital
 
-**CP-WEB-091 — WEB-043 portafolio administrable (21/12/2026):** [Plan v1.0](WEB-043-PROJECT-PORTFOLIO.md). Proyectos destacados, catálogo, ficha y administración integrada con WEB-042 V02 en candidato aislado desde ensayo. Datos y recursos conceptuales; persistencia local solo en ese navegador, sin autenticación/backend/captación, sin producción. A definida, B/C REVIEW técnica, D propuesta; QA local build y 14 tests PASS; publicación/QA remoto pendientes.
+**CP-WEB-091 — WEB-043 portafolio administrable (21/12/2026):** [Plan v1.0](WEB-043-PROJECT-PORTFOLIO.md). Proyectos destacados, catálogo, ficha y administración integrada con WEB-042 V02 en candidato aislado desde ensayo. Datos y recursos conceptuales; persistencia local solo en ese navegador, sin autenticación/backend/captación, sin producción. A definida, B/C REVIEW técnica, D propuesta; QA local build y 14 tests PASS; publicación/QA escritorio verificados manualmente (Action 50837932163: build/deploy PASS, verificador FAIL); móvil NOT_RUN; aceptación pendiente.
 
 - WEB-043-A DONE (definición y auditoría selectiva); B/C REVIEW (demo pública y administrador en ensayo); D PROPOSED (backend seguro, costos y gate). Dependencia WEB-042 C/D; aceptar fotos y demo antes de datos reales.
 
