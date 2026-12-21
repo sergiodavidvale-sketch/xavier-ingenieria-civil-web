@@ -43,3 +43,9 @@ Access Free: aplicación «FRACXA Admin Preview», self-hosted, creada y confirm
 
 ## Implementación candidata local · CP-WEB-100 (21/12/2026)
 Backend Worker/API implementado en `src/`, [API y pruebas](API.md), migraciones 0001/0002 y plantilla privada de ensayo `wrangler.preview.example.jsonc`. No conectada a Cloudflare ni al frontend V5, sin secretos, DNS, migración remota, datos reales o cambios productivos. 7 pruebas SQLite, 5 grupos API local, 23 frontend y npm run check PASS. Los derivados se validan estructuralmente, no mediante decodificador completo; reconciliación/respaldo, recodificación, integración y pruebas remotas pendientes. No confundir candidato local con GO de seguridad o producción. [Checkpoint](../../docs/product/CHECKPOINTS.md#cp-web-100--web-043-backend-candidato-local-2026-12-21).
+
+## CP-WEB-101 — V5 integrada, candidata local
+
+V5 integrada con API persistente, biblioteca paginada y recodificación de imágenes en navegador, build separado y workflow restringido al candidato `agent/web-043-portafolio-proyectos`. PASS local: npm run check, build portafolio, 7 pruebas SQL, 7 grupos API (D1 SQLite/R2 simulado), 23 pruebas frontend. Entorno GitHub `cloudflare-portfolio-preview` creado, limitado a la rama exacta; autorizado token temporal de cuenta para despliegue y revocación. D IN_PROGRESS: migración y despliegue remoto, dominio protegido, prueba real con Sergio y móvil aún pendientes; Chromium local no disponible. Sin datos reales ni cambios en raíz/www/prueba, Pages, Workers existentes o simulador.
+
+Ver [DEPLOY-PREVIEW.md](DEPLOY-PREVIEW.md) para el workflow y [API.md](API.md) para los límites. Los estados históricos del documento son instantáneas; prevalece este checkpoint.

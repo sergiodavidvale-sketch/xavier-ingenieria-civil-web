@@ -1,16 +1,16 @@
 import {authorized} from './access.mjs'
 import {ApiError,reject,readJSON} from './validation.mjs'
 import {listProjects,detail,createProject,saveDraft,history,historicVersion,transition,taxonomy} from './projects.mjs'
-import {listMedia,upload,usage,classify,removeMedia,serveMedia} from './media.mjs'
+import {listMedia,lookupMedia,upload,usage,classify,removeMedia,serveMedia} from './media.mjs'
 
 const ADMIN='admin-preview.fracxa.com', PUBLIC='api-preview.fracxa.com', FRONTEND='https://prueba.fracxa.com'
 const json=(value,status=200)=>Response.json(value,{status})
-const securityHeaders=(response,publicOnly,request)=>{
+const securityHeaders=(response,publicOnly,request,asset=false)=>{
   const headers=new Headers(response.headers)
   headers.set('Cache-Control','no-store')
   headers.set('X-Robots-Tag','noindex, nofollow')
   headers.set('X-Content-Type-Options','nosniff')
-  headers.set('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; sandbox")
+  headers.set('Content-Security-Policy',asset?"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'":"default-src 'none'; frame-ancestors 'none'; sandbox")
   headers.set('Referrer-Policy','no-referrer')
   if(publicOnly&&request.headers.get('Origin')===FRONTEND){
     headers.set('Access-Control-Allow-Origin',FRONTEND)
@@ -49,6 +49,7 @@ async function adminRoute(env,request,url,parts){
       if(read)return json(await listMedia(env.DB,url))
       if(method==='POST')return json(await upload(env,request),201)
     }
+    if(parts.length===2&&parts[1]==='lookup'&&read)return json(await lookupMedia(env.DB,url))
     if(parts.length===2&&parts[1]==='usage'&&read)return json(await usage(env))
     if(parts.length===2&&method==='DELETE')return json(await removeMedia(env,parts[1],await readJSON(request)))
     if(parts.length===3&&parts[2]==='classification'&&method==='PUT')return json(await classify(env,parts[1],await readJSON(request)))
@@ -59,7 +60,7 @@ async function adminRoute(env,request,url,parts){
 export async function handle(request,env,fetchKeys=fetch){
   const url=new URL(request.url)
   const publicOnly=url.hostname===PUBLIC
-  let response
+  let response,asset=false
   try{
     // Candidate is deliberately locked to the two preview hosts; even a direct
     // workers.dev or accidental production route cannot reach storage or mutations.
@@ -73,12 +74,17 @@ export async function handle(request,env,fetchKeys=fetch){
       if(!['GET','HEAD'].includes(request.method)){
         if(request.headers.get('Origin')!=='https://'+ADMIN||request.headers.get('X-FRACXA-Action')!=='1')reject(403,'Origen no autorizado')
       }
-      if(!url.pathname.startsWith('/api/admin/'))reject(404,'Recurso no encontrado')
-      response=await adminRoute(env,request,url,url.pathname.slice(11).split('/'))
+      if(url.pathname.startsWith('/api/admin/'))response=await adminRoute(env,request,url,url.pathname.slice(11).split('/'))
+      else if(url.pathname.startsWith('/api/public/'))response=await publicRoute(env,url,request.method,url.pathname.slice(12).split('/'))
+      else if(['GET','HEAD'].includes(request.method)&&env.ASSETS&&(url.pathname==='/'||/^\/assets\/[A-Za-z0-9_.-]+$/.test(url.pathname))){
+        asset=true
+        const path=url.pathname==='/'?'/portfolio/index.html':url.pathname
+        response=await env.ASSETS.fetch(new Request(new URL(path,url.origin),{method:request.method}))
+      }else reject(404,'Recurso no encontrado')
     }
   }catch(e){
     response=json({error:e instanceof ApiError?e.message:'Servicio no disponible. Intenta nuevamente.'},e instanceof ApiError?e.status:503)
   }
-  return securityHeaders(response,publicOnly,request)
+  return securityHeaders(response,publicOnly,request,asset)
 }
 export default {fetch(request,env){return handle(request,env)}}

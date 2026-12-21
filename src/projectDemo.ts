@@ -1,6 +1,6 @@
 export const mediaIds = ['nave','supervision','ejecucion','plano','modelo','planeacion','topografia','calle'] as const
 export type BuiltinMediaId = typeof mediaIds[number]
-export type MediaId = BuiltinMediaId | `local-${string}`
+export type MediaId = BuiltinMediaId | `local-${string}` | `${string}-${string}-${string}-${string}-${string}`
 export type Editorial = 'Borrador' | 'En revisión' | 'Publicado' | 'Archivado'
 export type Construction = '' | 'En ejecución' | 'Finalizado' | 'En pausa'
 export type Photo = { id: MediaId; alt: string; caption: string; approved: boolean }

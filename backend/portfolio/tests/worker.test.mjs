@@ -148,3 +148,33 @@ test('deletion lock refuses new references, partial deletion retry and WebP meta
   const ext=Buffer.concat([webp,Buffer.from('EXIF'),Buffer.from([2,0,0,0,1,2])]);ext.writeUInt32LE(ext.length-8,4)
   assert.equal(validImage(ext,'image/webp','display'),false)
 })
+test('static assets and synthetic public-view API require Access on administrative host',async t=>{
+  let served=0
+  const f=fixture(t,{ASSETS:{async fetch(request){served++;return new Response(new URL(request.url).pathname,{headers:{'Content-Type':'text/html'}})}}})
+  for(const path of ['/','/assets/portfolio.js','/api/public/projects']){
+    assert.equal((await f.req(path,{auth:null})).status,403)
+    assert.equal((await f.req(path,{host:'https://alternate.workers.dev'})).status,404)
+  }
+  assert.equal(served,0)
+  const html=await f.req('/');assert.equal(html.status,200);assert.equal(await html.text(),'/portfolio/index.html')
+  assert.match(html.headers.get('Content-Security-Policy'),/script-src 'self'/)
+  assert.equal(await (await f.req('/assets/portfolio.js')).text(),'/assets/portfolio.js')
+  assert.equal((await f.req('/portfolio/index.html')).status,404)
+  assert.equal((await f.req('/',{host:PUB})).status,404)
+  assert.deepEqual((await f.call('/api/public/projects')).items,[])
+  assert.equal((await f.req('/api/public/projects',{method:'POST',body:{}})).status,405)
+})
+test('lookup for gallery and project folder includes active linked photographs but preserves manual classification',async t=>{
+ const f=fixture(t),p=await f.create(),m=await f.add()
+ assert.equal((await f.call('/api/admin/media?folder='+p.id)).items.length,0)
+ const p2=await f.save(p,{...p.draft,photos:[{id:m.id,alt:'Foto de ensayo',caption:'',approved:true}],cover:m.id})
+ const list=await f.call('/api/admin/media?folder='+p.id)
+ assert.equal(list.items.length,1)
+ assert.deepEqual(list.items[0].projectIds,[])
+ assert.deepEqual(list.items[0].linkedProjectIds,[p.id])
+ assert.equal((await f.call('/api/admin/media?folder=unassigned')).items.length,0)
+ assert.equal((await f.call('/api/admin/media/lookup?ids='+m.id)).items[0].id,m.id)
+ const p3=await f.save(p2,{...p2.draft,photos:[],cover:''})
+ assert.equal(p3.draft.photos.length,0)
+ assert.equal((await f.call('/api/admin/media?folder=unassigned')).items[0].referenced,true)
+})

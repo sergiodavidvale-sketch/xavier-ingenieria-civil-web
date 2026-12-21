@@ -222,3 +222,6 @@
 .portfolio-featured .project-card__visual::after{background:linear-gradient(0deg,rgb(4 20 38 / 15%),transparent 60%);}
 .portfolio-featured .project-card__body{min-width:0;align-self:stretch;padding:clamp(16px,2vw,26px);background:var(--navy-950);}
 @media(max-width:600px){.project-folder-grid{grid-template-columns:1fr;}.project-folder-head>button,.project-picker-header .apu-actions,.project-picker-header .apu-actions>button{width:100%;}.project-gallery-panel,.project-photo-config{padding:10px;}.portfolio-detail-heading h1{font-size:clamp(32px,8vw,46px);}}
+/* V5 protected server mode: preserve the wizard grid while preventing edits during requests. */
+.project-remote-fieldset {border:0;min-width:0;margin:0;padding:0;display:contents}
+.project-remote-fieldset:disabled {opacity:.85}

@@ -1,8 +1,9 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type UserConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ command, mode }): UserConfig => {
   const staging = command === 'build' && mode === 'staging'
+  const portfolio = command === 'build' && mode === 'portfolio'
   const candidate = command === 'serve' && mode === 'candidate'
   const preview = candidate ? loadEnv(mode, '.', 'FRACXA_PREVIEW_') : {}
   const pages = command === 'build' && mode === 'production'
@@ -21,7 +22,7 @@ export default defineConfig(({ command, mode }) => {
   }
   return {
     base: './',
-    build: staging ? { rolldownOptions: { input: { main: 'index.html', budget: 'presupuestos/index.html', admin: 'administracion/index.html', projects: 'proyectos/index.html' } } } : undefined,
+    build: portfolio ? { outDir: 'dist-portfolio', rolldownOptions: {input: {portfolio:'portfolio/index.html'}} } : staging ? { rolldownOptions: { input: { main: 'index.html', budget: 'presupuestos/index.html', admin: 'administracion/index.html', projects: 'proyectos/index.html' } } } : undefined,
     plugins: [
       react(),
       {

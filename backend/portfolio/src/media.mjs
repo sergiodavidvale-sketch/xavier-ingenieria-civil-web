@@ -4,6 +4,7 @@ import {stmt,one,all,run,paging} from './projects.mjs'
 const variants=['original','display','thumbnail']
 const objectKey=(media,variant)=>'portfolio/'+media+'/'+variant
 const maxQuota=500000000
+const activeLink="SELECT 1 FROM version_photos vp JOIN project_heads h ON (vp.version_id=h.draft_version_id OR vp.version_id=h.published_version_id) WHERE vp.media_id=m.id AND h.archived=0"
 const quota=env=>{const n=Number(env.MEDIA_LIMIT_BYTES||maxQuota);return Number.isSafeInteger(n)&&n>0&&n<=maxQuota?n:maxQuota}
 const usedSQL="(SELECT COALESCE(SUM(bytes),0) FROM media_objects)+(SELECT COALESCE(SUM(bytes),0) FROM media_upload_reservations)"
 export async function usage(env){const occupied=(await one(env.DB,'SELECT '+usedSQL+' AS occupied')).occupied;return {occupied,limit:quota(env)}}
@@ -13,8 +14,8 @@ export async function listMedia(db,url){
   const {page,offset}=paging(url),folder=url.searchParams.get('folder')||'all'
   let condition='',args=[]
   if(folder==='general')condition=' AND m.general=1'
-  else if(folder==='unassigned')condition=' AND m.general=0 AND NOT EXISTS(SELECT 1 FROM media_classifications c WHERE c.media_id=m.id)'
-  else if(folder!=='all'){ref(folder);condition=' AND EXISTS(SELECT 1 FROM media_classifications c WHERE c.media_id=m.id AND c.project_id=?)';args=[folder]}
+  else if(folder==='unassigned')condition=' AND m.general=0 AND NOT EXISTS(SELECT 1 FROM media_classifications c WHERE c.media_id=m.id) AND NOT EXISTS('+activeLink+')'
+  else if(folder!=='all'){ref(folder);condition=' AND (EXISTS(SELECT 1 FROM media_classifications c WHERE c.media_id=m.id AND c.project_id=?) OR EXISTS('+activeLink+' AND h.project_id=?))';args=[folder,folder]}
   const search=string(url.searchParams.get('search')||'',120,'search')
   if(search){condition+=' AND instr(lower(m.name),lower(?))>0';args.push(search)}
   const rows=await all(db,`SELECT m.id,m.name,m.general,m.state,m.created_at,
@@ -23,10 +24,20 @@ export async function listMedia(db,url){
    OR EXISTS(SELECT 1 FROM version_stages s WHERE s.media_id=m.id) AS referenced
    FROM media_assets m WHERE m.state<>'pending'`+condition+' ORDER BY m.created_at DESC,m.id LIMIT 21 OFFSET ?',...args,offset)
   const items=rows.slice(0,20)
-  // One bounded join for classifications, no bucket scan.
-  const ids=items.map(m=>m.id)
-  const classes=ids.length?await all(db,'SELECT media_id,project_id FROM media_classifications WHERE media_id IN ('+ids.map(()=>'?').join(',')+')',...ids):[]
-  return {page,hasMore:rows.length>20,items:items.map(m=>({id:m.id,name:m.name,general:!!m.general,projectIds:classes.filter(c=>c.media_id===m.id).map(c=>c.project_id),referenced:!!m.referenced,state:m.state,thumbnail:'/api/admin/media/'+m.id+'/thumbnail',display:'/api/admin/media/'+m.id+'/display'}))}
+  return {page,hasMore:rows.length>20,items:await mediaDTO(db,items)}
+}
+async function mediaDTO(db,items){
+  const ids=items.map(m=>m.id), placeholders=ids.map(()=>'?').join(',')
+  const classes=ids.length?await all(db,'SELECT media_id,project_id FROM media_classifications WHERE media_id IN ('+placeholders+')',...ids):[]
+  const links=ids.length?await all(db,'SELECT DISTINCT vp.media_id,h.project_id FROM version_photos vp JOIN project_heads h ON (vp.version_id=h.draft_version_id OR vp.version_id=h.published_version_id) WHERE h.archived=0 AND vp.media_id IN ('+placeholders+')',...ids):[]
+  return items.map(m=>({id:m.id,name:m.name,general:!!m.general,projectIds:classes.filter(c=>c.media_id===m.id).map(c=>c.project_id),linkedProjectIds:links.filter(c=>c.media_id===m.id).map(c=>c.project_id),referenced:!!m.referenced,state:m.state,thumbnail:'/api/admin/media/'+m.id+'/thumbnail',display:'/api/admin/media/'+m.id+'/display'}))
+}
+export async function lookupMedia(db,url){
+  const ids=(url.searchParams.get('ids')||'').split(',')
+  if(ids.length>40||!ids.length)reject(400,'Límite de fotografías')
+  ids.forEach(x=>ref(x))
+  const items=await all(db,`SELECT m.id,m.name,m.general,m.state,1 AS referenced FROM media_assets m WHERE m.state='ready' AND m.id IN (`+ids.map(()=>'?').join(',')+')',...ids)
+  return {items:await mediaDTO(db,items)}
 }
 export async function upload(env,request){
   const db=env.DB

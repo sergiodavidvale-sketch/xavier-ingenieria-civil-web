@@ -48,9 +48,9 @@ export async function listProjects(db,url,publicOnly){
     WHERE h.archived=0 ORDER BY v.sort_order,p.id LIMIT 21 OFFSET ?`,offset)
     return {page,hasMore:rows.length>20,items:rows.slice(0,20).map(v=>({id:v.id,slug:v.slug,project:{title:v.title,category:v.category,service:v.service,construction:v.construction,year:v.year,summary:v.summary,featured:!!v.featured,order:v.sort_order,cover:v.cover_media_id}}))}
   }
-  const rows=await all(db,`SELECT p.id,p.slug,h.draft_version_id,h.published_version_id,h.archived,v.title,v.featured,v.sort_order
+  const rows=await all(db,`SELECT p.id,p.slug,h.draft_version_id,h.published_version_id,h.archived,v.title,v.featured,v.sort_order,v.cover_media_id
    FROM projects p JOIN project_heads h ON p.id=h.project_id JOIN project_versions v ON v.id=h.draft_version_id ORDER BY v.sort_order,p.id LIMIT 21 OFFSET ?`,offset)
-  return {page,hasMore:rows.length>20,items:rows.slice(0,20).map(r=>({id:r.id,slug:r.slug,draftRevision:r.draft_version_id,publishedRevision:r.published_version_id,editorial:editorial(r),title:r.title,featured:!!r.featured,order:r.sort_order}))}
+  return {page,hasMore:rows.length>20,items:rows.slice(0,20).map(r=>({id:r.id,slug:r.slug,draftRevision:r.draft_version_id,publishedRevision:r.published_version_id,editorial:editorial(r),title:r.title,cover:r.cover_media_id||'',featured:!!r.featured,order:r.sort_order}))}
 }
 export async function detail(db,pid,publicOnly){
   if(publicOnly){
