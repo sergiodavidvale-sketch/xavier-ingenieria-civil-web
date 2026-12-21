@@ -73,8 +73,29 @@ jobs:
           "$RUNNER_TEMP/fracxa-wrangler/node_modules/.bin/wrangler" pages deploy dist --project-name=fracxa-acceso-01 --branch=main --commit-hash="$GITHUB_SHA"
       - name: Verify deployed revision
         run: |
-          curl --fail --silent --show-error --max-time 20 --retry 2 --retry-all-errors "https://prueba.fracxa.com/version.json?commit=$GITHUB_SHA" -o version.json
-          node -e 'const v=require("./version.json");if(v.commit!==process.env.GITHUB_SHA || v.environment!=="preview")process.exit(1)'
-          curl --fail --silent --show-error --max-time 20 -D headers.txt https://prueba.fracxa.com/ -o index.html
-          grep -qi '^x-robots-tag:.*noindex' headers.txt
-          grep -q 'noindex, nofollow, noarchive' index.html
+          matched=false
+          for attempt in 1 2 3 4; do
+            echo "Checking preview revision (attempt $attempt of 4)"
+            if curl --fail --silent --show-error --max-time 20 "https://prueba.fracxa.com/version.json?commit=$GITHUB_SHA&attempt=$attempt" -o version.json && node -e 'const v=require("./version.json");if(v.commit!==process.env.GITHUB_SHA || v.environment!=="preview"){console.error("Unexpected revision or environment:",v.commit,v.environment);process.exit(1)}'; then
+              matched=true
+              break
+            fi
+            if [ "$attempt" != 4 ]; then sleep 8; fi
+          done
+          if [ "$matched" != true ]; then
+            echo "::error::Preview did not serve the expected revision after four checks."
+            exit 1
+          fi
+          for route in "" "administracion/" "proyectos/" "presupuestos/"; do
+            echo "Checking robots controls for /${route}"
+            curl --fail --silent --show-error --max-time 20 -D headers.txt "https://prueba.fracxa.com/${route}?verify=$GITHUB_SHA" -o index.html
+            if ! grep -qi '^x-robots-tag:.*noindex' headers.txt; then
+              echo "::error::Missing noindex HTTP header at /${route}"
+              exit 1
+            fi
+            if ! grep -q 'noindex, nofollow, noarchive' index.html; then
+              echo "::error::Missing robots meta tag at /${route}"
+              exit 1
+            fi
+          done
+          echo "Expected preview revision and all four robots controls verified."
