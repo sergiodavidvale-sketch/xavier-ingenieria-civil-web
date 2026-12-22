@@ -60,3 +60,5 @@
 .projects .portfolio-timeline article {background:var(--navy-950);color:var(--white);}
 .projects .portfolio-card-copy p,.projects .portfolio-card-copy strong {color:var(--cyan-dark);}
 .projects .portfolio-detail figure figcaption {max-width:calc(100% - 24px);}
+.projects.projects--standalone { padding-top:calc(var(--header-height) + 48px); }
+.portfolio-more .portfolio-back { margin:0; }

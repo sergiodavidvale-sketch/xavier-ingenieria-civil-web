@@ -43,12 +43,14 @@ const services = [
   },
 ] as const
 
-const heroScenes = [
-  { src: survey, alt: 'Escena conceptual: levantamiento con estación total' },
-  { src: planning, alt: 'Escena conceptual: revisión de planos y maqueta' },
-  { src: hall, alt: 'Escena conceptual: montaje de una nave de acero' },
-  { src: street, alt: 'Escena conceptual: pavimentación y drenaje de una calle' },
-] as const
+type HeroScene = { key: string; src: string; alt: string; title: string; isFallback?: boolean }
+
+const fallbackHeroScenes: readonly HeroScene[] = [
+  { key: 'survey', src: survey, alt: 'Escena conceptual: levantamiento con estación total', title: 'Imagen conceptual', isFallback: true },
+  { key: 'planning', src: planning, alt: 'Escena conceptual: revisión de planos y maqueta', title: 'Imagen conceptual', isFallback: true },
+  { key: 'hall', src: hall, alt: 'Escena conceptual: montaje de una nave de acero', title: 'Imagen conceptual', isFallback: true },
+  { key: 'street', src: street, alt: 'Escena conceptual: pavimentación y drenaje de una calle', title: 'Imagen conceptual', isFallback: true },
+]
 
 const technicalCapabilities = [
   ['Renderizados y previsualización', 'Anticipar espacios, materiales y criterios de diseño.', <RenderCapabilityIcon />],
@@ -141,13 +143,34 @@ function App() {
     return () => window.removeEventListener('hashchange', followNoticeHash)
   }, [])
   const [menuOpen, setMenuOpen] = useState(false)
+  const [search, setSearch] = useState(() => window.location.search)
   const [scrolled, setScrolled] = useState(false)
   const [paused, setPaused] = useState(false)
   const [heroSequenceEnabled, setHeroSequenceEnabled] = useState(false)
-  const [heroAssetsReady, setHeroAssetsReady] = useState(false)
   const [activeHeroScene, setActiveHeroScene] = useState(0)
+  const [heroScenes, setHeroScenes] = useState<readonly HeroScene[]>(fallbackHeroScenes)
   const menuToggleRef = useRef<HTMLButtonElement>(null)
   const navigationRef = useRef<HTMLElement>(null)
+  const params = new URLSearchParams(search)
+  const projectId = params.get('proyecto')
+  const standalone = Boolean(projectId) || params.get('portafolio') === '1'
+  const homeHref = (id: string) =>
+    standalone
+      ? (id === 'proyectos' ? '/?portafolio=1&pagina=1#proyectos' : `/#${id}`)
+      : `#${id}`
+
+  useEffect(() => {
+    const syncLocation = () => {
+      setSearch(window.location.search)
+      setMenuOpen(false)
+    }
+    window.addEventListener('popstate', syncLocation)
+    window.addEventListener('pageshow', syncLocation)
+    return () => {
+      window.removeEventListener('popstate', syncLocation)
+      window.removeEventListener('pageshow', syncLocation)
+    }
+  }, [])
 
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 24)
@@ -162,7 +185,6 @@ function App() {
       setHeroSequenceEnabled(sequenceQuery.matches)
       if (!sequenceQuery.matches) {
         setActiveHeroScene(0)
-        setHeroAssetsReady(false)
       }
     }
     updateSequence()
@@ -171,18 +193,91 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (!heroSequenceEnabled || paused) return
+    if (standalone) return
 
-    const preloadTimer = window.setTimeout(() => setHeroAssetsReady(true), 900)
+    const controller = new AbortController()
+    let active = true
+
+    async function loadHeroScenes() {
+      try {
+        const scenes: HeroScene[] = []
+        const seen = new Set<string>()
+        let page = 1
+        let hasMore = true
+
+        while (hasMore && active) {
+          const pageController = new AbortController()
+          const abortPage = () => pageController.abort()
+          controller.signal.addEventListener('abort', abortPage, { once: true })
+          const pageTimer = window.setTimeout(() => pageController.abort(), 6500)
+
+          try {
+            const response = await fetch(`/api/public/projects?page=${page}`, {
+              credentials: 'omit',
+              cache: 'no-store',
+              signal: pageController.signal,
+            })
+            if (!response.ok) return
+            const data: unknown = await response.json()
+            if (!data || typeof data !== 'object') return
+            const { items, hasMore: nextHasMore } = data as { items?: unknown; hasMore?: unknown }
+            if (!Array.isArray(items) || typeof nextHasMore !== 'boolean') return
+
+            let newIds = 0
+            for (const raw of items) {
+              if (!raw || typeof raw !== 'object') continue
+              const entry = raw as { id?: unknown; project?: { title?: unknown; cover?: unknown } | null }
+              const id = typeof entry.id === 'string' ? entry.id.trim() : ''
+              if (!id || seen.has(id)) continue
+              seen.add(id)
+              newIds += 1
+
+              const title = typeof entry.project?.title === 'string' ? entry.project.title.trim() : ''
+              const cover = typeof entry.project?.cover === 'string' ? entry.project.cover.trim() : ''
+              if (!title || !cover) continue
+              scenes.push({
+                key: `${id}:${cover}`,
+                src: `/api/public/media/${encodeURIComponent(cover)}/display`,
+                alt: `Portada del proyecto ${title}`,
+                title,
+              })
+            }
+
+            if (newIds === 0) break
+            hasMore = nextHasMore
+            page += 1
+          } finally {
+            window.clearTimeout(pageTimer)
+            controller.signal.removeEventListener('abort', abortPage)
+          }
+        }
+
+        if (!active || scenes.length === 0) return
+        setHeroScenes(scenes)
+        setActiveHeroScene(0)
+      } catch {
+        return
+      }
+    }
+
+    void loadHeroScenes()
+    return () => {
+      active = false
+      controller.abort()
+    }
+  }, [standalone])
+
+  useEffect(() => {
+    if (!heroSequenceEnabled || paused || heroScenes.length < 2) return
+
     const sequenceTimer = window.setInterval(() => {
       setActiveHeroScene((current) => (current + 1) % heroScenes.length)
     }, 5200)
 
     return () => {
-      window.clearTimeout(preloadTimer)
       window.clearInterval(sequenceTimer)
     }
-  }, [heroSequenceEnabled, paused])
+  }, [heroSequenceEnabled, paused, heroScenes])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -219,10 +314,47 @@ function App() {
     }
   }, [menuOpen])
 
+  function handleHeroSceneError(key: string) {
+    setHeroScenes((current) => {
+      const failing = current.find((scene) => scene.key === key)
+      if (!failing || failing.isFallback) return current
+      const remaining = current.filter((scene) => scene.key !== key)
+      return remaining.length > 0 ? remaining : fallbackHeroScenes
+    })
+  }
+
+  const activeSceneIndex = heroScenes.length > 0 ? activeHeroScene % heroScenes.length : 0
+  const activeScene = heroScenes[activeSceneIndex] ?? fallbackHeroScenes[0]
+  const renderedSceneIndexes = heroScenes.length === 0
+    ? []
+    : Array.from(new Set(
+        heroSequenceEnabled && heroScenes.length > 1
+          ? [
+              activeSceneIndex,
+              (activeSceneIndex + 1) % heroScenes.length,
+              (activeSceneIndex - 1 + heroScenes.length) % heroScenes.length,
+            ]
+          : [activeSceneIndex],
+      )).sort((left, right) => left - right)
+  const portfolioSection = (
+    <section className={`projects section${standalone ? ' projects--standalone' : ''}`} id="proyectos">
+      <div className="container">
+        {!projectId && (
+          <SectionHeading
+            kicker="Portafolio de proyectos"
+            title={<>Ideas técnicas que toman<br /><span>forma y dirección.</span></>}
+            copy="Consulta las fichas publicadas y sus imágenes. Los recursos conceptuales se identifican como tales."
+          />
+        )}
+        <PublicPortfolio key={search} fallback={featuredProjects} />
+      </div>
+    </section>
+  )
+
   return (
     <>
       <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
-        <a className="brand" href="#inicio" aria-label="FRACXA Ingeniería Civil, inicio">
+        <a className="brand" href={homeHref('inicio')} aria-label="FRACXA Ingeniería Civil, inicio">
           <BrandMark />
         </a>
 
@@ -241,7 +373,7 @@ function App() {
 
         <nav ref={navigationRef} id="main-navigation" className={`nav${menuOpen ? ' nav--open' : ''}`}>
           {navItems.map(([label, id]) => (
-            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+            <a key={id} href={homeHref(id)} onClick={() => setMenuOpen(false)}>
               {label}
             </a>
           ))}
@@ -249,21 +381,25 @@ function App() {
       </header>
 
       <main>
+        {standalone ? portfolioSection : (
+          <>
         <section className="hero" id="inicio">
-          <div className="hero__media" role="img" aria-label={heroScenes[activeHeroScene].alt} aria-live="off">
-            {heroScenes.map((scene, index) => (
-              (index === 0 || (heroSequenceEnabled && heroAssetsReady)) && (
+          <div className="hero__media" role="img" aria-label={activeScene.alt} aria-live="off">
+            {renderedSceneIndexes.map((index) => {
+              const scene = heroScenes[index]
+              return (
                 <img
-                  className={`hero__scene hero__scene--${index + 1}${activeHeroScene === index ? ' hero__scene--active' : ''}`}
+                  className={`hero__scene hero__scene--${(index % 4) + 1}${activeSceneIndex === index ? ' hero__scene--active' : ''}`}
                   src={scene.src}
                   alt=""
                   aria-hidden="true"
                   decoding="async"
-                  fetchPriority={index === 0 ? 'high' : 'auto'}
-                  key={scene.src}
+                  fetchPriority={activeSceneIndex === index ? 'high' : 'auto'}
+                  key={scene.key}
+                  onError={() => handleHeroSceneError(scene.key)}
                 />
               )
-            ))}
+            })}
           </div>
           <div className="hero__veil" />
           <div className="technical-grid" />
@@ -276,7 +412,7 @@ function App() {
               <a className="button button--ghost" href="#proyectos">Ver proyectos</a>
             </div>
           </div>
-          <div className="hero__index"><span>Imagen conceptual · {String(activeHeroScene + 1).padStart(2, '0')} / 04</span>{heroSequenceEnabled && <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? 'Reanudar' : 'Pausar'}</button>}</div>
+          <div className="hero__index"><span>{activeScene.title} · {String(activeSceneIndex + 1).padStart(2, '0')} / {String(heroScenes.length).padStart(2, '0')}</span>{heroSequenceEnabled && heroScenes.length > 1 && <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? 'Reanudar' : 'Pausar'}</button>}</div>
         </section>
 
         <section className="services section" id="servicios">
@@ -300,16 +436,7 @@ function App() {
           </div>
         </section>
 
-        <section className="projects section" id="proyectos">
-          <div className="container">
-            <SectionHeading
-              kicker="Portafolio de proyectos"
-              title={<>Ideas técnicas que toman<br /><span>forma y dirección.</span></>}
-              copy="Consulta las fichas publicadas y sus imágenes. Los recursos conceptuales se identifican como tales."
-            />
-            <PublicPortfolio fallback={featuredProjects} />
-          </div>
-        </section>
+        {portfolioSection}
 
         <section className="concept section" id="concepto">
           <div className="container">
@@ -435,6 +562,8 @@ function App() {
             </div>
           </div>
         </section>
+          </>
+        )}
         <details ref={noticeRef} className="container privacy-notice">
           <summary id="aviso-de-privacidad"><h2>Aviso de privacidad integral</h2></summary>
           {__STAGING__ ? (
@@ -452,9 +581,9 @@ function App() {
 
       <footer className="footer">
         <div className="container footer__main">
-          <a className="brand brand--footer" aria-label="FRACXA Ingeniería Civil, inicio" href="#inicio"><BrandMark /></a>
+          <a className="brand brand--footer" aria-label="FRACXA Ingeniería Civil, inicio" href={homeHref('inicio')}><BrandMark /></a>
           <p>{siteConfig.descriptor}</p>
-          <a href="#inicio">Volver arriba <span>↑</span></a>
+          <a href={homeHref('inicio')}>Volver arriba <span>↑</span></a>
         </div>
         <div className="container footer__bottom"><span>© {new Date().getFullYear()} FRACXA Ingeniería Civil</span><a className="privacy-link" href="#aviso-de-privacidad" onClick={openNotice}>Aviso de privacidad</a><span>{siteConfig.statusNote}</span></div>
       </footer>
