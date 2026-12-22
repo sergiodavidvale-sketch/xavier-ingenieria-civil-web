@@ -28,7 +28,9 @@ Sigue el flujo obligatorio de `/home/sergio/AGENTS.md`.
 
 Fuentes: [cuota compartida](https://help.openai.com/es-419/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits), [contexto y AGENTS.md](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
 
-## WEB-043 — Reanudación productiva sin sobreingeniería (CP-WEB-104)
+## WEB-043 — Reanudación productiva sin sobreingeniería (CP-WEB-105)
+
+**Continuidad 22/12/2026:** [CP-WEB-105](docs/product/WEB-043-PROJECT-PORTFOLIO.md#cp-web-105--administrador-productivo-y-migración-privada-verificados-2026-12-22-monterrey--plan-v114) sustituye el estado operativo de CP-WEB-104. Los pasos 1–3 terminaron; admin productivo, tres fichas y tres originales verificados. No repetir. Pendiente exclusivamente autorización e integración pública (paso 4); reglas de seguridad y economía siguientes siguen vigentes.
 
 Instrucción explícita de Sergio (21/12/2026). Para retomar, leer solo la sección vigente [CP-WEB-104 y ruta de ejecución](docs/product/WEB-043-PROJECT-PORTFOLIO.md#cp-web-104--preparación-productiva-aislada-y-pausa-2026-12-21-monterrey--plan-v113). Rama `agent/web-043-portafolio-proyectos`; no partir de la canónica ni reabrir diseño V5. La autorización de infraestructura y token ya está documentada: no repetirla salvo cambios de alcance/permisos o expiración de autorización. El portal público y cualquier gasto requieren aprobación independiente.
 
