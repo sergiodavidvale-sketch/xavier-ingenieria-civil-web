@@ -1,3 +1,4 @@
+import { cleanWebpDerivative } from './webpDerivative'
 import { emptyProject, type Catalogs, type MediaId, type Project, type RecordDemo } from './projectDemo'
 import type { MediaFilter } from './mediaCatalog'
 import type { MediaItem } from './projectMedia'
@@ -63,7 +64,10 @@ async function webp(bitmap:ImageBitmap,size:number,max:number):Promise<Blob>{
     ctx.drawImage(bitmap,0,0,canvas.width,canvas.height)
     for(const quality of [.82,.65,.45,.28]){
       const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/webp',quality))
-      if(blob?.type==='image/webp'&&blob.size<=max){const decoded=await createImageBitmap(blob);decoded.close();return blob}
+      if(blob?.type==='image/webp'){
+        const clean=new Blob([cleanWebpDerivative(new Uint8Array(await blob.arrayBuffer()))],{type:'image/webp'})
+        if(clean.size<=max){const decoded=await createImageBitmap(clean);decoded.close();return clean}
+      }
     }
   }
   throw new Error('El navegador no pudo generar una imagen WebP dentro del límite.')
