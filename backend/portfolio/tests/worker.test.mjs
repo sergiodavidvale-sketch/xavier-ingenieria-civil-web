@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
 import {readFileSync} from 'node:fs'
 import {handle} from '../src/worker.mjs'
+import {authorized} from '../src/access.mjs'
 import {validImage} from '../src/images.mjs'
 const ADMIN='https://admin-preview.fracxa.com', PUB='https://api-preview.fracxa.com'
 const key=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify'])
@@ -191,4 +192,19 @@ test('browser application cookie accepts only a signed valid token; header wins;
   assert.equal((await f.req(path,{auth:null,headers:{Cookie:'CF_Authorization='+token+'; CF_Authorization='+token}})).status,403)
   const missing=await f.req(path,{auth:null})
   assert.equal((await missing.json()).error,'Acceso no autorizado (AUTH_MISSING)')
+})
+
+test('Access JWKS uses compatible manual redirect and fails closed on any redirect',async()=>{
+  const env={...cfg,ACCESS_ISSUER:'https://redirect-test.cloudflareaccess.com'}
+  const assertion=await jwt({iss:env.ACCESS_ISSUER})
+  const request=new Request(ADMIN,{headers:{'Cf-Access-Jwt-Assertion':assertion}})
+  let code
+  const redirect=async(url,options)=>{
+    assert.equal(url,env.ACCESS_ISSUER+'/cdn-cgi/access/certs')
+    assert.equal(options.redirect,'manual')
+    return new Response(null,{status:302,headers:{Location:'https://other.example.test/keys'}})
+  }
+  assert.equal(await authorized(request,env,redirect,undefined,c=>{code=c}),false)
+  assert.equal(code,'AUTH_KEYS_HTTP')
+  assert.equal(await authorized(request,env,async(url,opts)=>{assert.equal(opts.redirect,'manual');return Response.json({keys:[jwk]})}),true)
 })

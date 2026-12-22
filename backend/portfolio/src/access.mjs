@@ -34,7 +34,9 @@ export async function authorized(request, env, fetchKeys = fetch, now = Math.flo
     if (typeof claims.email !== 'string' || claims.email.toLowerCase() !== env.ADMIN_EMAIL.toLowerCase())return deny('AUTH_IDENTITY')
     if (!cache || cache.issuer !== issuer || cache.expires <= now) {
       stage='AUTH_KEYS_FETCH'
-      const result = await fetchKeys(issuer+'/cdn-cgi/access/certs',{redirect:'error',signal:AbortSignal.timeout(5000)})
+      // Workers with the pinned compatibility date do not support redirect:'error'.
+      // Manual redirects are never followed; non-2xx responses fail closed.
+      const result = await fetchKeys(issuer+'/cdn-cgi/access/certs',{redirect:'manual',signal:AbortSignal.timeout(5000)})
       if (!result.ok) return deny('AUTH_KEYS_HTTP')
       stage='AUTH_KEYS_FORMAT'
       const body=await result.json()
