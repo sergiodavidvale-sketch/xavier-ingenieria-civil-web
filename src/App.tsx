@@ -9,7 +9,7 @@ import model from './assets/fracxa/modelo.webp'
 import construction from './assets/fracxa/ejecucion.webp'
 import { siteConfig } from './siteConfig'
 import { BrandMark, SiteHeader } from './SiteHeader'
-import { FeaturedProjects } from './ProjectPortfolio'
+import { PublicPortfolio } from './PublicPortfolio'
 import './projects.css'
 
 const services = [
@@ -232,7 +232,7 @@ function App() {
               title={<>Ideas técnicas que toman<br /><span>forma y dirección.</span></>}
               copy={__STAGING__ ? "Explora las fichas provisionales y sus recursos demostrativos. Las fotografías reales están pendientes." : "Escenarios conceptuales. Sectores de aplicación: industrial, comercial, residencial, edificación, urbanización, infraestructura y remodelaciones."}
             />
-            {__STAGING__ ? <FeaturedProjects /> : <div className="projects__editorial">
+            {__STAGING__ ? <PublicPortfolio fallback={featuredProjects} /> : <div className="projects__editorial">
               {featuredProjects.map((project) => (
                 <article className={`project-card ${project.variant}`} key={project.title}>
                   <div className="project-card__visual" aria-hidden="true">

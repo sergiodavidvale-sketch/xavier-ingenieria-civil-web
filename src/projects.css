@@ -50,6 +50,16 @@
 .portfolio-contact{display:flex;align-items:center;gap:15px;flex-wrap:wrap;background:var(--navy-900);color:white;padding:26px;margin-top:28px;}
 .portfolio-contact div{flex:1;min-width:200px;}
 .portfolio-contact p{margin:0;color:var(--steel-150);}
+.portfolio-detail h2 {font:700 clamp(22px,3vw,32px)/1.15 var(--font-display);margin:0 0 13px;}
+.portfolio-detail h3 {font:700 20px var(--font-display);margin:0 0 10px;}
+.portfolio-detail-heading h2 {font-size:clamp(30px,4vw,52px);overflow-wrap:anywhere;}
+.portfolio-more {gap:12px;flex-wrap:wrap;}
+.portfolio-detail-copy {white-space:pre-wrap;}
+.projects .portfolio-back {color:var(--cyan-300);}
+.projects .portfolio-detail .portfolio-meta {color:#c7d4dc;}
+.projects .portfolio-timeline article {background:var(--navy-950);color:var(--white);}
+.projects .portfolio-card-copy p,.projects .portfolio-card-copy strong {color:var(--cyan-dark);}
+.projects .portfolio-detail figure figcaption {max-width:calc(100% - 24px);}
 .portfolio-outline{border:1px solid white;color:white;}
 .portfolio-filters{display:flex;gap:16px;flex-wrap:wrap;}
 .portfolio-filters label{display:grid;gap:6px;font-size:13px;}
