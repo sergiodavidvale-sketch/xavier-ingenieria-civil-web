@@ -208,3 +208,33 @@ test('Access JWKS uses compatible manual redirect and fails closed on any redire
   assert.equal(code,'AUTH_KEYS_HTTP')
   assert.equal(await authorized(request,env,async(url,opts)=>{assert.equal(opts.redirect,'manual');return Response.json({keys:[jwk]})}),true)
 })
+
+
+test('production: exact protected host, server-generated derivatives, no writes on decoder failure',async t=>{
+  const host='https://admin.fracxa.com'
+  let fail=false,calls=0
+  const binding={
+    async info(){return {width:8,height:8}},
+    input(stream){return {transform(options){assert.equal(options.fit,'scale-down');return {async output(options){
+      calls++;assert.equal(options.format,'image/webp');assert.deepEqual(Buffer.from(await new Response(stream).arrayBuffer()),webp)
+      if(fail)throw Error('decoder rejected')
+      return {response:()=>new Response(webp,{headers:{'content-type':'image/webp'}})}
+    }}}}}
+  }
+  const f=fixture(t,{ENVIRONMENT:'production',IMAGES:binding})
+  const options={host,origin:host}
+  for(const h of [ADMIN,PUB,'https://api.fracxa.com','https://unexpected.workers.dev'])assert.equal((await f.req('/api/public/projects',{host:h})).status,404)
+  assert.equal((await f.req('/api/admin/projects',{...options,auth:null})).status,403)
+  assert.equal((await f.req('/api/admin/projects',{...options,method:'POST',body:{},origin:ADMIN})).status,403)
+  const form=f.form();form.delete('display');form.delete('thumbnail')
+  fail=true;await f.call('/api/admin/media',{...options,method:'POST',body:form},422)
+  assert.equal(f.store.size,0);assert.equal((await f.call('/api/admin/media/usage',options)).occupied,0)
+  fail=false;calls=0
+  const accepted=f.form();accepted.set('display',new Blob(['untrusted'],{type:'image/webp'}),'display.webp')
+  const m=await f.call('/api/admin/media',{...options,method:'POST',body:accepted},201)
+  assert.equal(calls,2);assert.equal(f.store.size,3)
+  assert.deepEqual(Buffer.from(f.store.get('portfolio/'+m.id+'/display')),webp)
+  assert.equal((await f.req('/api/public/projects',{...options,auth:null})).status,403)
+  delete f.env.IMAGES
+  assert.equal((await f.req('/api/admin/projects',options)).status,503)
+})

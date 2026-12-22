@@ -74,6 +74,10 @@ async function webp(bitmap:ImageBitmap,size:number,max:number):Promise<Blob>{
 }
 export async function uploadRemote(file:File,folder:MediaFilter){
   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10000000||!file.size)throw new Error('Selecciona JPG, PNG o WebP de hasta 10 MB.')
+  if(location.hostname==='admin.fracxa.com'){
+    const form=new FormData();form.set('name',file.name.slice(0,180)||'Fotografía');form.set('classification',JSON.stringify(destinationClass(folder)));form.set('original',file)
+    return remoteRequest<{id:MediaId;name:string}>(prefix+'/media','POST',form)
+  }
   const bitmap=await createImageBitmap(file)
   try{
     if(bitmap.width*bitmap.height>40_000_000)throw new Error('La imagen supera el límite de dimensiones de ensayo.')

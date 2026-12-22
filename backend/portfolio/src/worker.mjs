@@ -3,7 +3,8 @@ import {ApiError,reject,readJSON} from './validation.mjs'
 import {listProjects,detail,createProject,saveDraft,history,historicVersion,transition,taxonomy} from './projects.mjs'
 import {listMedia,lookupMedia,upload,usage,classify,removeMedia,serveMedia} from './media.mjs'
 
-const ADMIN='admin-preview.fracxa.com', PUBLIC='api-preview.fracxa.com', FRONTEND='https://prueba.fracxa.com'
+const FRONTEND='https://prueba.fracxa.com'
+const hosts={preview:{admin:'admin-preview.fracxa.com',public:'api-preview.fracxa.com'},production:{admin:'admin.fracxa.com',public:null}}
 const json=(value,status=200)=>Response.json(value,{status})
 const securityHeaders=(response,publicOnly,request,asset=false)=>{
   const headers=new Headers(response.headers)
@@ -59,13 +60,13 @@ async function adminRoute(env,request,url,parts){
 }
 export async function handle(request,env,fetchKeys=fetch){
   const url=new URL(request.url)
-  const publicOnly=url.hostname===PUBLIC
+  const configuration=env.ENVIRONMENT==='preview'?hosts.preview:env.ENVIRONMENT==='production'?hosts.production:null
+  const publicOnly=configuration?.public===url.hostname
   let response,asset=false
   try{
-    // Candidate is deliberately locked to the two preview hosts; even a direct
-    // workers.dev or accidental production route cannot reach storage or mutations.
-    if(url.protocol!=='https:'||url.port||(!publicOnly&&url.hostname!==ADMIN))reject(404,'Recurso no encontrado')
-    if(env.ENVIRONMENT!=='preview'||!env.DB||!env.MEDIA)reject(503,'Servicio de ensayo no configurado')
+    // Production has only the Access-protected administrative hostname.
+    if(!configuration||url.protocol!=='https:'||url.port||(!publicOnly&&url.hostname!==configuration.admin))reject(404,'Recurso no encontrado')
+    if(!env.DB||!env.MEDIA||(env.ENVIRONMENT==='production'&&!env.IMAGES))reject(503,'Servicio no configurado')
     if(publicOnly){
       if(!url.pathname.startsWith('/api/public/'))reject(404,'Recurso no encontrado')
       response=await publicRoute(env,url,request.method,url.pathname.slice(12).split('/'))
@@ -73,7 +74,7 @@ export async function handle(request,env,fetchKeys=fetch){
       let authCode='AUTH_DENIED'
       if(!await authorized(request,env,fetchKeys,undefined,code=>{authCode=code}))reject(403,'Acceso no autorizado ('+authCode+')')
       if(!['GET','HEAD'].includes(request.method)){
-        if(request.headers.get('Origin')!=='https://'+ADMIN||request.headers.get('X-FRACXA-Action')!=='1')reject(403,'Origen no autorizado')
+        if(request.headers.get('Origin')!=='https://'+configuration.admin||request.headers.get('X-FRACXA-Action')!=='1')reject(403,'Origen no autorizado')
       }
       if(url.pathname.startsWith('/api/admin/'))response=await adminRoute(env,request,url,url.pathname.slice(11).split('/'))
       else if(url.pathname.startsWith('/api/public/'))response=await publicRoute(env,url,request.method,url.pathname.slice(12).split('/'))

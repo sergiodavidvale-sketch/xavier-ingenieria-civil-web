@@ -1,5 +1,5 @@
 import {id,ref,string,classifications,bounded,reject} from './validation.mjs'
-import {validImage} from './images.mjs'
+import {validImage,serverDerivatives} from './images.mjs'
 import {stmt,one,all,run,paging} from './projects.mjs'
 const variants=['original','display','thumbnail']
 const objectKey=(media,variant)=>'portfolio/'+media+'/'+variant
@@ -42,20 +42,27 @@ export async function lookupMedia(db,url){
 export async function upload(env,request){
   const db=env.DB
   if(!request.headers.get('content-type')?.startsWith('multipart/form-data;'))reject(415,'Se requiere multipart/form-data')
-  const raw=await bounded(request,10900000)
+  const production=env.ENVIRONMENT==='production'
+  const inputVariants=production?['original']:variants
+  const raw=await bounded(request,production?10100000:10900000)
   let form
   try{form=await new Response(raw,{headers:{'content-type':request.headers.get('content-type')}}).formData()}catch{reject(400,'Formulario inválido')}
-  for(const field of ['name','classification',...variants])if(form.getAll(field).length!==1)reject(400,'Campo de carga faltante o duplicado')
+  for(const field of ['name','classification',...inputVariants])if(form.getAll(field).length!==1)reject(400,'Campo de carga faltante o duplicado')
   const name=string(form.get('name'),180,'name');if(!name)reject(400,'Nombre vacío')
   let c;try{c=classifications(JSON.parse(form.get('classification')))}catch{reject(400,'Clasificación inválida')}
   await assertProjects(db,c.projectIds)
   const objects=[]
-  for(const variant of variants){
+  for(const variant of inputVariants){
     const f=form.get(variant)
     if(!(f instanceof Blob))reject(400,'Archivo faltante: '+variant)
     const bytes=new Uint8Array(await f.arrayBuffer())
     if(!validImage(bytes,f.type,variant))reject(422,'Imagen inválida o excede límites: '+variant)
     objects.push({variant,bytes,mime:f.type})
+  }
+  if(production){
+    // Transcode before reserving storage or writing to R2/D1.
+    try{objects.push(...await serverDerivatives(env.IMAGES,objects[0].bytes))}
+    catch{reject(422,'No se pudo validar y transformar la imagen original')}
   }
   const total=objects.reduce((n,x)=>n+x.bytes.length,0),mid=id()
   // One statement reserves capacity atomically. Expiration is bookkeeping only;

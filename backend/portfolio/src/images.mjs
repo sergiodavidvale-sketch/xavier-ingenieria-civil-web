@@ -1,5 +1,5 @@
 // Structural checks, not a replacement for a complete image decoder.
-// The client must re-encode derivatives; reject metadata, animation and trailing bytes.
+// Reject metadata, animation and trailing bytes in derivatives. Preview retains client encoding.
 const ascii=(b,i,n)=>String.fromCharCode(...b.subarray(i,i+n))
 const u32=(b,i)=>new DataView(b.buffer,b.byteOffset,b.byteLength).getUint32(i,true)
 const u24=(b,i)=>b[i]+b[i+1]*256+b[i+2]*65536
@@ -38,4 +38,28 @@ export function validImage(b,mime,variant) {
   if(mime==='image/jpeg')return b.length>4&&b[0]===255&&b[1]===216&&b[2]===255&&b.at(-2)===255&&b.at(-1)===217
   if(mime==='image/png')return b.length>=45&&ascii(b,0,8)==='\x89PNG\r\n\x1a\n'&&ascii(b,12,4)==='IHDR'&&ascii(b,b.length-8,4)==='IEND'
   return false
+}
+
+
+// Production only: the binding decodes the original and produces both stored
+// variants. No client-supplied derivative is trusted or saved.
+export async function serverDerivatives(binding,bytes) {
+  const stream=()=>new Blob([bytes]).stream()
+  const info=await binding.info(stream())
+  if(!Number.isInteger(info.width)||!Number.isInteger(info.height)||info.width<1||info.height<1||
+    Math.max(info.width,info.height)>12000||info.width*info.height>40_000_000)throw Error('dimensions')
+  const objects=[]
+  for(const [variant,size] of [['display',1920],['thumbnail',480]]){
+    let accepted=false
+    for(const quality of [82,65,45,28]){
+      const response=(await binding.input(stream()).transform({width:size,height:size,fit:'scale-down'}).output({format:'image/webp',quality,anim:false})).response()
+      if(!response.ok||response.headers.get('content-type')!=='image/webp')throw Error('decode')
+      const output=new Uint8Array(await response.arrayBuffer())
+      if(validImage(output,'image/webp',variant)){
+        objects.push({variant,bytes:output,mime:'image/webp'});accepted=true;break
+      }
+    }
+    if(!accepted)throw Error('derivative')
+  }
+  return objects
 }

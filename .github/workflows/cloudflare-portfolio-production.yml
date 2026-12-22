@@ -1,0 +1,65 @@
+name: FRACXA - Portafolio privado productivo
+
+on:
+  push:
+    branches:
+      - agent/web-043-portafolio-proyectos
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/agent/web-043-portafolio-proyectos' && contains(github.event.head_commit.message, '[deploy-portfolio-production]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: cloudflare-portfolio-production
+      url: https://admin.fracxa.com/
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Candidate gates
+        run: |
+          npm run check
+          npm run build -- --mode portfolio
+          python3 backend/portfolio/tests/test_schema.py
+          node --test backend/portfolio/tests/worker.test.mjs tests/*.test.mjs
+          test -f dist-portfolio/portfolio/index.html
+          grep -q 'noindex, nofollow, noarchive' dist-portfolio/portfolio/index.html
+      - name: Install pinned Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/portfolio-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+      - name: Deploy only dedicated production resources (no custom routes)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PORTFOLIO_PROD_CF_TOKEN }}
+          PORTFOLIO_CONFIG: ${{ secrets.PORTFOLIO_PROD_CONFIG }}
+          CI: true
+        run: |
+          set -eu
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$PORTFOLIO_CONFIG"
+          trap 'rm -f backend/portfolio/wrangler.private.json' EXIT
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+          const x=JSON.parse(process.env.PORTFOLIO_CONFIG)
+          if(!/^[a-f0-9]{32}$/i.test(x.account)||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x.db)||!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(x.issuer)||!/^[a-zA-Z0-9_-]{32,128}$/.test(x.aud)||!/^[^@\s]+@[^@\s]+$/.test(x.email))throw new Error('Missing or invalid private production settings')
+          for(const value of [x.account,x.db,x.issuer,x.issuer.replace('https://','').split('.')[0],x.aud,x.email])process.stdout.write('::add-mask::'+value+'\n')
+          const raw=fs.readFileSync('backend/portfolio/wrangler.production.example.jsonc','utf8'),c=JSON.parse(raw.slice(raw.indexOf('{')))
+          if(c.name!=='fracxa-portfolio-production'||c.d1_databases[0].database_name!=='fracxa-portfolio-db-production'||c.r2_buckets[0].bucket_name!=='fracxa-portfolio-media-production'||c.routes||c.workers_dev!==false||c.preview_urls!==false||c.assets.run_worker_first!==true||c.vars.ENVIRONMENT!=='production'||c.images.binding!=='IMAGES'||x.db!=='0e1592a8-2665-4df3-b748-8ffd92a716b2')throw new Error('Unexpected deployment target')
+          c.account_id=x.account;c.d1_databases[0].database_id=x.db
+          Object.assign(c.vars,{ACCESS_ISSUER:x.issuer,ACCESS_AUD:x.aud,ADMIN_EMAIL:x.email})
+          fs.writeFileSync('backend/portfolio/wrangler.private.json',JSON.stringify(c),{mode:0o600})
+          JS
+          export CLOUDFLARE_ACCOUNT_ID="$(node -e 'process.stdout.write(JSON.parse(process.env.PORTFOLIO_CONFIG).account)')"
+          WRANGLER="$RUNNER_TEMP/portfolio-wrangler/node_modules/.bin/wrangler"
+          "$WRANGLER" d1 migrations apply fracxa-portfolio-db-production --remote --config backend/portfolio/wrangler.private.json
+          "$WRANGLER" deploy --config backend/portfolio/wrangler.private.json
