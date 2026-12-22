@@ -38,6 +38,12 @@ jobs:
           FRACXA_PAGES_FORM: ${{ secrets.FRACXA_PAGES_FORM }}
         run: |
           npm run check
+          node --test tests/pages-public-api.test.mjs
+          if grep -Fq 'https://api.fracxa.com' dist/assets/*.js; then
+            echo 'Direct production API host must not be bundled on the public site.'
+            exit 1
+          fi
+          grep -Fq '/api/public/' dist/assets/*.js
           cp deploy/cloudflare/production/_headers deploy/cloudflare/production/404.html dist/
           printf '{"commit":"%s","environment":"production"}\n' "$GITHUB_SHA" > dist/version.json
           if grep -qi 'noindex' dist/index.html; then
@@ -69,6 +75,9 @@ jobs:
       name: cloudflare-production
       url: https://www.fracxa.com/
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 22

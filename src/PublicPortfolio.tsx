@@ -8,11 +8,11 @@ type Project = Summary & {story:string;scope:string;photos:{id:string;alt:string
 type Entry = {id:string;project:Summary}
 type Page = {items:Entry[];hasMore:boolean;page:number}
 type Fallback = {number:string;category:string;title:string;scope:string;variant:string;photo:string}
-const api='https://api.fracxa.com/api/public/'
+const api='/api/public/'
 const mediaUrl=(id:string)=>api+'media/'+encodeURIComponent(id)+'/display'
 const detailHref=(id:string)=>'/?proyecto='+encodeURIComponent(id)+'#proyectos'
 const catalogHref=(page=1)=>'/?portafolio=1&pagina='+page+'#proyectos'
-const uuid=/^[0-9a-f-]{36}$/i
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 async function load<T>(path:string,signal:AbortSignal):Promise<T|null>{
   const r=await fetch(api+path,{credentials:'omit',cache:'no-store',signal})
   if(r.status===404)return null
