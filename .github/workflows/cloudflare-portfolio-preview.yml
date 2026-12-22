@@ -48,7 +48,12 @@ jobs:
           AUTH_FIX: ${{ contains(github.event.head_commit.message, '[deploy-portfolio-auth-fix]') }}
         run: |
           set -eu
-          if [ "$AUTH_FIX" = "true" ]; then\n            export CLOUDFLARE_API_TOKEN="$PORTFOLIO_AUTH_FIX_TOKEN"\n          else\n            export CLOUDFLARE_API_TOKEN="$PORTFOLIO_INITIAL_TOKEN"\n          fi\n          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$PORTFOLIO_CONFIG"
+          if [ "$AUTH_FIX" = "true" ]; then
+            export CLOUDFLARE_API_TOKEN="$PORTFOLIO_AUTH_FIX_TOKEN"
+          else
+            export CLOUDFLARE_API_TOKEN="$PORTFOLIO_INITIAL_TOKEN"
+          fi
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$PORTFOLIO_CONFIG"
           trap 'rm -f backend/portfolio/wrangler.private.json' EXIT
           node --input-type=module <<'JS'
           import fs from 'node:fs'
