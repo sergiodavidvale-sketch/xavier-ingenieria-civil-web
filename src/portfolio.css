@@ -54,3 +54,9 @@
 .portfolio-detail-copy {white-space:pre-wrap;}
 @media(max-width:850px){.portfolio-grid,.portfolio-gallery{grid-template-columns:repeat(2,minmax(0,1fr));}.portfolio-detail-hero{grid-template-columns:1fr;}}
 @media(max-width:520px){.portfolio-grid,.portfolio-gallery{grid-template-columns:1fr;}.portfolio-timeline article{flex-direction:column;align-items:stretch;}.portfolio-timeline img{width:100%;}}
+/* Public module sits in the existing dark projects section, unlike the standalone preview. */
+.projects .portfolio-back {color:var(--cyan-300);}
+.projects .portfolio-detail .portfolio-meta {color:#c7d4dc;}
+.projects .portfolio-timeline article {background:var(--navy-950);color:var(--white);}
+.projects .portfolio-card-copy p,.projects .portfolio-card-copy strong {color:var(--cyan-dark);}
+.projects .portfolio-detail figure figcaption {max-width:calc(100% - 24px);}
