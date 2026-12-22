@@ -28,6 +28,15 @@ Sigue el flujo obligatorio de `/home/sergio/AGENTS.md`.
 
 Fuentes: [cuota compartida](https://help.openai.com/es-419/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits), [contexto y AGENTS.md](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
 
+## WEB-043 — Reanudación productiva sin sobreingeniería (CP-WEB-104)
+
+Instrucción explícita de Sergio (21/12/2026). Para retomar, leer solo la sección vigente [CP-WEB-104 y ruta de ejecución](docs/product/WEB-043-PROJECT-PORTFOLIO.md#cp-web-104--preparación-productiva-aislada-y-pausa-2026-12-21-monterrey--plan-v113). Rama `agent/web-043-portafolio-proyectos`; no partir de la canónica ni reabrir diseño V5. La autorización de infraestructura y token ya está documentada: no repetirla salvo cambios de alcance/permisos o expiración de autorización. El portal público y cualquier gasto requieren aprobación independiente.
+
+- **Ruta única:** (1) adaptar el candidato existente para producción y corregir validación de imágenes; (2) desplegar solo el nuevo Worker, migrar D1 y conectar admin protegido, revocar token; (3) importar exclusivamente los tres proyectos/imágenes que ya están en www, validar; (4) solicitar aprobación y conectar catálogo al portal público conservando simulador, contacto y resto del sitio intactos.
+- **Economía de trabajo:** un agente responsable por defecto, sin red de agentes en paralelo, auditorías duplicadas, nuevas demos, arquitecturas o automatizaciones. Solo delegar una tarea de alcance acotado si el responsable lo pide o existe necesidad objetiva conforme al protocolo vigente. Utilizar código, infraestructura y evidencia ya existentes; no crear otro sistema de gestión de usuarios, migrador ni módulo adicional. No ampliar pruebas salvo código afectado, fallo o riesgo real; mantener controles obligatorios de seguridad, build e integridad. No repetir pruebas PASS del ensayo.
+- **Parada:** si falla un paso, identificar el error concreto y corregirlo una vez con evidencia; si el mismo bloqueo persiste, informar de manera breve y pedir decisión, no entrar en bucles de cambios de token/despliegue. Con cuota reportada por debajo del 15 %, documentar y detenerse salvo acción crítica de seguridad. No afirmar que se consultó el saldo ni ejecutar acciones externas estando pausado.
+- **Entrega:** un checkpoint al final de un resultado funcional, no por cada comando, con qué está operativo, qué falta y ruta de reanudación; no declarar productivo hasta validación. Los permisos, credenciales, límites gratuitos y aislamiento no se sacrifican por ahorrar cuota.
+
 ## Corporate memory recovery
 
 For any task related to corporate formation, shareholders, capital, notary work, SAT, banking, IMSS, SIROC, public procurement, legal identity, corporate contact data, or formalization status:

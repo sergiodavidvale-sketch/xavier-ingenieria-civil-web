@@ -162,3 +162,16 @@ V5 aceptada (CP-WEB-103); D IN_PROGRESS. D1 y R2 privados productivos creados, A
 Fuente: `src/App.tsx` en canónica, comprobar integridad de los originales antes de cargarlos. Validar el catálogo desde admin y solicitar visto bueno antes de conectar API pública y modificar www. Mantener el portal actual operativo como está. No declarar producción publicada ni WEB-043 cerrado hasta completar estos pasos.
 
 **Pausa por cuota:** el responsable solicitó documentar y detenerse con menos del 8 %. No realizar más acciones de Cloudflare ni despliegues en este checkpoint; solo documentación. Para retomar en otro chat: «Retoma WEB-043 desde CP-WEB-104 de la rama agent/web-043-portafolio-proyectos; ejecuta únicamente la preparación productiva pendiente, sin sobreingeniería ni nuevas imágenes, sin tocar www ni simulador».
+
+### Instrucción de ejecución para el próximo agente (adenda CP-WEB-104)
+
+Sergio ratifica la pausa y solicita una ruta directa, no más ingeniería de proceso. La regla obligatoria de continuidad está en [AGENTS.md](../../AGENTS.md). No se reanudó ningún despliegue al incorporar esta nota.
+
+| Paso | Abrir / modificar solamente | Criterio de cierre |
+|---|---|---|
+| 1. Candidato | `backend/portfolio/src/worker.mjs`, `access.mjs`, `images.mjs`, `src/portfolioRemote.ts`, configuración Vite y componentes de admin solo si necesitan distinguir entorno; workflow de ensayo como referencia | Diferenciación de hosts y recursos, Images Free valida original y genera variantes, pruebas afectadas + build PASS; no reabrir UX V5 |
+| 2. Admin productivo | Workflow nuevo y acotado, Cloudflare D1/R2/Access existentes, token temporal autorizado y configuración privada | Migraciones aplicadas, Worker aislado y HTTPS admin privado; sesión/guardado comprobados, token revocado; www intacto |
+| 3. Contenido | UI de `admin.fracxa.com`, `src/App.tsx` y exactamente los tres originales canónicos de la tabla anterior | Tres fichas demostrativas y sus imágenes existentes, orden y portada correctos, catálogo protegido visible; nada de datos sintéticos ni originales adicionales |
+| 4. Portal público (requiere aprobación adicional de Sergio) | Integración mínima del catálogo y fichas de proyectos del sitio Web existente y host API público solo lectura | www operativo, proyectos navegables, sin etiqueta nueva del simulador, resto del sitio y canales intactos; verificación focalizada y cierre |
+
+Para ahorrar cuota: no leer todo el historial, no volver a auditar la V5, no recrear recursos, no activar planes de pago, no repetir autorizaciones ya concedidas para el mismo alcance, no crear perfiles, aprobaciones, migradores o módulos innecesarios. Un agente responsable por defecto; informar bloqueos con evidencia y parar si no se resuelven tras una corrección fundamentada. No omitir requisitos de seguridad obligatorios. Verificar estado real antes de ejecutar cambios externos, no usar una descripción de checkpoint como prueba de despliegue.
