@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   candidate:
-    if: github.ref == 'refs/heads/agent/web-043-portafolio-proyectos' && contains(github.event.head_commit.message, '[deploy-portfolio-preview]')
+    if: github.ref == 'refs/heads/agent/web-043-portafolio-proyectos' && (contains(github.event.head_commit.message, '[deploy-portfolio-preview]') || contains(github.event.head_commit.message, '[deploy-portfolio-auth-fix]'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -39,11 +39,12 @@ jobs:
           grep -q 'noindex, nofollow, noarchive' dist-portfolio/portfolio/index.html
       - name: Install pinned Wrangler
         run: npm install --prefix "$RUNNER_TEMP/portfolio-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
-      - name: Migrate and deploy only dedicated preview resources (no custom routes)
+      - name: Deploy only dedicated preview resources (no custom routes)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.PORTFOLIO_CF_TOKEN }}
           PORTFOLIO_CONFIG: ${{ secrets.PORTFOLIO_CONFIG }}
           CI: true
+          AUTH_FIX: ${{ contains(github.event.head_commit.message, '[deploy-portfolio-auth-fix]') }}
         run: |
           set -eu
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$PORTFOLIO_CONFIG"
@@ -61,5 +62,11 @@ jobs:
           JS
           export CLOUDFLARE_ACCOUNT_ID="$(node -e 'process.stdout.write(JSON.parse(process.env.PORTFOLIO_CONFIG).account)')"
           WRANGLER="$RUNNER_TEMP/portfolio-wrangler/node_modules/.bin/wrangler"
-          "$WRANGLER" d1 migrations apply fracxa-portfolio-db-preview --remote --config backend/portfolio/wrangler.private.json
-          "$WRANGLER" deploy --config backend/portfolio/wrangler.private.json
+          if [ "$AUTH_FIX" = "true" ]; then
+            # Existing connected candidate: deploy a version ONLY, never triggers or D1.
+            "$WRANGLER" versions upload --tag "$GITHUB_SHA" --config backend/portfolio/wrangler.private.json
+            "$WRANGLER" versions deploy --version-tag "$GITHUB_SHA@100%" --yes --config backend/portfolio/wrangler.private.json
+          else
+            "$WRANGLER" d1 migrations apply fracxa-portfolio-db-preview --remote --config backend/portfolio/wrangler.private.json
+            "$WRANGLER" deploy --config backend/portfolio/wrangler.private.json
+          fi

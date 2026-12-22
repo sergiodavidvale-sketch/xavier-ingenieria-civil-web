@@ -70,7 +70,8 @@ export async function handle(request,env,fetchKeys=fetch){
       if(!url.pathname.startsWith('/api/public/'))reject(404,'Recurso no encontrado')
       response=await publicRoute(env,url,request.method,url.pathname.slice(12).split('/'))
     }else{
-      if(!await authorized(request,env,fetchKeys))reject(403,'Acceso no autorizado')
+      let authCode='AUTH_DENIED'
+      if(!await authorized(request,env,fetchKeys,undefined,code=>{authCode=code}))reject(403,'Acceso no autorizado ('+authCode+')')
       if(!['GET','HEAD'].includes(request.method)){
         if(request.headers.get('Origin')!=='https://'+ADMIN||request.headers.get('X-FRACXA-Action')!=='1')reject(403,'Origen no autorizado')
       }

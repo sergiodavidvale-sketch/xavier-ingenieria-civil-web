@@ -11,3 +11,9 @@ El build `npm run build -- --mode portfolio` genera únicamente `dist-portfolio/
 ## Activación CP-WEB-101
 
 Entorno exclusivo de ensayo verificado con una rama autorizada y dos secretos privados; token de cuenta temporal con D1 Write y Workers Scripts Write, expiración automática y revocación prevista al concluir. Este commit solicita el despliegue, no acredita que se haya completado; verificar Action y Worker antes de conectar el dominio.
+
+## CP-WEB-102 — publicación y acceso (21/12/2026)
+
+Action 50899063891, commit 64a8089883bddfb90d6bb8b1bb8489a3b64bf3be: SUCCESS en validación, migraciones 0001/0002, 14 activos y Worker `fracxa-portfolio-preview` versión 75187a50 (100% Ready). Se verificaron bindings D1/R2 de ensayo, configuración, workers.dev y preview URLs deshabilitados. Se conectó exclusivamente `admin-preview.fracxa.com`, redirección Access probada; login con cuenta Sergio registrado Allowed, pero Worker devolvió 403 genérico. Credencial inicial revocada en Cloudflare; copia GitHub seguía visible/inactiva. No cambios en producción, raíz, www, prueba, otros Workers, o API pública. No datos reales.
+
+Corrección candidata: verificación JWT estricta, lectura alternativa del cookie firmado solo si la cabecera no llega, padding base64url y códigos categóricos de diagnóstico sin token ni datos personales. 8 grupos API, 7 SQL, 23 frontend y compilación PASS local. Responsable autorizó token temporal únicamente Workers Scripts Write para la corrección; workflow segundo marcador `[deploy-portfolio-auth-fix]` omite D1 y publica únicamente una versión (no triggers). Pendiente verificar credencial, despliegue y experiencia autenticada real. Si existe nuevo rechazo, mantener fail-closed y diagnosticar solo con código categórico.

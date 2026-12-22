@@ -178,3 +178,17 @@ test('lookup for gallery and project folder includes active linked photographs b
  assert.equal(p3.draft.photos.length,0)
  assert.equal((await f.call('/api/admin/media?folder=unassigned')).items[0].referenced,true)
 })
+
+test('browser application cookie accepts only a signed valid token; header wins; diagnostics are categorical',async t=>{
+  const f=fixture(t), path='/api/admin/projects'
+  assert.equal((await f.req(path,{auth:null,headers:{Cookie:'theme=dark; CF_Authorization='+token}})).status,200)
+  for(const value of [await jwt({email:'other@example.test'}),await jwt({aud:['other']}),await jwt({exp:0}),token.slice(0,-8)+'AAAAAAAA']){
+    const r=await f.req(path,{auth:null,headers:{Cookie:'CF_Authorization='+value}})
+    assert.equal(r.status,403)
+    assert.match((await r.json()).error,/^Acceso no autorizado \(AUTH_[A-Z_]+\)$/)
+  }
+  assert.equal((await f.req(path,{auth:'invalid',headers:{Cookie:'CF_Authorization='+token}})).status,403)
+  assert.equal((await f.req(path,{auth:null,headers:{Cookie:'CF_Authorization='+token+'; CF_Authorization='+token}})).status,403)
+  const missing=await f.req(path,{auth:null})
+  assert.equal((await missing.json()).error,'Acceso no autorizado (AUTH_MISSING)')
+})
