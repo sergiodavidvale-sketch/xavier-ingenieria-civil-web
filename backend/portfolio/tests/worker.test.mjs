@@ -223,7 +223,14 @@ test('production: exact protected host, server-generated derivatives, no writes 
   }
   const f=fixture(t,{ENVIRONMENT:'production',IMAGES:binding})
   const options={host,origin:host}
-  for(const h of [ADMIN,PUB,'https://api.fracxa.com','https://unexpected.workers.dev'])assert.equal((await f.req('/api/public/projects',{host:h})).status,404)
+  const api={host:'https://api.fracxa.com',origin:'https://www.fracxa.com',auth:null}
+  const listing=await f.req('/api/public/projects',api)
+  assert.equal(listing.status,200)
+  assert.equal(listing.headers.get('access-control-allow-origin'),'https://www.fracxa.com')
+  assert.equal((await f.req('/api/public/projects',{...api,origin:'https://prueba.fracxa.com'})).headers.get('access-control-allow-origin'),null)
+  for(const path of ['/','/assets/portfolio.js','/api/admin/projects'])assert.equal((await f.req(path,api)).status,404)
+  assert.equal((await f.req('/api/public/projects',{...api,method:'POST',body:{}})).status,405)
+  for(const h of [ADMIN,PUB,'https://unexpected.workers.dev'])assert.equal((await f.req('/api/public/projects',{host:h})).status,404)
   assert.equal((await f.req('/api/admin/projects',{...options,auth:null})).status,403)
   assert.equal((await f.req('/api/admin/projects',{...options,method:'POST',body:{},origin:ADMIN})).status,403)
   const form=f.form();form.delete('display');form.delete('thumbnail')
@@ -235,6 +242,8 @@ test('production: exact protected host, server-generated derivatives, no writes 
   assert.equal(calls,2);assert.equal(f.store.size,3)
   assert.deepEqual(Buffer.from(f.store.get('portfolio/'+m.id+'/display')),webp)
   assert.equal((await f.req('/api/public/projects',{...options,auth:null})).status,403)
+  assert.equal((await f.req('/api/public/media/'+m.id+'/original',api)).status,404)
+  assert.equal((await f.req('/api/public/media/'+m.id+'/display',api)).status,404)
   delete f.env.IMAGES
   assert.equal((await f.req('/api/admin/projects',options)).status,503)
 })

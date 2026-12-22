@@ -3,19 +3,18 @@ import {ApiError,reject,readJSON} from './validation.mjs'
 import {listProjects,detail,createProject,saveDraft,history,historicVersion,transition,taxonomy} from './projects.mjs'
 import {listMedia,lookupMedia,upload,usage,classify,removeMedia,serveMedia} from './media.mjs'
 
-const FRONTEND='https://prueba.fracxa.com'
-const hosts={preview:{admin:'admin-preview.fracxa.com',public:'api-preview.fracxa.com'},production:{admin:'admin.fracxa.com',public:null}}
+const hosts={preview:{admin:'admin-preview.fracxa.com',public:'api-preview.fracxa.com',frontend:'https://prueba.fracxa.com'},production:{admin:'admin.fracxa.com',public:'api.fracxa.com',frontend:'https://www.fracxa.com'}}
 const json=(value,status=200)=>Response.json(value,{status})
-const securityHeaders=(response,publicOnly,request,asset=false)=>{
+const securityHeaders=(response,publicOnly,request,asset=false,frontend)=>{
   const headers=new Headers(response.headers)
   headers.set('Cache-Control','no-store')
   headers.set('X-Robots-Tag','noindex, nofollow')
   headers.set('X-Content-Type-Options','nosniff')
   headers.set('Content-Security-Policy',asset?"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'":"default-src 'none'; frame-ancestors 'none'; sandbox")
   headers.set('Referrer-Policy','no-referrer')
-  if(publicOnly&&request.headers.get('Origin')===FRONTEND){
-    headers.set('Access-Control-Allow-Origin',FRONTEND)
-    headers.set('Vary','Origin')
+  if(publicOnly)headers.set('Vary','Origin')
+  if(publicOnly&&request.headers.get('Origin')===frontend){
+    headers.set('Access-Control-Allow-Origin',frontend)
   }
   return new Response(request.method==='HEAD'?null:response.body,{status:response.status,headers})
 }
@@ -64,7 +63,7 @@ export async function handle(request,env,fetchKeys=fetch){
   const publicOnly=configuration?.public===url.hostname
   let response,asset=false
   try{
-    // Production has only the Access-protected administrative hostname.
+    // Only the exact public API host bypasses Access; all other hosts fail closed.
     if(!configuration||url.protocol!=='https:'||url.port||(!publicOnly&&url.hostname!==configuration.admin))reject(404,'Recurso no encontrado')
     if(!env.DB||!env.MEDIA||(env.ENVIRONMENT==='production'&&!env.IMAGES))reject(503,'Servicio no configurado')
     if(publicOnly){
@@ -87,6 +86,6 @@ export async function handle(request,env,fetchKeys=fetch){
   }catch(e){
     response=json({error:e instanceof ApiError?e.message:'Servicio no disponible. Intenta nuevamente.'},e instanceof ApiError?e.status:503)
   }
-  return securityHeaders(response,publicOnly,request,asset)
+  return securityHeaders(response,publicOnly,request,asset,configuration?.frontend)
 }
 export default {fetch(request,env){return handle(request,env)}}

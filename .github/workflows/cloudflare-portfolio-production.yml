@@ -1,4 +1,4 @@
-name: FRACXA - Portafolio privado productivo
+name: FRACXA - Portafolio productivo
 
 on:
   push:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   candidate:
-    if: github.ref == 'refs/heads/agent/web-043-portafolio-proyectos' && contains(github.event.head_commit.message, '[deploy-portfolio-production]')
+    if: github.ref == 'refs/heads/agent/web-043-portafolio-proyectos' && contains(github.event.head_commit.message, '[deploy-portfolio-public-api]')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -39,9 +39,9 @@ jobs:
           grep -q 'noindex, nofollow, noarchive' dist-portfolio/portfolio/index.html
       - name: Install pinned Wrangler
         run: npm install --prefix "$RUNNER_TEMP/portfolio-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
-      - name: Deploy only dedicated production resources (no custom routes)
+      - name: Deploy version only (preserve existing resources and routes)
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.PORTFOLIO_PROD_CF_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PORTFOLIO_PUBLIC_CF_TOKEN }}
           PORTFOLIO_CONFIG: ${{ secrets.PORTFOLIO_PROD_CONFIG }}
           CI: true
         run: |
@@ -61,5 +61,5 @@ jobs:
           JS
           export CLOUDFLARE_ACCOUNT_ID="$(node -e 'process.stdout.write(JSON.parse(process.env.PORTFOLIO_CONFIG).account)')"
           WRANGLER="$RUNNER_TEMP/portfolio-wrangler/node_modules/.bin/wrangler"
-          "$WRANGLER" d1 migrations apply fracxa-portfolio-db-production --remote --config backend/portfolio/wrangler.private.json
-          "$WRANGLER" deploy --config backend/portfolio/wrangler.private.json
+          "$WRANGLER" versions upload --tag "$GITHUB_SHA" --config backend/portfolio/wrangler.private.json
+          "$WRANGLER" versions deploy --version-tag "$GITHUB_SHA@100%" --yes --config backend/portfolio/wrangler.private.json
