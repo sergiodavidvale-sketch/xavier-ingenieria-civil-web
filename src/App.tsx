@@ -9,6 +9,7 @@ import drawing from './assets/fracxa/plano.webp'
 import model from './assets/fracxa/modelo.webp'
 import construction from './assets/fracxa/ejecucion.webp'
 import { siteConfig } from './siteConfig'
+import { PublicPortfolio } from './PublicPortfolio'
 
 const navItems = [
   ['Inicio', 'inicio'],
@@ -302,26 +303,11 @@ function App() {
         <section className="projects section" id="proyectos">
           <div className="container">
             <SectionHeading
-              kicker="Proyectos demostrativos"
+              kicker="Portafolio de proyectos"
               title={<>Ideas técnicas que toman<br /><span>forma y dirección.</span></>}
-              copy="Escenarios conceptuales. Sectores de aplicación: industrial, comercial, residencial, edificación, urbanización, infraestructura y remodelaciones."
+              copy="Consulta las fichas publicadas y sus imágenes. Los recursos conceptuales se identifican como tales."
             />
-            <div className="projects__editorial">
-              {featuredProjects.map((project) => (
-                <article className={`project-card ${project.variant}`} key={project.title}>
-                  <div className="project-card__visual" aria-hidden="true">
-                    <img src={project.photo} alt="" loading="lazy" decoding="async" />
-                    <span className="project-card__index">{project.number}</span>
-                    <span className="demo-label">Proyecto demostrativo</span>
-                  </div>
-                  <div className="project-card__body">
-                    <p>{project.category}</p>
-                    <h3>{project.title}</h3>
-                    <span>{project.scope}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <PublicPortfolio fallback={featuredProjects} />
           </div>
         </section>
 
