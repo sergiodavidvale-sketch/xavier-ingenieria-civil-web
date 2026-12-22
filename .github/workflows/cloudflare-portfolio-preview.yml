@@ -41,13 +41,14 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/portfolio-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
       - name: Deploy only dedicated preview resources (no custom routes)
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.PORTFOLIO_CF_TOKEN }}
+          PORTFOLIO_INITIAL_TOKEN: ${{ secrets.PORTFOLIO_CF_TOKEN }}
+          PORTFOLIO_AUTH_FIX_TOKEN: ${{ secrets.PORTFOLIO_AUTH_FIX_TOKEN }}
           PORTFOLIO_CONFIG: ${{ secrets.PORTFOLIO_CONFIG }}
           CI: true
           AUTH_FIX: ${{ contains(github.event.head_commit.message, '[deploy-portfolio-auth-fix]') }}
         run: |
           set -eu
-          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$PORTFOLIO_CONFIG"
+          if [ "$AUTH_FIX" = "true" ]; then\n            export CLOUDFLARE_API_TOKEN="$PORTFOLIO_AUTH_FIX_TOKEN"\n          else\n            export CLOUDFLARE_API_TOKEN="$PORTFOLIO_INITIAL_TOKEN"\n          fi\n          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$PORTFOLIO_CONFIG"
           trap 'rm -f backend/portfolio/wrangler.private.json' EXIT
           node --input-type=module <<'JS'
           import fs from 'node:fs'
